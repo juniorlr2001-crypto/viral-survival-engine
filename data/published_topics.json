@@ -1,14 +1,18 @@
 {
   "usedIds": [
-    "ameba-comecerebros-naegleria"
+    "ameba-comecerebros-naegleria",
+    "corriente-resaca-error-mortal"
   ],
   "usedWikiTitles": [
-    "naegleria_fowleri"
+    "naegleria_fowleri",
+    "corriente_de_resaca",
+    "rip_current"
   ],
   "usedTitles": [
-    "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz"
+    "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
+    "el_error_en_los_primeros_30_segundos_que_ahoga_al_95_en_la_playa_como_escapar_de_una_corriente_de_resaca"
   ],
-  "lastCategory": "cuerpo_limite",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -16,6 +20,13 @@
       "wikiTitleEs": "Naegleria_fowleri",
       "titleSeed": "¿Qué le pasa a tu cuerpo minuto a minuto si una gota con la ameba comecerebros entra por tu nariz?",
       "usedAt": "2026-11-27T07:10:14.344Z"
+    },
+    {
+      "id": "corriente-resaca-error-mortal",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Corriente_de_resaca",
+      "titleSeed": "El error en los primeros 30 segundos que ahoga al 95% en la playa: cómo escapar de una corriente de resaca",
+      "usedAt": "2026-11-27T17:43:08.405Z"
     }
   ]
 }
