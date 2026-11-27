@@ -1,18 +1,22 @@
 {
   "usedIds": [
     "ameba-comecerebros-naegleria",
-    "corriente-resaca-error-mortal"
+    "corriente-resaca-error-mortal",
+    "niveles-profundidad-oceano-cuerpo"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
     "corriente_de_resaca",
-    "rip_current"
+    "rip_current",
+    "zona_hadal",
+    "deep_sea"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
-    "el_error_en_los_primeros_30_segundos_que_ahoga_al_95_en_la_playa_como_escapar_de_una_corriente_de_resaca"
+    "el_error_en_los_primeros_30_segundos_que_ahoga_al_95_en_la_playa_como_escapar_de_una_corriente_de_resaca",
+    "que_le_pasa_a_tu_cuerpo_en_cada_nivel_del_oceano_de_10_metros_hasta_los_11_000_metros"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "escalada_niveles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -27,6 +31,13 @@
       "wikiTitleEs": "Corriente_de_resaca",
       "titleSeed": "El error en los primeros 30 segundos que ahoga al 95% en la playa: cómo escapar de una corriente de resaca",
       "usedAt": "2026-11-27T17:43:08.405Z"
+    },
+    {
+      "id": "niveles-profundidad-oceano-cuerpo",
+      "category": "escalada_niveles",
+      "wikiTitleEs": "Zona_hadal",
+      "titleSeed": "¿Qué le pasa a tu cuerpo en cada nivel del océano? De 10 metros hasta los 11,000 metros",
+      "usedAt": "2026-11-27T21:53:54.463Z"
     }
   ]
 }
