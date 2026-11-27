@@ -68,11 +68,6 @@ jobs:
             console.log(`Hora actual en Ciudad de México: ${mxDate} ${parts.hour}:${parts.minute} | evento=${eventName}`);
 
             if (eventName === "schedule") {
-              if (mxHour < 9 || mxHour >= 22) {
-                console.log(`⏸️ Disparo fuera de horario diurno (${mxHour}:00 MX). Se omite para no publicar de noche.`);
-                fs.appendFileSync(process.env.GITHUB_OUTPUT, "skip=true\n");
-                process.exit(0);
-              }
               const isMorning = mxHour < 15;
               try {
                 const hist = JSON.parse(fs.readFileSync("data/published_topics.json", "utf8"));
@@ -94,17 +89,17 @@ jobs:
                   }
                 }
                 if (todayCount >= 2) {
-                  console.log(`✅ Ya se publicaron los 2 episodios del día (${mxDate}). Omitiendo disparo de respaldo.`);
+                  console.log(`✅ Ya se publicaron los 2 episodios del día (${mxDate}). Omitiendo disparo adicional.`);
                   fs.appendFileSync(process.env.GITHUB_OUTPUT, "skip=true\n");
                   process.exit(0);
                 }
                 if (isMorning && morningCount >= 1) {
-                  console.log(`✅ Ya se publicó el episodio de la mañana (${mxDate}). Omitiendo disparo de respaldo matutino.`);
+                  console.log(`✅ Ya se publicó el episodio de la mañana (${mxDate}). Omitiendo disparo adicional.`);
                   fs.appendFileSync(process.env.GITHUB_OUTPUT, "skip=true\n");
                   process.exit(0);
                 }
                 if (!isMorning && afternoonCount >= 1) {
-                  console.log(`✅ Ya se publicó el episodio de la tarde (${mxDate}). Omitiendo disparo de respaldo vespertino.`);
+                  console.log(`✅ Ya se publicó el episodio de la tarde (${mxDate}). Omitiendo disparo adicional.`);
                   fs.appendFileSync(process.env.GITHUB_OUTPUT, "skip=true\n");
                   process.exit(0);
                 }
