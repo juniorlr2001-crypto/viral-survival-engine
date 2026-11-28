@@ -200,13 +200,19 @@ export async function uploadEpisodeBundleToYouTube(
   });
   console.log(`[YouTubeUploader] ✅ Simulación 16:9 publicada: ${docuRes.url}`);
 
+  const handleTag = `@${CONFIG.CHANNEL_NAME.replace(/^@/, '')}`;
   const enrichedShortDesc = [
     meta.bridgeShort.description || '',
     '',
-    `🧬 Simulación completa en el canal: "${meta.youtube.title}"`,
+    `🧬 Ver simulación completa tocando ${handleTag} → "${meta.youtube.title}"`,
   ]
     .join('\n')
     .trim();
+
+  const baseShortQuestion = (meta.bridgeShort.pinnedComment || meta.youtube.pinnedComment || '').trim();
+  const shortRedirectComment = baseShortQuestion.includes(handleTag)
+    ? baseShortQuestion
+    : `${baseShortQuestion}\n\n🧬 Mira la simulación completa tocando aquí 👉 ${handleTag} ("${meta.youtube.title}")`.trim();
 
   console.log(`[YouTubeUploader] 📱 Subiendo Short 9:16 (${privacy}): "${meta.bridgeShort.title}"...`);
   const shortRes = await uploadVideoToYouTube({
@@ -214,7 +220,7 @@ export async function uploadEpisodeBundleToYouTube(
     title: meta.bridgeShort.title,
     description: enrichedShortDesc,
     tags: Array.from(new Set([...(meta.youtube.tags || []), 'Shorts'])),
-    firstCommentText: meta.bridgeShort.pinnedComment || meta.youtube.pinnedComment,
+    firstCommentText: shortRedirectComment,
     privacyStatus: privacy,
   });
   console.log(`[YouTubeUploader] ✅ Short 9:16 publicado: ${shortRes.url}\n`);
