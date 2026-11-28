@@ -29,11 +29,22 @@ const MOOD_ATMOSPHERE_VIDEO_QUERIES: Record<string, string[]> = {
 
 export class EpisodeMediaCurator {
   private usedVideoIds = new Set<string>();
+  private recentCrossEpisodeVideoIds = new Set<string>();
   private usedArchivalUrls = new Set<string>();
   private cloudflareQuotaExhausted = false;
   private aiImagesGenerated = 0;
   private archivalPool: Array<{ url: string; title: string }> = [];
   private archivalLoaded = false;
+
+  constructor(recentStockVideoIds: string[] = []) {
+    for (const id of recentStockVideoIds) {
+      if (id) this.recentCrossEpisodeVideoIds.add(id);
+    }
+  }
+
+  getUsedStockVideoIds(): string[] {
+    return Array.from(this.usedVideoIds);
+  }
 
   private scoreCandidate(slugOrTags: string, query: string): number {
     const cleanText = slugOrTags.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
@@ -127,8 +138,9 @@ export class EpisodeMediaCurator {
         if (aspect === '9:16' && vh <= vw) continue;
 
         const slug = String(v.url || '').split('/video/')[1] || '';
-        const score = this.scoreCandidate(slug, query);
+        let score = this.scoreCandidate(slug, query);
         if (score < 0) continue;
+        if (this.recentCrossEpisodeVideoIds.has(key)) score -= 40;
 
         const files: any[] = Array.isArray(v.video_files) ? v.video_files : [];
         const validMp4s = files
@@ -181,6 +193,7 @@ export class EpisodeMediaCurator {
         if (Number(h.duration || 0) < 4) continue;
         let score = this.scoreCandidate(String(h.tags || ''), query);
         if (score < 0) continue;
+        if (this.recentCrossEpisodeVideoIds.has(key)) score -= 40;
 
         const vChoice = h.videos?.large?.url ? h.videos.large : h.videos?.medium?.url ? h.videos.medium : h.videos?.small;
         if (!vChoice?.url) continue;
@@ -553,7 +566,7 @@ export class EpisodeMediaCurator {
         assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: picked.filePath, provider: `reused-img:${picked.provider}` });
       } else {
         const fallbackImg = await this.generateDarkProceduralBackdrop(imgOut, '9:16');
-        assets.push({ sceneNumber: scene.sceneNumber, mediaKind: 'image', filePath: fallbackImg, provider: 'procedural-backdrop' } as any);
+        assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: fallbackImg, provider: 'procedural-backdrop' });
       }
     }
     return assets;

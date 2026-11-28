@@ -82,10 +82,10 @@ export async function generateNarrationAudio(options: {
   fs.mkdirSync(path.dirname(options.outputBasePath), { recursive: true });
 
   if (CONFIG.GEMINI_API_KEY) {
-    const selectedVoice = options.voiceName || 'Fenrir';
+    const primaryVoice = options.voiceName || 'Fenrir';
     const styleDirective =
       options.style === 'short'
-        ? 'Lee en español latinoamericano neutro con ritmo ultra ágil, directo e hipnótico estilo simulación viral (Zack D. Films / Brew): voz grave, urgente y clara para atrapar al público en el primer segundo. Lee ÚNICAMENTE el texto exacto:'
+        ? 'Lee en español latinoamericano neutro con ritmo RÁPIDO, urgente, directo e hipnótico estilo simulación viral (Zack D. Films / Brew): cero pausas largas, máxima energía para atrapar al público en el primer segundo. Lee ÚNICAMENTE el texto exacto:'
         : 'Lee en español latinoamericano neutro como un narrador de simulaciones científicas y supervivencia de alto impacto: voz grave, directa, tensa y envolvente, hablándole directamente al espectador en segunda persona. Lee ÚNICAMENTE el texto exacto:';
 
     const ttsModels: Array<{ id: string; supportsDirective: boolean }> = [
@@ -97,6 +97,7 @@ export async function generateNarrationAudio(options: {
     for (const modelCfg of ttsModels) {
       const ttsModel = modelCfg.id;
       const ttsInputText = modelCfg.supportsDirective ? `${styleDirective}\n\n${cleanText}` : cleanText;
+      let selectedVoice = primaryVoice;
 
       for (let attempt = 1; attempt <= 4; attempt++) {
         const elapsed = Date.now() - lastGeminiTtsCallMs;
@@ -145,6 +146,9 @@ export async function generateNarrationAudio(options: {
                 return { audioPath: wavPath, durationSec: dur, provider: `${ttsModel}:${selectedVoice}` };
               }
             }
+          } else if (res.status === 400 && selectedVoice !== 'Fenrir') {
+            selectedVoice = 'Fenrir';
+            continue;
           } else if (res.status === 400 || res.status === 404) {
             break;
           }

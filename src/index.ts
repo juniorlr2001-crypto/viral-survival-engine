@@ -12,11 +12,20 @@ import {
 import { generateDocumentaryScript } from './services/scriptEngine.js';
 import { generateNarrationAudio } from './services/narratorTts.js';
 import { EpisodeMediaCurator } from './services/mediaCurator.js';
-import { generateDocumentaryThumbnail, generateShortThumbnail } from './services/thumbnailGenerator.js';
+import {
+  generateDocumentaryThumbnail,
+  generateShortThumbnail,
+  isGenuinePhotographicImage,
+} from './services/thumbnailGenerator.js';
 import { ensureCinemaSfxPack, ensureDocumentaryMusicBed } from './services/ambientMusic.js';
 import { assembleBridgeShortVideo, assembleDocumentaryVideo } from './services/docuAssembler.js';
 import { auditDocumentaryCompliance } from './services/complianceGuard.js';
 import { uploadEpisodeBundleToYouTube } from './services/youtubeUploader.js';
+import {
+  buildSelfLearningCreativePlan,
+  recordCompletedEpisodeInMemory,
+  syncLiveChannelTelemetry,
+} from './services/selfLearningOptimizer.js';
 
 function parseArg(flag: string): string | undefined {
   const prefix = `--${flag}=`;
@@ -67,12 +76,24 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
 
   console.log('\n====================================================================');
   console.log(
-    `🧬 VIRAL-SURVIVAL ENGINE v3.0 — SIMULACIÓN 2ª PERSONA & HUD BIOMÉTRICO (${quickMode ? 'PRUEBA RÁPIDA' : '1080p + SHORT LOOP'})`
+    `🧬 VIRAL-SURVIVAL ENGINE v3.5 — AUTO-APRENDIZAJE & ANTI-FÁBRICA (${quickMode ? 'PRUEBA RÁPIDA' : '1080p + SHORT LOOP'})`
   );
   console.log('====================================================================\n');
 
+  // 0. Sync live YouTube channel metrics ($0) & build adaptive anti-factory Creative DNA
+  const perfMemory = await syncLiveChannelTelemetry();
+  const historySnapshot = loadHistory();
+  const creativePlan = buildSelfLearningCreativePlan(perfMemory, historySnapshot.lastCategory);
+
   const forceDiscover = process.argv.includes('--discover');
-  const topic = await selectNextDocumentaryTopic({ category, topicId, customTopic, forceDiscover });
+  const topic = await selectNextDocumentaryTopic({
+    category,
+    recommendedCategory: creativePlan.recommendedCategory,
+    learningBriefEs: creativePlan.learningBriefEs,
+    topicId,
+    customTopic,
+    forceDiscover,
+  });
   console.log(`[Pipeline] 🎯 Caso seleccionado: "${topic.titleSeed}" (${topic.category})`);
 
   const episodeSlug = `${topic.id}-${new Date().toISOString().slice(0, 10)}${quickMode ? '-quick' : ''}`;
@@ -85,15 +106,20 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
   if (fs.existsSync(scriptPath) && !process.argv.includes('--fresh')) {
     script = JSON.parse(fs.readFileSync(scriptPath, 'utf-8'));
   } else {
-    script = await generateDocumentaryScript(topic, { quickMode });
+    script = await generateDocumentaryScript(topic, { quickMode, creativePlan });
     script.slug = episodeSlug;
     fs.writeFileSync(scriptPath, JSON.stringify(script, null, 2), 'utf-8');
   }
 
+  const chosenMusicVariant = script.creativeDna?.musicVariant || creativePlan.musicVariant;
   const [musicPath, sfx] = await Promise.all([
-    ensureDocumentaryMusicBed(script.mood),
+    ensureDocumentaryMusicBed(script.mood, chosenMusicVariant),
     ensureCinemaSfxPack(),
   ]);
+
+  const narratorVoice =
+    (script.creativeDna?.narratorVoice as 'Fenrir' | 'Charon' | 'Orus' | undefined) ||
+    creativePlan.narratorVoice;
 
   const chapterAudios: Array<{ chapterNumber: number; audioPath: string; durationSec: number }> = [];
   for (const ch of script.chapters) {
@@ -102,7 +128,7 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
       outputBasePath: path.join(workDir, 'audio', `chapter_${String(ch.chapterNumber).padStart(2, '0')}`),
       mood: script.mood,
       style: 'documentary',
-      voiceName: 'Fenrir',
+      voiceName: narratorVoice,
     });
     chapterAudios.push({
       chapterNumber: ch.chapterNumber,
@@ -116,20 +142,23 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
     outputBasePath: path.join(workDir, 'audio', 'bridge_short'),
     mood: script.mood,
     style: 'short',
-    voiceName: 'Fenrir',
+    voiceName: narratorVoice,
   });
 
-  const curator = new EpisodeMediaCurator();
+  const curator = new EpisodeMediaCurator(perfMemory.recentStockVideoIds);
   await curator.preloadArchivalMedia(topic);
 
-  // Pre-generate 16:9 thumbnail first while Cloudflare AI rate limit bucket is 100% fresh
+  // Pre-attempt 16:9 thumbnail hero AI background first (do NOT save emergency gradient yet!)
   const thumbnailPath = path.join(outDir, 'thumbnail_16x9.jpg');
-  await generateDocumentaryThumbnail(script, workDir, thumbnailPath, { curator });
+  await generateDocumentaryThumbnail(script, workDir, thumbnailPath, {
+    curator,
+    allowEmergencyGradient: false,
+  });
 
   const allScenes = script.chapters.flatMap(c => c.scenes);
   const beatAssets = new Map<number, CuratedBeatAsset>();
 
-  console.log(`[Pipeline] 🎥 Curando ${allScenes.length} planos visuales 1080p (videos HD + IA + HUD Biométrico + mapas)...`);
+  console.log(`[Pipeline] 🎥 Curando ${allScenes.length} planos visuales 1080p (videos HD sin repetir + IA + HUD Biométrico + mapas)...`);
   for (const sc of allScenes) {
     const curated = await curator.curateDocumentaryBeat({ scene: sc, script, workDir });
     beatAssets.set(sc.sceneNumber, curated);
@@ -141,6 +170,22 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
     workDir,
     existingBeatAssets: allCuratedArr,
   });
+
+  // Guarantee a genuine high-contrast photographic 16:9 Thumbnail even if Cloudflare hit quota!
+  const rawThumbBg = path.join(workDir, 'thumb_bg_raw.jpg');
+  if (!fs.existsSync(thumbnailPath) || !(await isGenuinePhotographicImage(rawThumbBg))) {
+    const firstVideoBeat = allCuratedArr.find(a => a.mediaKind === 'video' && a.filePath);
+    const firstAiBeat = allCuratedArr.find(
+      a => a.mediaKind === 'image' && a.filePath && !a.provider.includes('procedural')
+    );
+    await generateDocumentaryThumbnail(script, workDir, thumbnailPath, {
+      curator,
+      fallbackImagePath: firstAiBeat?.filePath,
+      fallbackVideoPath: firstVideoBeat?.filePath,
+      forceRegenerateBg: true,
+      allowEmergencyGradient: true,
+    });
+  }
 
   const shortThumbnailPath = path.join(outDir, 'thumbnail_short_9x16.jpg');
   await generateShortThumbnail(script, workDir, shortThumbnailPath, {
@@ -180,13 +225,13 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
   const fullYoutubeDescription = [
     script.youtubeDescriptionIntro,
     '',
+    `💬 ${script.pinnedComment}`,
+    '',
     '📌 FASES DE LA SIMULACIÓN:',
     chaptersBlock,
     '',
-    `💬 ${script.pinnedComment}`,
-    '',
-    '🤖 Simulación científica y de supervivencia · Narración asistida con voz IA, telemetría biométrica y reconstrucción visual cinematográfica.',
     '📚 Fuentes: literatura médica, registros físicos e investigaciones científicas verificadas.',
+    '🤖 Transparencia: simulación científica independiente con narración asistida por voz IA y reconstrucción visual.',
     '',
     '#Supervivencia #CuerpoHumano #CienciaExtrema #Simulacion #QuePasariaSi',
   ].join('\n');
@@ -203,8 +248,9 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
   const metadataPath = path.join(outDir, 'metadata.json');
   const metadataPackage = {
     generatedAt: new Date().toISOString(),
-    engineVersion: '3.0-biomedical-survival-simulation',
+    engineVersion: '3.5-self-learning-biomedical-antifactory',
     colorLook: script.colorLook,
+    creativeDna: script.creativeDna,
     topicId: topic.id,
     category: topic.category,
     durationSec: Number(assembled.durationSec.toFixed(1)),
@@ -220,6 +266,7 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
     bridgeShort: {
       title: script.bridgeShort.youtubeTitle,
       description: `${script.bridgeShort.youtubeDescription}\n\n${script.bridgeShort.hashtags.join(' ')}`,
+      pinnedComment: script.bridgeShort.pinnedComment || script.pinnedComment,
       hashtags: script.bridgeShort.hashtags,
     },
     compliance,
@@ -237,12 +284,45 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
     markTopicUsed(topic);
   }
 
+  let uploadedDocuId: string | undefined;
+  let uploadedShortId: string | undefined;
+
   const autoUpload =
     process.argv.includes('--auto-upload') ||
     (process.env.SURV_AUTO_UPLOAD || '').trim().toLowerCase() === 'true';
 
   if (autoUpload && CONFIG.YOUTUBE_CLIENT_ID && CONFIG.YOUTUBE_CLIENT_SECRET && CONFIG.YOUTUBE_REFRESH_TOKEN) {
-    await uploadEpisodeBundleToYouTube(metadataPath);
+    const up = await uploadEpisodeBundleToYouTube(metadataPath);
+    uploadedDocuId = up.documentary.videoId;
+    uploadedShortId = up.bridgeShort.videoId;
+  }
+
+  if (!quickMode) {
+    const shortWords = script.bridgeShort.narrationEs.split(/\s+/).filter(Boolean).length;
+    recordCompletedEpisodeInMemory({
+      memory: perfMemory,
+      entry: {
+        slug: episodeSlug,
+        topicId: topic.id,
+        category: topic.category,
+        narrativeArchetype: script.creativeDna?.narrativeArchetype || creativePlan.narrativeArchetype,
+        thumbnailArchetype: script.creativeDna?.thumbnailArchetype || creativePlan.thumbnailArchetype,
+        accentPalette: script.creativeDna?.accentPalette || creativePlan.accentPalette,
+        narratorVoice,
+        musicVariant: chosenMusicVariant,
+        shortCaptionTheme: script.creativeDna?.shortCaptionTheme || creativePlan.shortCaptionTheme,
+        youtubeTitle: script.youtubeTitle,
+        shortTitle: script.bridgeShort.youtubeTitle,
+        thumbnailHeadline: script.thumbnailHeadline,
+        thumbnailStatBadge: script.thumbnailStatBadge,
+        shortWordCount: shortWords,
+        shortDurationSec: Number(assembledShort.durationSec.toFixed(1)),
+        documentaryVideoId: uploadedDocuId,
+        shortVideoId: uploadedShortId,
+        createdAt: new Date().toISOString(),
+      },
+      usedStockVideoIds: curator.getUsedStockVideoIds(),
+    });
   }
 
   if (
@@ -257,7 +337,7 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
   }
 
   console.log('\n====================================================================');
-  console.log('✅ SIMULACIÓN v3.0 (1080p + HUD BIOMÉTRICO + SHORT LOOP) GENERADA');
+  console.log('✅ SIMULACIÓN v3.5 (AUTO-APRENDIZAJE + ANTI-FÁBRICA) GENERADA');
   console.log(`📁 Carpeta:      ${outDir}`);
   console.log(`🎬 Video 16:9:   ${documentaryPath} (${(assembled.durationSec / 60).toFixed(2)} min)`);
   console.log(`📱 Short 9:16:   ${shortPath} (${assembledShort.durationSec.toFixed(1)} s)`);

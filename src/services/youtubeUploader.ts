@@ -200,12 +200,21 @@ export async function uploadEpisodeBundleToYouTube(
   });
   console.log(`[YouTubeUploader] ✅ Simulación 16:9 publicada: ${docuRes.url}`);
 
+  const enrichedShortDesc = [
+    meta.bridgeShort.description || '',
+    '',
+    `🧬 Simulación completa en el canal: "${meta.youtube.title}"`,
+  ]
+    .join('\n')
+    .trim();
+
   console.log(`[YouTubeUploader] 📱 Subiendo Short 9:16 (${privacy}): "${meta.bridgeShort.title}"...`);
   const shortRes = await uploadVideoToYouTube({
     videoPath: meta.files.bridgeShort,
     title: meta.bridgeShort.title,
-    description: meta.bridgeShort.description,
+    description: enrichedShortDesc,
     tags: Array.from(new Set([...(meta.youtube.tags || []), 'Shorts'])),
+    firstCommentText: meta.bridgeShort.pinnedComment || meta.youtube.pinnedComment,
     privacyStatus: privacy,
   });
   console.log(`[YouTubeUploader] ✅ Short 9:16 publicado: ${shortRes.url}\n`);

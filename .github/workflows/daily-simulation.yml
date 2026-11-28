@@ -19,6 +19,10 @@ on:
         description: 'Privacidad en YouTube (public | unlisted | private)'
         required: false
         default: 'public'
+      force_run:
+        description: 'Forzar ejecución extra ignorando el límite de 2 por día (true | false)'
+        required: false
+        default: 'false'
 
 permissions:
   contents: write
@@ -67,7 +71,9 @@ jobs:
             const mxHour = parseInt(parts.hour, 10);
             console.log(`Hora actual en Ciudad de México: ${mxDate} ${parts.hour}:${parts.minute} | evento=${eventName}`);
 
-            if (eventName === "schedule") {
+            const forceRun = (process.env.FORCE_RUN || "").toLowerCase() === "true";
+            const hasCustomTopic = Boolean((process.env.CUSTOM_TOPIC || "").trim());
+            if ((eventName === "schedule" || eventName === "workflow_dispatch") && !forceRun && !hasCustomTopic) {
               const isMorning = mxHour < 15;
               try {
                 const hist = JSON.parse(fs.readFileSync("data/published_topics.json", "utf8"));
@@ -111,6 +117,8 @@ jobs:
           '
         env:
           GH_EVENT: ${{ github.event_name }}
+          FORCE_RUN: ${{ inputs.force_run || 'false' }}
+          CUSTOM_TOPIC: ${{ inputs.custom_topic || '' }}
 
       - name: Install dependencies & system fonts
         if: steps.schedule_guard.outputs.skip != 'true'

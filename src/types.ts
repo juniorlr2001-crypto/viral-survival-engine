@@ -25,6 +25,50 @@ export type CinemaColorLook =
   | 'cosmos_gold'
   | 'vintage_sepia';
 
+export type NarrativeArchetype =
+  | 'minute_by_minute_shock'
+  | 'myth_vs_physics'
+  | 'level_escalation'
+  | 'patient_zero_mystery'
+  | 'versus_survival_duel';
+
+export type ThumbnailArchetype =
+  | 'editorial_left'
+  | 'editorial_right'
+  | 'cinema_bottom'
+  | 'forensic_dossier';
+
+export type AccentPalette =
+  | 'biolum_cyan'
+  | 'electric_gold'
+  | 'crimson_alert'
+  | 'solar_amber'
+  | 'ice_laser';
+
+export type MusicVariant =
+  | 'biomedical_pulse'
+  | 'abyssal_pressure'
+  | 'clockwork_trauma'
+  | 'neural_synapse';
+
+export type ShortCaptionTheme = 'cyan_pulse' | 'gold_impact' | 'crimson_alert';
+
+export interface CreativeDnaPlan {
+  recommendedCategory: TopicCategory;
+  narrativeArchetype: NarrativeArchetype;
+  narrativeInstructionEs: string;
+  thumbnailArchetype: ThumbnailArchetype;
+  accentPalette: AccentPalette;
+  narratorVoice: 'Fenrir' | 'Charon' | 'Orus';
+  musicVariant: MusicVariant;
+  shortCaptionTheme: ShortCaptionTheme;
+  targetShortMinWords: number;
+  targetShortMaxWords: number;
+  forbiddenStatBadges: string[];
+  forbiddenOpeningPhrases: string[];
+  learningBriefEs: string;
+}
+
 export interface GeoPoint {
   name: string;
   lat: number;
@@ -47,11 +91,11 @@ export interface StatOverlay {
 }
 
 export interface BiometricTelemetry {
-  phaseLabel: string;      // e.g. "FASE 03 // HORA 12:00" or "NIVEL 4 // 4,000 METROS"
-  survivalPct: number;     // 0.1 to 99.0
-  heartRateBpm: number;    // 60 to 210
-  vitalMetricLabel: string;// e.g. "OXÍGENO EN SANGRE: 71%" or "PRESIÓN EXTERNA: 400 ATM"
-  organOrSystem: string;   // e.g. "SISTEMA NERVIOSO CENTRAL" or "PULMONES / ALVÉOLOS"
+  phaseLabel: string;
+  survivalPct: number;
+  heartRateBpm: number;
+  vitalMetricLabel: string;
+  organOrSystem: string;
   dangerLevel: 'LOW' | 'MODERATE' | 'HIGH' | 'CRITICAL' | 'EXTREME';
 }
 
@@ -102,6 +146,7 @@ export interface BridgeShortSpec {
   mapSpec?: MapSpec;
   youtubeTitle: string;
   youtubeDescription: string;
+  pinnedComment?: string;
   hashtags: string[];
 }
 
@@ -111,6 +156,14 @@ export interface DocumentaryScript {
   category: TopicCategory;
   mood: DocuMood;
   colorLook: CinemaColorLook;
+  creativeDna?: {
+    narrativeArchetype: NarrativeArchetype;
+    thumbnailArchetype: ThumbnailArchetype;
+    accentPalette: AccentPalette;
+    narratorVoice: string;
+    musicVariant: MusicVariant;
+    shortCaptionTheme: ShortCaptionTheme;
+  };
   visualStyleGuideEn: string;
   youtubeTitle: string;
   thumbnailHeadline: string;

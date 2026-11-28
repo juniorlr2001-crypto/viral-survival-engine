@@ -501,7 +501,8 @@ function pickBalancedNextCategory(history: PublishedHistory): TopicCategory {
 
 async function discoverNewVerifiedTopicsForCategory(
   category: TopicCategory,
-  history: PublishedHistory
+  history: PublishedHistory,
+  learningBriefEs?: string
 ): Promise<DocumentaryTopic[]> {
   if (!CONFIG.GEMINI_API_KEY) return [];
 
@@ -520,7 +521,7 @@ async function discoverNewVerifiedTopicsForCategory(
   const prompt = `Propón 5 temas 100% REALES y verificables en Wikipedia para un canal de simulación científica y supervivencia en segunda persona (estilo Zack D. Films / Brew / How To Beat).
 Categoría: ${category} (${categoryPrompts[category]}).
 PROHIBIDO repetir cualquiera de estos temas ya usados: ${forbidden}.
-Devuelve EXCLUSIVAMENTE un JSON con formato:
+${learningBriefEs ? `${learningBriefEs}\n` : ''}Devuelve EXCLUSIVAMENTE un JSON con formato:
 {
   "topics": [
     {
@@ -590,6 +591,8 @@ Devuelve EXCLUSIVAMENTE un JSON con formato:
 
 export async function selectNextDocumentaryTopic(options?: {
   category?: TopicCategory;
+  recommendedCategory?: TopicCategory;
+  learningBriefEs?: string;
   topicId?: string;
   customTopic?: string;
   forceDiscover?: boolean;
@@ -618,15 +621,19 @@ export async function selectNextDocumentaryTopic(options?: {
     return exact;
   }
 
-  const targetCategory = options?.category || pickBalancedNextCategory(history);
+  const targetCategory =
+    options?.category ||
+    (options?.recommendedCategory && options.recommendedCategory !== history.lastCategory
+      ? options.recommendedCategory
+      : pickBalancedNextCategory(history));
 
   if (options?.forceDiscover) {
-    await discoverNewVerifiedTopicsForCategory(targetCategory, history);
+    await discoverNewVerifiedTopicsForCategory(targetCategory, history, options?.learningBriefEs);
   }
 
   let pool = getAllKnownTopics().filter(t => t.category === targetCategory && !isTopicAlreadyUsed(t, history));
   if (pool.length === 0) {
-    const discovered = await discoverNewVerifiedTopicsForCategory(targetCategory, history);
+    const discovered = await discoverNewVerifiedTopicsForCategory(targetCategory, history, options?.learningBriefEs);
     pool = discovered.filter(t => !isTopicAlreadyUsed(t, history));
   }
   if (pool.length === 0) {

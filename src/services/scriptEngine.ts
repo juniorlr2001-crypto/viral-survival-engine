@@ -4,6 +4,7 @@ import {
   BiometricTelemetry,
   CameraMotion,
   CinemaColorLook,
+  CreativeDnaPlan,
   DocumentaryScript,
   DocumentaryTopic,
   MapSpec,
@@ -28,6 +29,10 @@ const VALID_COLOR_LOOKS: CinemaColorLook[] = [
   'cosmos_gold',
   'vintage_sepia',
 ];
+
+const DANGLING_SPANISH_WORDS = new Set([
+  'DE', 'DEL', 'LA', 'EL', 'LOS', 'LAS', 'EN', 'CON', 'POR', 'PARA', 'SIN', 'BAJO', 'SOBRE', 'ENTRE', 'HACIA', 'HASTA', 'UN', 'UNA', 'Y', 'O', 'QUE',
+]);
 
 function slugify(input: string): string {
   return input
@@ -125,6 +130,65 @@ function sanitizeVitals(raw: any, chapterIdx: number): BiometricTelemetry {
   };
 }
 
+function sanitizeThumbnailHeadline(rawHeadline: string, fallback = 'ERROR LETAL'): string {
+  const cleaned = String(rawHeadline || '')
+    .toUpperCase()
+    .replace(/[¿?¡!"'.,:;()[\]]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return fallback;
+
+  const words = cleaned.split(' ').slice(0, 4);
+  while (words.length > 1 && DANGLING_SPANISH_WORDS.has(words[words.length - 1])) {
+    words.pop();
+  }
+  const joined = words.join(' ').slice(0, 19).trim();
+  const finalWords = joined.split(' ');
+  while (finalWords.length > 1 && DANGLING_SPANISH_WORDS.has(finalWords[finalWords.length - 1])) {
+    finalWords.pop();
+  }
+  const res = finalWords.join(' ').trim();
+  return res.length >= 4 ? res : fallback;
+}
+
+function sanitizeMobileTitle(rawTitle: string, fallback: string): string {
+  let title = String(rawTitle || fallback).replace(/\s+/g, ' ').trim();
+  if (title.length > 64 && title.includes(':')) {
+    const [left, right] = title.split(':').map(s => s.trim());
+    if (left.length >= 28 && left.length <= 62) title = left;
+    else if (right && right.length >= 28 && right.length <= 62) title = right;
+  }
+  return title.slice(0, 72).trim();
+}
+
+function enforceShortLoopWordBudget(rawText: string, maxWords: number): string {
+  const clean = rawText
+    .replace(/\[[^\]]*\]/g, '')
+    .replace(/\*\*|\*/g, '')
+    .replace(
+      /(?:Si quieres conocer|Para conocer|Mira|Descubre|Encuentra|Ve a ver)\s+(?:la historia completa|el documental completo|la simulación completa|el video completo|toda la verdad)[^.!?]*[.!?]?$/i,
+      ''
+    )
+    .replace(/(?:Suscríbete|Síguenos)[^.!?]*[.!?]?$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const words = clean.split(' ').filter(Boolean);
+  if (words.length <= maxWords + 5) return clean;
+
+  const sentences = clean.split(/(?<=[.!?…])\s+/).filter(Boolean);
+  const kept: string[] = [];
+  let count = 0;
+  for (const s of sentences) {
+    const sWords = s.split(/\s+/).filter(Boolean).length;
+    if (count + sWords > maxWords + 5 && count >= 46) break;
+    kept.push(s);
+    count += sWords;
+  }
+  if (kept.length > 0) return kept.join(' ').trim();
+  return words.slice(0, maxWords).join(' ').replace(/[,;:]$/, '') + '...';
+}
+
 async function callGeminiJson(prompt: string): Promise<any> {
   if (!CONFIG.GEMINI_API_KEY) {
     throw new Error('Falta SURV_GEMINI_API_KEY en .env para redactar el guion de simulación.');
@@ -140,9 +204,7 @@ async function callGeminiJson(prompt: string): Promise<any> {
   let lastError = '';
 
   for (let round = 1; round <= 3; round++) {
-    if (round > 1) {
-      await new Promise(r => setTimeout(r, round * 10_000));
-    }
+    if (round > 1) await new Promise(r => setTimeout(r, round * 10_000));
     for (const model of models) {
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(CONFIG.GEMINI_API_KEY)}`;
@@ -152,7 +214,7 @@ async function callGeminiJson(prompt: string): Promise<any> {
           body: JSON.stringify({
             contents: [{ role: 'user', parts: [{ text: prompt }] }],
             generationConfig: {
-              temperature: 0.72,
+              temperature: 0.75,
               maxOutputTokens: 32768,
               responseMimeType: 'application/json',
             },
@@ -181,9 +243,10 @@ async function callGeminiJson(prompt: string): Promise<any> {
 
 export async function generateDocumentaryScript(
   topic: DocumentaryTopic,
-  options: { quickMode?: boolean } = {}
+  options: { quickMode?: boolean; creativePlan?: CreativeDnaPlan } = {}
 ): Promise<DocumentaryScript> {
   const isQuick = Boolean(options.quickMode);
+  const plan = options.creativePlan;
   const chapterCount = isQuick ? 2 : 6;
   const beatsPerChapter = isQuick ? 6 : 12;
   const wordsPerChapter = isQuick ? '75 a 95' : '215 a 245';
@@ -191,59 +254,69 @@ export async function generateDocumentaryScript(
     ? '160 a 190 palabras (~1 min)'
     : '1,320 a 1,460 palabras (8.5 a 9.5 minutos de simulación intensa sin relleno)';
 
+  const shortMinW = plan?.targetShortMinWords || 62;
+  const shortMaxW = plan?.targetShortMaxWords || 74;
+
   const factsBlock = topic.verifiedFacts
     ? topic.verifiedFacts.slice(0, 4200)
     : 'Usa únicamente hechos científicos, médicos y físicos reales verificados.';
 
-  const prompt = `Eres director jefe de simulaciones científicas y de supervivencia viral para YouTube (estilo Zack D. Films / Brew / How To Beat / Kurzgesagt Dark / Veritasium) en español latinoamericano neutro.
+  const narrativeBlock = plan
+    ? `\nESTRUCTURA NARRATIVA ROTATIVA DE ESTE EPISODIO (ANTI-MONOTONÍA):\n- Arquetipo asignado: ${plan.narrativeInstructionEs}\n- PROHIBIDO empezar el título igual que episodios recientes: ${plan.forbiddenOpeningPhrases.join(' | ') || 'ninguno'}.\n- PROHIBIDO repetir estos badges de esquina ya usados: ${plan.forbiddenStatBadges.join(', ')}.`
+    : '';
+
+  const learningBlock = plan?.learningBriefEs ? `\n${plan.learningBriefEs}\n` : '';
+
+  const thumbCompositionCue =
+    plan?.thumbnailArchetype === 'editorial_right'
+      ? 'el fenómeno biológico/físico hiperrealista y brillante DEBE ubicarse en el LADO IZQUIERDO (tercio izquierdo), dejando el LADO DERECHO oscuro y limpio para el texto'
+      : plan?.thumbnailArchetype === 'cinema_bottom'
+        ? 'el sujeto o fenómeno físico/médico brillante DEBE ubicarse en el CENTRO SUPERIOR del encuadre, dejando el TERCIO INFERIOR más oscuro para el titular'
+        : 'el sujeto o fenómeno biológico/físico brillante DEBE ubicarse en el LADO DERECHO (tercio derecho), dejando el LADO IZQUIERDO oscuro y limpio para el texto';
+
+  const prompt = `Eres director jefe de simulaciones científicas y de supervivencia viral para YouTube (estilo Zack D. Films / Brew / How To Beat / Veritasium) en español latinoamericano neutro, diseñado para ENGANCHAR A TODO TIPO DE PÚBLICO desde el segundo 0.0.
 
 TEMA VERIFICADO:
 - Título semilla: ${topic.titleSeed}
 - Enfoque: ${topic.angle}
 - Categoría: ${topic.category}
 - Atmósfera visual base: ${topic.visualTheme}
-
+${narrativeBlock}
+${learningBlock}
 DOSSIER CIENTÍFICO/HISTÓRICO REAL (Wikipedia):
 ${factsBlock}
 
-TAREA:
-Escribe un guion de SIMULACIÓN EN SEGUNDA PERSONA ("Tú / Tu cuerpo / Tus pulmones") diseñado específicamente para ENGANCHAR AL PÚBLICO MÁS FRÍO desde el segundo 0.0 y retenerlo hasta el final mediante una ESCALADA PROGRESIVA DE 6 FASES (con telemetría biométrica en pantalla: probabilidad de supervivencia cayendo de ~96% hasta el punto crítico ~0.5% en la Fase 5, y el protocolo científico real de salvación o desenlace en la Fase 6).
-
-REQUISITOS ESTRICTOS DE NARRACIÓN PARA PÚBLICO FRÍO:
-1. Extensión total: ${totalTargetWords}, dividido en exactamente ${chapterCount} fases (capítulos).
-2. Cada fase DEBE tener ${wordsPerChapter} palabras de narración directa, visceral y ultra clara (hablándole a "ti" en segunda persona o combinando la simulación en tu cuerpo con el caso humano real documentado; cero relleno poético, sin markdown ni asteriscos).
-3. Fase 1 (GANCHO ANTI-PÚBLICO FRÍO EN SEGUNDO 0.0): Arranca en el segundo 0 con la situación física o biológica inmediata ("Si una sola gota de...", "En el primer segundo en que...", "A diez metros bajo el agua tus pulmones..."). PROHIBIDO saludar.
-4. Cada fase incluye un objeto "vitals" con la telemetría biométrica exacta de ese momento:
-   - "phaseLabel": ej. "FASE 01 // MINUTO 00:05" o "NIVEL 03 // 1,000 METROS"
-   - "survivalPct": número de 0.1 a 99 (ej. Fase 1: 96, Fase 2: 74, Fase 3: 45, Fase 4: 16, Fase 5: 0.8, Fase 6: 85)
-   - "heartRateBpm": número de 60 a 205 (ej. 82, 115, 142, 175, 198, 95)
-   - "vitalMetricLabel": medición clave corta (ej. "OXÍGENO EN SANGRE: 72%", "PRESIÓN: 9 ATMÓSFERAS", "TEMP INTERNA: 41.8°C")
-   - "organOrSystem": órgano o sistema bajo estrés (ej. "SISTEMA NERVIOSO CENTRAL", "ALVÉOLOS PULMONARES")
-5. Cada capítulo DEBE tener exactamente ${beatsPerChapter} planos visuales ("scenes", 72 planos en total, cortes cada ~6-7 segundos):
-   - ~7 planos "video_broll" con 3 búsquedas cortas en inglés ("videoSearchQueries", 2-3 palabras simples).
-   - 2 planos "ai_cinema" con prompt cinematográfico 70mm / simulación médica hiperrealista EN INGLÉS ("visualPromptEn").
-   - 1 plano "biometric_hud" (mostrará en pantalla el monitor biométrico con la barra de supervivencia y ECG).
-   - 1 plano "stat_dossier" con cifra clave ("statOverlay": { "eyebrow", "value", "label", "detail" }).
-   - 1 plano "animated_map" o "archival_evidence" cuando aplique.
-6. "bridgeShort" (DISEÑO VIRAL FASE 2 Y 3 — LOOP CIRCULAR INFINITO DE 33 A 39 SEGUNDOS):
-   - "narrationEs": 84 a 98 palabras exactas en segunda persona.
+REGLAS ESTRICTAS PARA PÚBLICO FRÍO Y ANTI-EFECTO FÁBRICA:
+1. Extensión 16:9: ${totalTargetWords}, dividido en exactamente ${chapterCount} fases de ${wordsPerChapter} palabras cada una en segunda persona ("Tú / Tu cuerpo / Tus pulmones"), directo, visceral, cero relleno poético y sin markdown.
+2. SEGUNDO 0.0 (COLD OPEN UNIVERSAL): Arranca en la primera sílaba con el peligro físico o biológico directo sobre el espectador ("En el primer segundo en que...", "Si cometes este movimiento...", "Una sola gota basta para..."). PROHIBIDO saludar o dar introducciones lentas.
+3. "youtubeTitle" (EMPAQUETADO MÓVIL <= 58 CARACTERES):
+   - Máximo 58 caracteres ideales (tope absoluto 64 caracteres) para verse COMPLETO sin cortarse en celulares.
+   - Comprensible por un adolescente y un adulto por igual en 1 segundo. Evita dos puntos ":" innecesarios.
+4. Cada fase incluye "vitals" reales coherentes con ese instante ("phaseLabel", "survivalPct", "heartRateBpm", "vitalMetricLabel", "organOrSystem") y exactamente ${beatsPerChapter} planos ("scenes", 72 cortes rápidos cada ~6.5s):
+   - ~7 planos "video_broll" con 3 búsquedas cortas en inglés ("videoSearchQueries").
+   - 2 planos "ai_cinema" con prompt 70mm bien iluminado y realista EN INGLÉS ("visualPromptEn", sin texto).
+   - 1 plano "biometric_hud", 1 plano "stat_dossier" con cifra exacta ("statOverlay"), y "animated_map" o "archival_evidence" cuando aplique.
+5. "bridgeShort" (DISEÑO VIRAL DE BUCLE PERFECTO — 24 A 29 SEGUNDOS):
+   - "narrationEs": ESTRICTAMENTE ENTRE ${shortMinW} Y ${shortMaxW} PALABRAS en segunda persona.
    - Segundos 0-2: Gancho biológico/físico instantáneo imposible de deslizar.
-   - Segundos 2-30: Escalada rápida minuto a minuto con cifras exactas.
-   - Segundos 30-36 (LOOP CIRCULAR): PROHIBIDO despedirse o decir "Mira el video completo en el canal". La última oración debe revelar el dato más inquietante y terminar con un conector que enganche gramaticalmente con la primera palabra del segundo 0:00.
-   - Incluye 14 búsquedas de video vertical ("videoSearchQueries") y 3 prompts heroicos ("visualPromptsEn").
-7. "thumbnailHeadline": 2 a 3 PALABRAS ULTRA CORTAS EN MAYÚSCULAS (máx 14 chars en total) de alto impacto para público frío (ej. "99% MUERE AQUÍ", "NO SALTES", "1 GOTA BASTA", "0.1% VIVE", "45 SEGUNDOS", "NO NADES ASÍ").
-8. "thumbnailStatBadge": dato corto explosivo para la esquina superior derecha (máx 11 chars, ej. "0.1% VIVE", "9 ATM", "195 BPM", "-40°C", "45 SEG").
-9. "thumbnailPromptEn": póster 16:9 hiperrealista de altísimo CTR en inglés con COMPOSICIÓN REGLA DE TERCIOS: el sujeto o fenómeno biológico/físico dramático ubicado limpiamente en el LADO DERECHO del encuadre (tercio derecho), dejando el LADO IZQUIERDO oscuro y limpio para el texto. Iluminación cinematográfica 70mm de alto contraste, SIN texto, SIN letras.
+   - Segundos 2-24: Escalada rápida con datos exactos y cómo afecta a tu cuerpo.
+   - Últimos 3 segundos (LOOP CIRCULAR): PROHIBIDO despedirse o decir "Mira el video completo". Cierra con un conector intrigante que enganche gramaticalmente con la primera palabra del segundo 0:00.
+   - "pinnedComment": Pregunta rápida A vs B sobre qué haría el espectador para explotar comentarios en el Short + referencia natural al título completo en el canal.
+   - Incluye 15 búsquedas verticales ("videoSearchQueries") y 3 prompts verticales ("visualPromptsEn").
+6. MINIATURA 16:9 DE ALTO BRILLO Y CTR:
+   - "thumbnailHeadline": 2 o 3 PALABRAS COMPLETAS EN ESPAÑOL EN MAYÚSCULAS (máx 14 chars en total, ej. "NO SALTES", "1 GOTA BASTA", "45 SEGUNDOS", "NO NADES ASÍ", "PULMÓN ROTO"). PROHIBIDO frases cortadas a la mitad como "11KM BAJO" o terminar en preposición ("BAJO", "DE", "EN").
+   - "thumbnailStatBadge": dato corto ESPECÍFICO Y ÚNICO de este caso (máx 11 chars, ej. "1,100 ATM", "195 BPM", "-40°C", "15 SEG", "95% FALLA"). PROHIBIDO usar "0.1% VIVE".
+   - "thumbnailPromptEn": póster hiperrealista 70mm EN INGLÉS MUY BIEN ILUMINADO Y COLORIDO (sujeto brillante y nítido en pantallas pequeñas, NUNCA oscuro ni negro sobre negro): ${thumbCompositionCue}. SIN texto, SIN letras.
 
-DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
+DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
 {
   "colorLook": "biomedical_cyan | ocean_noir | jungle_emerald | arctic_steel | coldwar_tungsten | cosmos_gold | vintage_sepia",
   "visualStyleGuideEn": "string",
-  "youtubeTitle": "string (máx 75 chars)",
-  "thumbnailHeadline": "string (2-3 palabras cortas mayúsculas)",
-  "thumbnailSubBadge": "string (máx 22 chars, ej: SIMULACIÓN REAL)",
-  "thumbnailStatBadge": "string (máx 11 chars)",
-  "thumbnailPromptEn": "string",
+  "youtubeTitle": "string (<= 58 chars ideal)",
+  "thumbnailHeadline": "string (2-3 palabras completas mayúsculas)",
+  "thumbnailSubBadge": "string (máx 20 chars)",
+  "thumbnailStatBadge": "string (máx 11 chars, específico y sin repetir 0.1% VIVE)",
+  "thumbnailPromptEn": "string (alto brillo y contraste sobre el sujeto, sin texto)",
   "primaryMapSpec": {
     "title": "string",
     "from": { "name": "string", "lat": 0, "lon": 0 },
@@ -253,7 +326,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
   },
   "youtubeDescriptionIntro": "string",
   "youtubeTags": ["12 tags en español"],
-  "pinnedComment": "string (pregunta de supervivencia A vs B para generar debate masivo en comentarios)",
+  "pinnedComment": "string (pregunta A vs B de supervivencia)",
   "chapters": [
     {
       "chapterNumber": 1,
@@ -286,13 +359,14 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
     }
   ],
   "bridgeShort": {
-    "hookTitle": "string (máx 32 chars)",
-    "narrationEs": "string (84-98 palabras, loop circular sin despedida)",
+    "hookTitle": "string (máx 30 chars)",
+    "narrationEs": "string (${shortMinW}-${shortMaxW} palabras exactas, loop circular sin despedida)",
     "visualPromptsEn": ["p1", "p2", "p3"],
-    "videoSearchQueries": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14"],
+    "videoSearchQueries": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15"],
     "pexelsFallbackQueries": ["q1", "q2", "q3", "q4"],
-    "youtubeTitle": "string (incluye #Shorts)",
+    "youtubeTitle": "string (máx 65 chars, incluye #Shorts)",
     "youtubeDescription": "string",
+    "pinnedComment": "string (pregunta rápida A vs B para comentarios del Short)",
     "hashtags": ["#Supervivencia", "#Ciencia", "#CuerpoHumano", "#Simulacion", "#Shorts"]
   }
 }`;
@@ -316,7 +390,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
       const src = rawScenes[s] || rawScenes[s % Math.max(1, rawScenes.length)] || {};
       let vType: BeatVisualType = VALID_VISUAL_TYPES.includes(src.visualType)
         ? src.visualType
-        : s === 0 || s === 6
+        : s === 0
           ? 'ai_cinema'
           : s === 2
             ? 'biometric_hud'
@@ -355,7 +429,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
         visualType: vType,
         visualPromptEn: String(
           src.visualPromptEn ||
-            `${topic.visualTheme}, feature-film 70mm cinema and biomedical simulation photography, dramatic lighting, no text, no watermark`
+            `${topic.visualTheme}, feature-film 70mm cinema and biomedical simulation photography, luminous high-contrast lighting, no text, no watermark`
         ).trim(),
         videoSearchQueries,
         pexelsFallbackQuery: fallbackQ,
@@ -374,7 +448,6 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
       scenes[0].visualType = 'ai_cinema';
     }
 
-    // Guarantee 1 live Biometric & Survival HUD card in every chapter so the viewer tracks the 96% -> 0.5% countdown!
     if (!hasBiometricBeat && scenes.length >= 3) {
       scenes[2].visualType = 'biometric_hud';
       scenes[2].biometricHud = vitals;
@@ -403,22 +476,20 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
     : normalizedChapters[0].scenes.slice(0, 3).map((sc: any) => sc.visualPromptEn);
 
   const shortVidQueries = Array.isArray(rawShort.videoSearchQueries) && rawShort.videoSearchQueries.length >= 4
-    ? rawShort.videoSearchQueries.slice(0, 15).map((s: any) => String(s).trim()).filter(Boolean)
+    ? rawShort.videoSearchQueries.slice(0, 16).map((s: any) => String(s).trim()).filter(Boolean)
     : normalizedChapters
         .flatMap((c: any) => c.scenes.map((sc: any) => sc.videoSearchQueries[0]))
         .filter(Boolean)
-        .slice(0, 15);
+        .slice(0, 16);
 
   const shortPexels = Array.isArray(rawShort.pexelsFallbackQueries) && rawShort.pexelsFallbackQueries.length >= 3
     ? rawShort.pexelsFallbackQueries.slice(0, 8).map((s: any) => String(s).trim())
     : shortVidQueries.slice(0, 6);
 
-  const shortNarration = String(rawShort.narrationEs || normalizedChapters[0].narrationEs.slice(0, 520))
-    .replace(/\[[^\]]*\]/g, '')
-    .replace(/\*\*|\*/g, '')
-    .replace(/(?:Si quieres conocer|Para conocer|Mira|Descubre|Encuentra)\s+(?:la historia completa|el documental completo|la simulación completa|toda la verdad)[^.!?]*[.!?]?$/i, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  const shortNarration = enforceShortLoopWordBudget(
+    String(rawShort.narrationEs || normalizedChapters[0].narrationEs.slice(0, 420)),
+    shortMaxW
+  );
 
   const slug = `${slugify(topic.id)}-${new Date().toISOString().slice(0, 10)}`;
   const colorLook: CinemaColorLook = VALID_COLOR_LOOKS.includes(raw.colorLook)
@@ -427,20 +498,40 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
       ? 'biomedical_cyan'
       : 'ocean_noir';
 
+  const cleanYoutubeTitle = sanitizeMobileTitle(raw.youtubeTitle, topic.titleSeed);
+  const cleanHeadline = sanitizeThumbnailHeadline(raw.thumbnailHeadline, 'ERROR LETAL');
+
+  let cleanStatBadge = raw.thumbnailStatBadge
+    ? String(raw.thumbnailStatBadge).trim().toUpperCase().slice(0, 14)
+    : undefined;
+  if (cleanStatBadge && (cleanStatBadge === '0.1% VIVE' || plan?.forbiddenStatBadges?.includes(cleanStatBadge))) {
+    cleanStatBadge = `${normalizedChapters[4]?.vitals?.heartRateBpm || 190} BPM`;
+  }
+
   return {
     topicId: topic.id,
     slug,
     category: topic.category,
     mood: topic.mood,
     colorLook,
+    creativeDna: plan
+      ? {
+          narrativeArchetype: plan.narrativeArchetype,
+          thumbnailArchetype: plan.thumbnailArchetype,
+          accentPalette: plan.accentPalette,
+          narratorVoice: plan.narratorVoice,
+          musicVariant: plan.musicVariant,
+          shortCaptionTheme: plan.shortCaptionTheme,
+        }
+      : undefined,
     visualStyleGuideEn: String(
       raw.visualStyleGuideEn ||
-        `${topic.visualTheme}, feature-film 70mm anamorphic and biomedical simulation cinematography, ultra sharp, no text, no watermarks`
+        `${topic.visualTheme}, feature-film 70mm anamorphic and biomedical simulation cinematography, luminous high contrast, ultra sharp, no text, no watermarks`
     ).trim(),
-    youtubeTitle: String(raw.youtubeTitle || topic.titleSeed).trim().slice(0, 95),
-    thumbnailHeadline: String(raw.thumbnailHeadline || '99% FALLA AQUÍ').trim().toUpperCase().slice(0, 24),
-    thumbnailSubBadge: String(raw.thumbnailSubBadge || 'SIMULACIÓN REAL').trim().toUpperCase().slice(0, 24),
-    thumbnailStatBadge: raw.thumbnailStatBadge ? String(raw.thumbnailStatBadge).trim().toUpperCase().slice(0, 14) : '0.1% VIVE',
+    youtubeTitle: cleanYoutubeTitle,
+    thumbnailHeadline: cleanHeadline,
+    thumbnailSubBadge: String(raw.thumbnailSubBadge || 'SIMULACIÓN REAL').trim().toUpperCase().slice(0, 22),
+    thumbnailStatBadge: cleanStatBadge,
     thumbnailPromptEn: String(raw.thumbnailPromptEn || topic.visualTheme).trim(),
     primaryMapSpec,
     youtubeDescriptionIntro: String(raw.youtubeDescriptionIntro || topic.angle).trim(),
@@ -450,19 +541,23 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO CON ESTA ESTRUCTURA:
     pinnedComment: String(raw.pinnedComment || '¿Qué harías tú en los primeros 10 segundos? Te leemos en los comentarios.').trim(),
     chapters: normalizedChapters,
     bridgeShort: {
-      hookTitle: String(rawShort.hookTitle || raw.thumbnailHeadline || 'LÍMITE VITAL').trim().slice(0, 36),
+      hookTitle: String(rawShort.hookTitle || cleanHeadline).trim().slice(0, 32),
       narrationEs: shortNarration,
       visualPromptsEn: shortPrompts,
       videoSearchQueries: shortVidQueries,
       pexelsFallbackQueries: shortPexels,
       mapSpec: sanitizeMapSpec(rawShort.mapSpec) || primaryMapSpec,
-      youtubeTitle: String(rawShort.youtubeTitle || `${topic.titleSeed.slice(0, 68)} #Shorts`).trim().slice(0, 95),
+      youtubeTitle: String(rawShort.youtubeTitle || `${cleanYoutubeTitle.slice(0, 56)} #Shorts`).trim().slice(0, 85),
       youtubeDescription: String(
         rawShort.youtubeDescription ||
-          `Simulación completa en nuestro canal ${CONFIG.CHANNEL_NAME}.`
+          `Simulación completa en el canal @${CONFIG.CHANNEL_NAME}: "${cleanYoutubeTitle}".`
+      ).trim(),
+      pinnedComment: String(
+        rawShort.pinnedComment ||
+          `¿Qué harías tú en los primeros 10 segundos? 👇 Simulación completa "${cleanYoutubeTitle}" en el canal @${CONFIG.CHANNEL_NAME}`
       ).trim(),
       hashtags: Array.isArray(rawShort.hashtags) && rawShort.hashtags.length > 0
-        ? rawShort.hashtags.slice(0, 6).map((h: any) => String(h).trim())
+        ? rawShort.hashtags.slice(0, 5).map((h: any) => String(h).trim())
         : ['#Supervivencia', '#Ciencia', '#CuerpoHumano', '#Simulacion', '#Shorts'],
     },
   };

@@ -695,79 +695,69 @@ export async function buildKeyQuoteOverlayPng(params: {
 }
 
 /**
- * Upgraded v3.0 Short Kinetic Overlay with Dynamic Survival Probability Bar along the top safe zone!
+ * Upgraded v3.5 Loop-Optimized Short Kinetic Overlay:
+ * - Preserves the top safe-zone Live Survival Probability Telemetry (98% -> 1.2%)
+ * - Eliminates the giant bottom `SIMULACIÓN COMPLETA` banner & duplicate progress bar (`y=1475..1676`)
+ *   that collided with YouTube Shorts' native UI and caused early swipes before the circular loop!
+ * - Rotates across 3 kinetic typography themes (`cyan_pulse`, `gold_impact`, `crimson_alert`).
  */
 export async function buildShortKineticOverlayPng(params: {
   outPath: string;
   hookTitle: string;
   captionChunk: string;
   channelName: string;
-  progress: number; // 0..1
+  progress: number;
   showCta: boolean;
   mood: DocuMood;
+  captionTheme?: 'cyan_pulse' | 'gold_impact' | 'crimson_alert';
 }): Promise<string> {
   const width = 1080;
   const height = 1920;
-  const accent = MOOD_ACCENTS[params.mood] || MOOD_ACCENTS.survival;
+  const theme = params.captionTheme || 'cyan_pulse';
+  const highlightColor =
+    theme === 'cyan_pulse' ? '#00F5D4' : theme === 'crimson_alert' ? '#FF4D4D' : '#FFE600';
 
-  const safeHook = escXml(params.hookTitle.toUpperCase().slice(0, 34));
-  const captionLines = wrapLines(params.captionChunk.toUpperCase(), 16, 3);
-  const safeChan = escXml(params.channelName.toUpperCase());
+  const safeHook = escXml(params.hookTitle.toUpperCase().slice(0, 32));
+  const captionLines = wrapLines(params.captionChunk.toUpperCase(), 15, 3);
 
-  // Simulated survival countdown percentage across the Short (98% -> 1.2%)
-  const liveSurvPct = Math.max(0.5, Number((98 * Math.pow(1 - params.progress * 0.92, 1.8)).toFixed(1)));
+  const liveSurvPct = Math.max(0.6, Number((98 * Math.pow(1 - params.progress * 0.92, 1.8)).toFixed(1)));
   const survColor = getSurvivalColor(liveSurvPct);
 
-  const startY = 1230 - (captionLines.length - 1) * 44;
+  const startY = 1120 - (captionLines.length - 1) * 44;
   const captionSvg = captionLines
     .map((line, i) =>
       outlinedSvgText({
         x: width / 2,
-        y: startY + i * 86,
+        y: startY + i * 88,
         text: line,
-        fontSize: 70,
-        fill: i === captionLines.length - 1 ? '#FACC15' : '#FFFFFF',
+        fontSize: 74,
+        fill: i === captionLines.length - 1 ? highlightColor : '#FFFFFF',
         strokeColor: '#020617',
-        strokeWidth: 14,
-        letterSpacing: 1,
+        strokeWidth: 15,
+        letterSpacing: 1.2,
       })
     )
     .join('');
 
-  const ctaSvg = params.showCta
-    ? `<rect x="96" y="1475" width="888" height="96" rx="20" fill="${accent.primary}"/>
-       <text x="540" y="1536" text-anchor="middle" fill="#020617" font-family="Arial Black, Segoe UI, sans-serif" font-size="34" font-weight="900">SIMULACIÓN COMPLETA EN EL CANAL</text>`
-    : '';
-
-  const barW = 860;
-  const barFillW = Math.max(18, Math.round(barW * Math.max(0, Math.min(1, params.progress))));
+  const showTopHook = params.progress <= 0.42;
+  const topSvg = showTopHook
+    ? `<rect x="92" y="148" width="896" height="72" rx="36" fill="#020617" fill-opacity="0.84" stroke="${survColor}" stroke-width="3"/>
+       <text x="540" y="195" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, Liberation Sans, Segoe UI, sans-serif" font-size="29" font-weight="900" letter-spacing="1.5">${safeHook}</text>
+       <rect x="310" y="232" width="460" height="46" rx="23" fill="#020617" fill-opacity="0.88" stroke="${survColor}" stroke-width="2"/>
+       <text x="540" y="263" text-anchor="middle" fill="${survColor}" font-family="Consolas, Arial Black, monospace" font-size="23" font-weight="900" letter-spacing="2">⚡ SUPERVIVENCIA: ${liveSurvPct}%</text>`
+    : `<rect x="310" y="156" width="460" height="48" rx="24" fill="#020617" fill-opacity="0.88" stroke="${survColor}" stroke-width="2.5"/>
+       <text x="540" y="188" text-anchor="middle" fill="${survColor}" font-family="Consolas, Arial Black, monospace" font-size="24" font-weight="900" letter-spacing="2">⚡ SUPERVIVENCIA: ${liveSurvPct}%</text>`;
 
   const svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="sTop" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#020617" stop-opacity="0.82"/>
-        <stop offset="24%" stop-color="#020617" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="sBot" x1="0%" y1="100%" x2="0%" y2="0%">
-        <stop offset="0%" stop-color="#020617" stop-opacity="0.86"/>
-        <stop offset="44%" stop-color="#020617" stop-opacity="0"/>
+      <linearGradient id="sMid" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#020617" stop-opacity="0.55"/>
+        <stop offset="48%" stop-color="#020617" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <rect width="${width}" height="${height}" fill="url(#sTop)"/>
-    <rect width="${width}" height="${height}" fill="url(#sBot)"/>
-
-    <!-- Top Safe-Zone Hook Pill + Live Survival Probability Readout -->
-    <rect x="88" y="148" width="904" height="74" rx="37" fill="#020617" fill-opacity="0.84" stroke="${survColor}" stroke-width="3"/>
-    <text x="540" y="196" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, Segoe UI, sans-serif" font-size="29" font-weight="900" letter-spacing="1.5">${safeHook}</text>
-    <rect x="310" y="236" width="460" height="48" rx="24" fill="#020617" fill-opacity="0.88" stroke="${survColor}" stroke-width="2"/>
-    <text x="540" y="268" text-anchor="middle" fill="${survColor}" font-family="Consolas, Arial Black, monospace" font-size="24" font-weight="900" letter-spacing="2">⚡ SUPERVIVENCIA: ${liveSurvPct}%</text>
-
+    <rect width="${width}" height="${height}" fill="url(#sMid)"/>
+    ${topSvg}
     ${captionSvg}
-    ${ctaSvg}
-
-    <rect x="110" y="1628" width="${barW}" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.22"/>
-    <rect x="110" y="1628" width="${barFillW}" height="8" rx="4" fill="${survColor}"/>
-    <text x="540" y="1676" text-anchor="middle" fill="#CBD5E1" fill-opacity="0.82" font-family="Consolas, Segoe UI, sans-serif" font-size="24" font-weight="700" letter-spacing="4">${safeChan}</text>
   </svg>`;
 
   fs.mkdirSync(path.dirname(params.outPath), { recursive: true });
