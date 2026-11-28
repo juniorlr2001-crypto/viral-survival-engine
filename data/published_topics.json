@@ -2,21 +2,25 @@
   "usedIds": [
     "ameba-comecerebros-naegleria",
     "corriente-resaca-error-mortal",
-    "niveles-profundidad-oceano-cuerpo"
+    "niveles-profundidad-oceano-cuerpo",
+    "elevador-caida-libre-fisica"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
     "corriente_de_resaca",
     "rip_current",
     "zona_hadal",
-    "deep_sea"
+    "deep_sea",
+    "ascensor",
+    "elevator"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
     "el_error_en_los_primeros_30_segundos_que_ahoga_al_95_en_la_playa_como_escapar_de_una_corriente_de_resaca",
-    "que_le_pasa_a_tu_cuerpo_en_cada_nivel_del_oceano_de_10_metros_hasta_los_11_000_metros"
+    "que_le_pasa_a_tu_cuerpo_en_cada_nivel_del_oceano_de_10_metros_hasta_los_11_000_metros",
+    "por_que_saltar_en_un_elevador_que_cae_es_mortal_y_la_unica_postura_fisica_que_salva_tu_vida"
   ],
-  "lastCategory": "escalada_niveles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -38,6 +42,13 @@
       "wikiTitleEs": "Zona_hadal",
       "titleSeed": "¿Qué le pasa a tu cuerpo en cada nivel del océano? De 10 metros hasta los 11,000 metros",
       "usedAt": "2026-11-27T21:53:54.463Z"
+    },
+    {
+      "id": "elevador-caida-libre-fisica",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Ascensor",
+      "titleSeed": "Por qué saltar en un elevador que cae es mortal y la única postura física que salva tu vida",
+      "usedAt": "2026-11-28T08:51:23.908Z"
     }
   ]
 }
