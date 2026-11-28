@@ -32,8 +32,8 @@ export const CONFIG = {
 
   CHANNEL_NAME: (process.env.SURV_CHANNEL_NAME || 'AlertaBiometrica').trim(),
 
-  // Visual & quota guardrails (11 scene images + 1 thumbnail = 12/ep -> fits 3 full episodes/day inside 10,000 free Cloudflare neurons)
-  MAX_AI_IMAGES_PER_EPISODE: 11,
+  // Visual & quota guardrails (fits 2 episodes/day comfortably inside 10,000 free Cloudflare daily neurons)
+  MAX_AI_IMAGES_PER_EPISODE: 14,
   MAX_AI_VIDEO_CLIPS_PER_EPISODE: 2,
   CINEMA_LETTERBOX: true,
 };
