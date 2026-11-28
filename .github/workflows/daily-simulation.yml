@@ -139,6 +139,8 @@ jobs:
           SURV_YOUTUBE_REFRESH_TOKEN: ${{ secrets.SURV_YOUTUBE_REFRESH_TOKEN }}
           SURV_YOUTUBE_PRIVACY: ${{ inputs.privacy || secrets.SURV_YOUTUBE_PRIVACY || 'public' }}
           SURV_CHANNEL_NAME: ${{ secrets.SURV_CHANNEL_NAME || 'AlertaBiometrica' }}
+          SURV_TELEGRAM_BOT_TOKEN: ${{ secrets.SURV_TELEGRAM_BOT_TOKEN }}
+          SURV_TELEGRAM_CHAT_ID: ${{ secrets.SURV_TELEGRAM_CHAT_ID }}
           SURV_AUTO_UPLOAD: 'true'
           SURV_CLEAN_WORK: 'true'
         run: |

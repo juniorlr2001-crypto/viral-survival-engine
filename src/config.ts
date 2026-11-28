@@ -32,6 +32,10 @@ export const CONFIG = {
 
   CHANNEL_NAME: (process.env.SURV_CHANNEL_NAME || 'AlertaBiometrica').trim(),
 
+  // Optional $0 Telegram Bot delivery for instant TikTok / Reels / Facebook cross-posting
+  TELEGRAM_BOT_TOKEN: (process.env.SURV_TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '').trim(),
+  TELEGRAM_CHAT_ID: (process.env.SURV_TELEGRAM_CHAT_ID || process.env.TELEGRAM_CHAT_ID || '').trim(),
+
   // Visual & quota guardrails (fits 2 episodes/day comfortably inside 10,000 free Cloudflare daily neurons)
   MAX_AI_IMAGES_PER_EPISODE: 14,
   MAX_AI_VIDEO_CLIPS_PER_EPISODE: 2,
