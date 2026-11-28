@@ -1,10 +1,7 @@
 name: Viral Survival Simulation 9AM & 3PM Cloud Auto-Publish
 
 on:
-  schedule:
-    # Malla continua 24h cada 30 minutos para eliminar cualquier desfase de cola de GitHub Actions.
-    # schedule_guard publica exactamente 1 episodio en la tanda de las 9:00 AM y 1 en la de las 3:00 PM (America/Mexico_City).
-    - cron: '12,42 * * * *'
+  # Disparado puntualmente a las 9:00 AM y 3:00 PM (America/Mexico_City) vía cron-job.org (cero disparos de madrugada de GitHub)
   workflow_dispatch:
     inputs:
       category:
@@ -74,6 +71,11 @@ jobs:
             const forceRun = (process.env.FORCE_RUN || "").toLowerCase() === "true";
             const hasCustomTopic = Boolean((process.env.CUSTOM_TOPIC || "").trim());
             if ((eventName === "schedule" || eventName === "workflow_dispatch") && !forceRun && !hasCustomTopic) {
+              if (mxHour < 8 || mxHour >= 21) {
+                console.log(`⏸️ Fuera de horario diurno (${parts.hour}:${parts.minute} MX). Omitiendo.`);
+                fs.appendFileSync(process.env.GITHUB_OUTPUT, "skip=true\n");
+                process.exit(0);
+              }
               const isMorning = mxHour < 15;
               try {
                 const hist = JSON.parse(fs.readFileSync("data/published_topics.json", "utf8"));
