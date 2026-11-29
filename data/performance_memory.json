@@ -1,7 +1,31 @@
 {
-  "updatedAt": "2026-11-28T08:51:36.516Z",
+  "updatedAt": "2026-11-29T21:21:10.034Z",
   "channelSubscribers": 5,
   "liveVideos": [
+    {
+      "videoId": "-JsO3gaOUg8",
+      "title": "Por qué saltar en un ascensor en caída es mortal",
+      "publishedAt": "2026-11-28T08:52:02Z",
+      "durationSec": 590,
+      "isShort": false,
+      "views": 7,
+      "likes": 0,
+      "comments": 1,
+      "likeRate": 0,
+      "compositeScore": 26.6
+    },
+    {
+      "videoId": "pro1NElPwrM",
+      "title": "Por qué SALTAR en un ELEVADOR que cae es MORTAL 🛑 #Shorts",
+      "publishedAt": "2026-11-28T08:51:59Z",
+      "durationSec": 20,
+      "isShort": true,
+      "views": 1065,
+      "likes": 10,
+      "comments": 2,
+      "likeRate": 0.0094,
+      "compositeScore": 1595
+    },
     {
       "videoId": "5EFrGWUsZJ4",
       "title": "¿Qué Le Pasa a Tu Cuerpo si Bajas 11,000 Metros en el Mar?",
@@ -12,7 +36,7 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 19.8
+      "compositeScore": 15.2
     },
     {
       "videoId": "i8poBnsOwaE",
@@ -20,11 +44,11 @@
       "publishedAt": "2026-11-27T21:54:31Z",
       "durationSec": 47,
       "isShort": true,
-      "views": 1032,
-      "likes": 19,
-      "comments": 1,
-      "likeRate": 0.0184,
-      "compositeScore": 2341.3
+      "views": 1048,
+      "likes": 21,
+      "comments": 2,
+      "likeRate": 0.02,
+      "compositeScore": 1974
     },
     {
       "videoId": "0xPrCpymMMM",
@@ -32,11 +56,11 @@
       "publishedAt": "2026-11-27T17:43:51Z",
       "durationSec": 29,
       "isShort": true,
-      "views": 2170,
-      "likes": 17,
+      "views": 3078,
+      "likes": 21,
       "comments": 1,
-      "likeRate": 0.0078,
-      "compositeScore": 3727.1
+      "likeRate": 0.0068,
+      "compositeScore": 3919
     },
     {
       "videoId": "4sxGUIdfl7o",
@@ -44,11 +68,11 @@
       "publishedAt": "2026-11-27T17:43:50Z",
       "durationSec": 596,
       "isShort": false,
-      "views": 12,
+      "views": 29,
       "likes": 1,
       "comments": 1,
-      "likeRate": 0.0833,
-      "compositeScore": 59.3
+      "likeRate": 0.0345,
+      "compositeScore": 110.2
     },
     {
       "videoId": "ardRRZQWNQ0",
@@ -56,11 +80,11 @@
       "publishedAt": "2026-11-27T07:10:55Z",
       "durationSec": 576,
       "isShort": false,
-      "views": 12,
+      "views": 15,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 45.6
+      "compositeScore": 57
     },
     {
       "videoId": "xSfxfL-aDvo",
@@ -68,11 +92,11 @@
       "publishedAt": "2026-11-27T07:10:50Z",
       "durationSec": 31,
       "isShort": true,
-      "views": 1263,
+      "views": 1267,
       "likes": 13,
       "comments": 2,
       "likeRate": 0.0103,
-      "compositeScore": 1901
+      "compositeScore": 1905
     }
   ],
   "episodes": [
@@ -94,7 +118,32 @@
       "shortDurationSec": 19.2,
       "documentaryVideoId": "-JsO3gaOUg8",
       "shortVideoId": "pro1NElPwrM",
-      "createdAt": "2026-11-28T08:51:36.515Z"
+      "createdAt": "2026-11-28T08:51:36.515Z",
+      "docuViews": 7,
+      "docuLikes": 0,
+      "shortViews": 1065,
+      "shortLikes": 10,
+      "rewardScore": 1807.8
+    },
+    {
+      "slug": "descompresion-byford-dolphin-2026-11-29",
+      "topicId": "descompresion-byford-dolphin",
+      "category": "cuerpo_limite",
+      "narrativeArchetype": "myth_vs_physics",
+      "thumbnailArchetype": "editorial_right",
+      "accentPalette": "electric_gold",
+      "narratorVoice": "Charon",
+      "musicVariant": "abyssal_pressure",
+      "shortCaptionTheme": "gold_impact",
+      "youtubeTitle": "Por qué saltar así te destruye en 0.1 segundos",
+      "shortTitle": "Por qué aguantar la respiración te destruye en segundos #Shorts",
+      "thumbnailHeadline": "PULMÓN ROTO",
+      "thumbnailStatBadge": "9 ATM A 1",
+      "shortWordCount": 64,
+      "shortDurationSec": 20.7,
+      "documentaryVideoId": "8D0wPa09174",
+      "shortVideoId": "f3wSLhxPpQw",
+      "createdAt": "2026-11-29T21:21:10.034Z"
     }
   ],
   "recentStockVideoIds": [
@@ -159,11 +208,80 @@
     "pexels:15434928",
     "pexels:41205513",
     "pexels:7846332",
-    "pexels:29927093"
+    "pexels:29927093",
+    "pexels:38667616",
+    "pexels:33839907",
+    "pexels:4941354",
+    "pexels:13835751",
+    "pexels:8829494",
+    "pexels:30744462",
+    "pexels:35313775",
+    "pexels:35073036",
+    "pexels:4926193",
+    "pexels:7033926",
+    "pexels:7647690",
+    "pexels:29564687",
+    "pexels:35480237",
+    "pexels:35210851",
+    "pexels:35516561",
+    "pexels:7088941",
+    "pexels:8944117",
+    "pexels:30643794",
+    "pexels:8940767",
+    "pexels:8460285",
+    "pexels:39933086",
+    "pexels:8381409",
+    "pexels:40720985",
+    "pexels:7089595",
+    "pexels:34734065",
+    "pexels:8534603",
+    "pexels:10776845",
+    "pexels:31801787",
+    "pexels:34645078",
+    "pexels:5846319",
+    "pexels:41017018",
+    "pexels:4173716",
+    "pexels:16943466",
+    "pexels:38533877",
+    "pexels:8135728",
+    "pexels:34294261",
+    "pexels:31751374",
+    "pexels:7816376",
+    "pexels:6283061",
+    "pexels:9870440",
+    "pexels:38958215",
+    "pexels:11662354",
+    "pexels:31542596",
+    "pexels:32386522",
+    "pexels:20621921",
+    "pexels:9373200",
+    "pexels:39677359",
+    "pexels:7088463",
+    "pexels:41046702",
+    "pexels:35999369",
+    "pexels:36418660",
+    "pexels:7947394",
+    "pexels:32515216",
+    "pexels:39677190",
+    "pexels:12645675",
+    "pexels:31751321",
+    "pexels:8060845",
+    "pexels:9647121",
+    "pexels:11976236",
+    "pexels:36417049",
+    "pexels:39892711",
+    "pexels:32568125",
+    "pexels:8680185",
+    "pexels:15168372",
+    "pexels:34311630",
+    "pexels:18068664",
+    "pexels:6520227",
+    "pexels:40896196"
   ],
   "recentStatBadges": [
     "0.1% VIVE",
     "99% MORTAL",
-    "50G IMPACTO"
+    "50G IMPACTO",
+    "9 ATM A 1"
   ]
 }
