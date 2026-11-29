@@ -6,7 +6,7 @@ import "dotenv/config";
 import { execSync } from "node:child_process";
 
 const CRONJOB_API_KEY = process.env.SURV_CRONJOB_API_KEY || process.env.DOCU_CRONJOB_API_KEY || process.env.CRONJOB_API_KEY;
-const REPO = process.argv[2] || "juniorlr2001-crypto/viral-survival";
+const REPO = process.argv[2] || "juniorlr2001-crypto/viral-survival-engine";
 const WORKFLOW = process.argv[3] || "daily-simulation.yml";
 
 function getGitHubToken() {
