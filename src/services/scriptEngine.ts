@@ -295,17 +295,22 @@ REGLAS ESTRICTAS PARA RETENCIÓN >75% Y ANTI-SLOP IA:
 4. "youtubeTitle" (EMPAQUETADO MÓVIL <= 58 CARACTERES):
    - Máximo 58 caracteres ideales (tope absoluto 64 caracteres) para verse COMPLETO sin cortarse en celulares.
    - Comprensible por un adolescente y un adulto por igual en 1 segundo. Evita dos puntos ":" innecesarios.
-5. Cada fase incluye "vitals" reales coherentes con ese instante ("phaseLabel", "survivalPct", "heartRateBpm", "vitalMetricLabel", "organOrSystem") y exactamente ${beatsPerChapter} planos ("scenes", 70 cortes rápidos cada ~4.3s):
-   - ~9 planos "video_broll" con 3 búsquedas cortas en inglés ("videoSearchQueries") de acción real verificable.
-   - 2 planos "ai_cinema" con prompt DE DIAGRAMA ANATÓMICO 3D O SIMULACIÓN FORENSE CLARA Y BIEN ILUMINADA EN INGLÉS ("visualPromptEn", ej. clean 3D medical cross-section anatomical render, laboratory forensic visualization, crisp studio lighting, sin texto ni arte oscuro genérico).
+5. Cada fase incluye "vitals" reales coherentes con ese instante ("phaseLabel", "survivalPct", "heartRateBpm", "vitalMetricLabel", "organOrSystem") y exactamente ${beatsPerChapter} planos ("scenes", ~70 cortes sincronizados cada ~4.3s):
+   - OBLIGATORIO PARA SINCRONIZACIÓN 1:1: Cada escena en "scenes" DEBE llevar "spokenBeatEs" (la frase exacta de 10-14 palabras que el narrador dice MIENTRAS se ve ese plano). La suma de todos los "spokenBeatEs" de la fase DEBE formar un párrafo fluido sin cortes ni repeticiones (la narración completa de esa fase).
+   - REGLA DE ORO VISUAL: Tanto "visualPromptEn" como "videoSearchQueries" de cada escena DEBEN mostrar LITERALMENTE el objeto, órgano, entorno o acción física mencionada en SU propio "spokenBeatEs" (ej. si "spokenBeatEs" habla de los alvéolos colapsando, busca "lungs alveoli medical" o dibuja un diagrama 3D de alvéolos colapsando — PROHIBIDO poner nubes, pasillos oscuros o caras aleatorias).
+   - ~8 planos "video_broll" con 3 búsquedas cortas de 2 palabras concretas en inglés ("videoSearchQueries").
+   - 3 planos "ai_cinema" con prompt DE DIAGRAMA ANATÓMICO 3D O SIMULACIÓN FORENSE CLARA Y BIEN ILUMINADA EN INGLÉS ("visualPromptEn", ej. clean 3D medical cross-section anatomical render, laboratory forensic visualization, crisp studio lighting, sin texto ni arte oscuro genérico).
    - 1 plano "biometric_hud", 1 plano "stat_dossier" con cifra física y fuente verificada ("statOverlay"), y "animated_map" o "archival_evidence" cuando aplique.
-6. "bridgeShort" (RETENCIÓN >=75% + BUCLE CIRCULAR INVISIBLE — 21 A 26 SEGUNDOS):
-   - "narrationEs": ESTRICTAMENTE ENTRE ${shortMinW} Y ${shortMaxW} PALABRAS en segunda persona, ritmo ultrarrápido y cero frases largas.
-   - Segundos 0-2: INTERRUPCIÓN DE PATRÓN + MISTERIO INMEDIATO (error contraintuitivo o cifra física chocante; nunca reveles la solución en los primeros 5 segundos).
-   - Segundos 2-21: Escalada física paso a paso con el mecanismo anatómico exacto ("Demuéstralo" con ciencia real).
-   - Últimos 2 segundos (LOOP CIRCULAR SIN PAUSA): PROHIBIDO despedirse o decir "Mira el video completo". Termina con una cláusula inconclusa que conecte gramaticalmente directo con la primera palabra del segundo 0:00.
+6. "bridgeShort" (RETENCIÓN >=75% + SINCRONIZACIÓN LITERAL BEAT POR BEAT — 21 A 26 SEGUNDOS):
+   - "shortBeats": arreglo de exactamente 11 micro-escenas en orden cronológico. Cada micro-escena lleva:
+     * "spokenBeatEs": 5 a 6 palabras fluidas (el total de los 11 beats debe sumar ENTRE ${shortMinW} Y ${shortMaxW} PALABRAS exactas).
+     * "visualType": "video_broll" | "ai_cinema" | "animated_map" (usa "ai_cinema" cada vez que menciones un órgano por dentro o fenómeno imposible de filmar, y "video_broll" para acciones físicas filmables).
+     * "visualPromptEn": descripción LITERAL en inglés de diagrama 3D / acción que representa ese "spokenBeatEs" exacto.
+     * "videoSearchQueries": 2 búsquedas cortas en inglés (2 palabras concretas) que coincidan literalmente con ESE "spokenBeatEs".
+   - Segundos 0-2 (beats 1-2): INTERRUPCIÓN DE PATRÓN + MISTERIO INMEDIATO (error contraintuitivo o cifra física chocante; nunca reveles la solución en los primeros 5 segundos).
+   - Segundos 2-21 (beats 3-10): Escalada física paso a paso con el mecanismo anatómico exacto ("Demuéstralo" con ciencia real).
+   - Últimos 2 segundos (beat 11 — LOOP CIRCULAR SIN PAUSA): PROHIBIDO despedirse o decir "Mira el video completo". Termina con una cláusula inconclusa que conecte gramaticalmente directo con la primera palabra del beat 1.
    - "pinnedComment": Pregunta polarizante A vs B o reto físico ("¿Tú qué harías...?") + referencia natural al título completo en el canal.
-   - Incluye 15 búsquedas verticales ("videoSearchQueries") y 3 prompts verticales de diagrama 3D anatómico/físico ("visualPromptsEn").
 6. MINIATURA 16:9 DE ALTO BRILLO Y CTR:
    - "thumbnailHeadline": 2 o 3 PALABRAS COMPLETAS EN ESPAÑOL EN MAYÚSCULAS (máx 14 chars en total, ej. "NO SALTES", "1 GOTA BASTA", "45 SEGUNDOS", "NO NADES ASÍ", "PULMÓN ROTO"). PROHIBIDO frases cortadas a la mitad como "11KM BAJO" o terminar en preposición ("BAJO", "DE", "EN").
    - "thumbnailStatBadge": dato corto ESPECÍFICO Y ÚNICO de este caso (máx 11 chars, ej. "1,100 ATM", "195 BPM", "-40°C", "15 SEG", "95% FALLA"). PROHIBIDO usar "0.1% VIVE".
@@ -347,9 +352,10 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
       "scenes": [
         {
           "sceneNumber": 1,
+          "spokenBeatEs": "Frase exacta de 10-14 palabras narrada durante este plano visual",
           "visualType": "video_broll | ai_cinema | biometric_hud | stat_dossier | animated_map | archival_evidence",
-          "visualPromptEn": "string",
-          "videoSearchQueries": ["q1", "q2", "q3"],
+          "visualPromptEn": "Literal 3D anatomical/physical visualization in English matching spokenBeatEs",
+          "videoSearchQueries": ["2-word concrete noun query 1", "query 2", "query 3"],
           "pexelsFallbackQuery": "string",
           "cameraMotion": "zoom_in | zoom_out | pan_left | pan_right",
           "subtitleCue": "string",
@@ -363,9 +369,17 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
   ],
   "bridgeShort": {
     "hookTitle": "string (máx 30 chars)",
-    "narrationEs": "string (${shortMinW}-${shortMaxW} palabras exactas, loop circular sin despedida)",
+    "narrationEs": "string (${shortMinW}-${shortMaxW} palabras exactas = unión exacta de shortBeats, loop circular sin despedida)",
+    "shortBeats": [
+      {
+        "spokenBeatEs": "5-6 palabras exactas de este corte visual",
+        "visualType": "video_broll | ai_cinema | animated_map",
+        "visualPromptEn": "Literal 3D/physical prompt in English matching this exact spokenBeatEs",
+        "videoSearchQueries": ["concrete query 1", "concrete query 2"]
+      }
+    ],
     "visualPromptsEn": ["p1", "p2", "p3"],
-    "videoSearchQueries": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14", "q15"],
+    "videoSearchQueries": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11"],
     "pexelsFallbackQueries": ["q1", "q2", "q3", "q4"],
     "youtubeTitle": "string (máx 65 chars, incluye #Shorts)",
     "youtubeDescription": "string",
@@ -427,12 +441,19 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
         ? src.cameraMotion
         : MOTIONS[(globalScene - 1) % MOTIONS.length];
 
+      const cleanBeat = String(src.spokenBeatEs || '')
+        .replace(/\[[^\]]*\]/g, '')
+        .replace(/\*\*|\*|##|#/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
       scenes.push({
         sceneNumber: globalScene++,
+        spokenBeatEs: cleanBeat || undefined,
         visualType: vType,
         visualPromptEn: String(
           src.visualPromptEn ||
-            `${topic.visualTheme}, feature-film 70mm cinema and biomedical simulation photography, luminous high-contrast lighting, no text, no watermark`
+            `${topic.visualTheme}, clean 3D anatomical and scientific simulation photography, crisp studio lighting, no text, no watermark`
         ).trim(),
         videoSearchQueries,
         pexelsFallbackQuery: fallbackQ,
@@ -456,11 +477,24 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
       scenes[2].biometricHud = vitals;
     }
 
-    const cleanNarration = String(ch.narrationEs || '')
+    // Lock 1:1 spoken-beat synchronization when spokenBeatEs are present
+    const spokenParts = scenes.map(sc => sc.spokenBeatEs || '').filter(Boolean);
+    let cleanNarration = String(ch.narrationEs || '')
       .replace(/\[[^\]]*\]/g, '')
       .replace(/\*\*|\*|##|#/g, '')
       .replace(/\s+/g, ' ')
       .trim();
+
+    if (spokenParts.length >= Math.floor(beatsPerChapter * 0.7)) {
+      const joinedBeats = spokenParts.join(' ').replace(/\s+/g, ' ').trim();
+      if (joinedBeats.split(/\s+/).length >= 65) {
+        cleanNarration = joinedBeats;
+        const totalChars = scenes.reduce((acc, sc) => acc + Math.max(12, (sc.spokenBeatEs || '').length), 0) || 1;
+        for (const sc of scenes) {
+          sc.weight = Number((Math.max(12, (sc.spokenBeatEs || '').length) / totalChars).toFixed(4));
+        }
+      }
+    }
 
     return {
       chapterNumber: chIdx + 1,
@@ -474,25 +508,63 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
   });
 
   const rawShort = raw.bridgeShort || {};
+  const rawShortBeats: any[] = Array.isArray(rawShort.shortBeats) ? rawShort.shortBeats : [];
+  const normalizedShortBeats = rawShortBeats
+    .map((b: any) => ({
+      spokenBeatEs: String(b?.spokenBeatEs || '')
+        .replace(/\[[^\]]*\]/g, '')
+        .replace(/\*\*|\*/g, '')
+        .replace(/\s+/g, ' ')
+        .trim(),
+      visualType: (['video_broll', 'ai_cinema', 'animated_map'].includes(b?.visualType)
+        ? b.visualType
+        : 'video_broll') as 'video_broll' | 'ai_cinema' | 'animated_map',
+      visualPromptEn: String(
+        b?.visualPromptEn || `${topic.visualTheme}, clean 3D anatomical visualization, studio lighting, no text`
+      ).trim(),
+      videoSearchQueries: Array.isArray(b?.videoSearchQueries)
+        ? b.videoSearchQueries.map((q: any) => String(q).trim()).filter(Boolean).slice(0, 3)
+        : [],
+    }))
+    .filter(b => b.spokenBeatEs.length > 0 && (b.videoSearchQueries.length > 0 || b.visualPromptEn));
+
   const shortPrompts = Array.isArray(rawShort.visualPromptsEn) && rawShort.visualPromptsEn.length >= 2
     ? rawShort.visualPromptsEn.slice(0, 4).map((s: any) => String(s).trim()).filter(Boolean)
-    : normalizedChapters[0].scenes.slice(0, 3).map((sc: any) => sc.visualPromptEn);
+    : normalizedShortBeats.length > 0
+      ? normalizedShortBeats.map(b => b.visualPromptEn).slice(0, 4)
+      : normalizedChapters[0].scenes.slice(0, 3).map((sc: any) => sc.visualPromptEn);
 
-  const shortVidQueries = Array.isArray(rawShort.videoSearchQueries) && rawShort.videoSearchQueries.length >= 4
-    ? rawShort.videoSearchQueries.slice(0, 16).map((s: any) => String(s).trim()).filter(Boolean)
-    : normalizedChapters
-        .flatMap((c: any) => c.scenes.map((sc: any) => sc.videoSearchQueries[0]))
-        .filter(Boolean)
-        .slice(0, 16);
+  const shortVidQueries = normalizedShortBeats.length >= 6
+    ? normalizedShortBeats.map(b => b.videoSearchQueries[0] || '').filter(Boolean)
+    : Array.isArray(rawShort.videoSearchQueries) && rawShort.videoSearchQueries.length >= 4
+      ? rawShort.videoSearchQueries.slice(0, 16).map((s: any) => String(s).trim()).filter(Boolean)
+      : normalizedChapters
+          .flatMap((c: any) => c.scenes.map((sc: any) => sc.videoSearchQueries[0]))
+          .filter(Boolean)
+          .slice(0, 16);
 
   const shortPexels = Array.isArray(rawShort.pexelsFallbackQueries) && rawShort.pexelsFallbackQueries.length >= 3
     ? rawShort.pexelsFallbackQueries.slice(0, 8).map((s: any) => String(s).trim())
     : shortVidQueries.slice(0, 6);
 
-  const shortNarration = enforceShortLoopWordBudget(
-    String(rawShort.narrationEs || normalizedChapters[0].narrationEs.slice(0, 420)),
-    shortMaxW
-  );
+  const rawJoinedShort =
+    normalizedShortBeats.length >= 6
+      ? normalizedShortBeats.map(b => b.spokenBeatEs).join(' ')
+      : String(rawShort.narrationEs || normalizedChapters[0].narrationEs.slice(0, 420));
+
+  const shortNarration = enforceShortLoopWordBudget(rawJoinedShort, shortMaxW);
+  const keptWordCount = shortNarration.split(/\s+/).filter(Boolean).length;
+  let alignedShortBeats = normalizedShortBeats;
+  if (normalizedShortBeats.length >= 6) {
+    let wAcc = 0;
+    alignedShortBeats = [];
+    for (const b of normalizedShortBeats) {
+      const bw = b.spokenBeatEs.split(/\s+/).filter(Boolean).length;
+      if (wAcc > 0 && wAcc + bw > keptWordCount + 2) break;
+      alignedShortBeats.push(b);
+      wAcc += bw;
+    }
+  }
 
   const slug = `${slugify(topic.id)}-${new Date().toISOString().slice(0, 10)}`;
   const colorLook: CinemaColorLook = VALID_COLOR_LOOKS.includes(raw.colorLook)
@@ -546,6 +618,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
     bridgeShort: {
       hookTitle: String(rawShort.hookTitle || cleanHeadline).trim().slice(0, 32),
       narrationEs: shortNarration,
+      shortBeats: alignedShortBeats.length >= 6 ? alignedShortBeats : undefined,
       visualPromptsEn: shortPrompts,
       videoSearchQueries: shortVidQueries,
       pexelsFallbackQueries: shortPexels,

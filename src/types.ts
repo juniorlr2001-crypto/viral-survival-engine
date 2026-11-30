@@ -113,6 +113,7 @@ export interface DocumentaryTopic {
 
 export interface DocumentaryScene {
   sceneNumber: number;
+  spokenBeatEs?: string;
   visualType: BeatVisualType;
   visualPromptEn: string;
   videoSearchQueries: string[];
@@ -137,9 +138,17 @@ export interface DocumentaryChapter {
   scenes: DocumentaryScene[];
 }
 
+export interface BridgeShortBeat {
+  spokenBeatEs: string;
+  visualType: 'video_broll' | 'ai_cinema' | 'animated_map';
+  visualPromptEn: string;
+  videoSearchQueries: string[];
+}
+
 export interface BridgeShortSpec {
   hookTitle: string;
   narrationEs: string;
+  shortBeats?: BridgeShortBeat[];
   visualPromptsEn: string[];
   videoSearchQueries: string[];
   pexelsFallbackQueries: string[];

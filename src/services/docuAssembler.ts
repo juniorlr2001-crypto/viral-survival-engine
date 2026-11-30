@@ -425,11 +425,13 @@ export async function assembleDocumentaryVideo(params: {
     srtIndex = nextIndex;
     audioPaths.push(audioInfo.audioPath);
 
-    const perBeatSec = audioInfo.durationSec / Math.max(1, chapter.scenes.length);
+    const weightSum = chapter.scenes.reduce((acc, s) => acc + (s.weight && s.weight > 0 ? s.weight : 1), 0) || 1;
     let beatCursor = cursorSec;
 
     for (let i = 0; i < chapter.scenes.length; i++) {
       const sc = chapter.scenes[i];
+      const beatWeight = sc.weight && sc.weight > 0 ? sc.weight : 1;
+      const perBeatSec = Math.max(1.6, audioInfo.durationSec * (beatWeight / weightSum));
       const asset = beatAssets.get(sc.sceneNumber);
       if (!asset) throw new Error(`Falta asset curado para plano ${sc.sceneNumber}`);
 
@@ -691,8 +693,13 @@ export async function assembleBridgeShortVideo(params: {
 
   const bgClipPaths: string[] = [];
   const totalTargetBgSec = shortDurationSec + 0.35;
+  const shortBeats = script.bridgeShort.shortBeats;
+  const hasSyncedShortBeats = Boolean(shortBeats && shortBeats.length === shortAssets.length && shortBeats.length >= 6);
+  const totalShortBeatChars = hasSyncedShortBeats
+    ? shortBeats!.reduce((acc, b) => acc + Math.max(10, b.spokenBeatEs.length), 0) || 1
+    : 1;
   const hookDurations = [0.78, 0.86, 0.94];
-  const hookUsed = shortAssets.length >= 6 ? hookDurations.reduce((a, b) => a + b, 0) : 0;
+  const hookUsed = !hasSyncedShortBeats && shortAssets.length >= 6 ? hookDurations.reduce((a, b) => a + b, 0) : 0;
   const restCount = Math.max(1, shortAssets.length - (hookUsed > 0 ? hookDurations.length : 0));
   const restPerBgSec = Math.max(1.1, (totalTargetBgSec - hookUsed) / restCount);
   const motions: CameraMotion[] = ['zoom_in', 'zoom_out', 'pan_right', 'pan_left'];
@@ -702,7 +709,11 @@ export async function assembleBridgeShortVideo(params: {
   for (let i = 0; i < shortAssets.length; i++) {
     const asset = shortAssets[i];
     const bgOut = path.join(shortDir, `short_bg_${i}.mp4`);
-    const segBgSec = hookUsed > 0 && i < hookDurations.length ? hookDurations[i] : restPerBgSec;
+    const segBgSec = hasSyncedShortBeats
+      ? Math.max(1.0, (Math.max(10, shortBeats![i].spokenBeatEs.length) / totalShortBeatChars) * totalTargetBgSec)
+      : hookUsed > 0 && i < hookDurations.length
+        ? hookDurations[i]
+        : restPerBgSec;
 
     if (asset.mediaKind === 'animated_map' && asset.mapSpec) {
       await renderAnimatedMapClip({ mapSpec: asset.mapSpec, mood: script.mood, outPath: bgOut, durationSec: segBgSec, width: W, height: H, fps: FPS });

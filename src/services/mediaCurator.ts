@@ -49,22 +49,33 @@ export class EpisodeMediaCurator {
   private scoreCandidate(slugOrTags: string, query: string): number {
     const cleanText = slugOrTags.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
     const textTokens = new Set(cleanText.split(/\s+/).filter(Boolean));
+    const STOP_TOKENS = new Set([
+      'the', 'and', 'for', 'with', 'from', 'into', 'over', 'under', 'near',
+      'dark', 'slow', 'motion', 'view', 'close', 'shot', 'video', 'clip', 'scene', 'background',
+    ]);
     const queryTokens = query
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, ' ')
       .split(/\s+/)
-      .filter(w => w.length >= 3);
+      .filter(w => w.length >= 3 && !STOP_TOKENS.has(w));
 
     for (const bad of DEFAULT_BLACKLIST_WORDS) {
       if (textTokens.has(bad) && !queryTokens.includes(bad)) return -1000;
     }
 
     let score = 0;
+    let matchedContentTokens = 0;
     for (const q of queryTokens) {
-      if (textTokens.has(q)) score += 10;
-      else if (cleanText.includes(q)) score += 5;
+      if (textTokens.has(q)) {
+        score += 12;
+        matchedContentTokens++;
+      } else if (cleanText.includes(q)) {
+        score += 8;
+        matchedContentTokens++;
+      }
     }
-    for (const bonus of ['dark', 'medical', 'underwater', 'storm', 'night', 'cinematic', 'microscope', 'science']) {
+    if (queryTokens.length > 0 && matchedContentTokens === 0) return -1;
+    for (const bonus of ['medical', 'underwater', 'storm', 'night', 'microscope', 'science', 'ocean', 'fire']) {
       if (textTokens.has(bonus)) score += 2;
     }
     return score;
@@ -139,8 +150,9 @@ export class EpisodeMediaCurator {
 
         const slug = String(v.url || '').split('/video/')[1] || '';
         let score = this.scoreCandidate(slug, query);
-        if (score < 0) continue;
+        if (score < 8) continue;
         if (this.recentCrossEpisodeVideoIds.has(key)) score -= 40;
+        if (score < 0) continue;
 
         const files: any[] = Array.isArray(v.video_files) ? v.video_files : [];
         const validMp4s = files
@@ -192,8 +204,9 @@ export class EpisodeMediaCurator {
         if (this.usedVideoIds.has(key)) continue;
         if (Number(h.duration || 0) < 4) continue;
         let score = this.scoreCandidate(String(h.tags || ''), query);
-        if (score < 0) continue;
+        if (score < 8) continue;
         if (this.recentCrossEpisodeVideoIds.has(key)) score -= 40;
+        if (score < 0) continue;
 
         const vChoice = h.videos?.large?.url ? h.videos.large : h.videos?.medium?.url ? h.videos.medium : h.videos?.small;
         if (!vChoice?.url) continue;
@@ -233,6 +246,7 @@ export class EpisodeMediaCurator {
     mood: string;
     aspect: '16:9' | '9:16';
     outPath: string;
+    allowMoodFallback?: boolean;
   }): Promise<{ path: string; durationSec: number; provider: string } | null> {
     if (fs.existsSync(params.outPath) && fs.statSync(params.outPath).size > 40_000) {
       try {
@@ -243,7 +257,9 @@ export class EpisodeMediaCurator {
       }
     }
 
-    const moodFallbacks = MOOD_ATMOSPHERE_VIDEO_QUERIES[params.mood] || MOOD_ATMOSPHERE_VIDEO_QUERIES.tension;
+    const moodFallbacks = params.allowMoodFallback
+      ? MOOD_ATMOSPHERE_VIDEO_QUERIES[params.mood] || MOOD_ATMOSPHERE_VIDEO_QUERIES.tension
+      : [];
     const allQueries = Array.from(new Set([...params.queries, ...moodFallbacks].map(q => q.trim()).filter(Boolean)));
 
     for (const q of allQueries) {
@@ -429,7 +445,13 @@ export class EpisodeMediaCurator {
     }
 
     if (scene.visualType === 'biometric_hud' && scene.biometricHud) {
-      const bgVid = await this.fetchCuratedVideoClip({ queries, mood: script.mood, aspect: '16:9', outPath: vidOut });
+      const bgVid = await this.fetchCuratedVideoClip({
+        queries,
+        mood: script.mood,
+        aspect: '16:9',
+        outPath: vidOut,
+        allowMoodFallback: true,
+      });
       return {
         sceneNumber: scene.sceneNumber,
         mediaKind: 'biometric_hud',
@@ -441,7 +463,13 @@ export class EpisodeMediaCurator {
     }
 
     if (scene.visualType === 'stat_dossier' && scene.statOverlay?.value) {
-      const bgVid = await this.fetchCuratedVideoClip({ queries, mood: script.mood, aspect: '16:9', outPath: vidOut });
+      const bgVid = await this.fetchCuratedVideoClip({
+        queries,
+        mood: script.mood,
+        aspect: '16:9',
+        outPath: vidOut,
+        allowMoodFallback: true,
+      });
       return {
         sceneNumber: scene.sceneNumber,
         mediaKind: 'stat_dossier',
@@ -502,16 +530,88 @@ export class EpisodeMediaCurator {
     existingBeatAssets?: CuratedBeatAsset[];
   }): Promise<CuratedBeatAsset[]> {
     const { script, workDir, existingBeatAssets = [] } = params;
-    const vidQueries = script.bridgeShort.videoSearchQueries?.length
-      ? script.bridgeShort.videoSearchQueries
-      : script.bridgeShort.pexelsFallbackQueries || [];
-    const prompts = script.bridgeShort.visualPromptsEn || [];
-    const totalSlots = Math.max(13, Math.min(16, Math.max(vidQueries.length, 14)));
+    const shortBeats = script.bridgeShort.shortBeats;
 
     const reusableVideos = existingBeatAssets.filter(a => a.mediaKind === 'video' && a.filePath && fs.existsSync(a.filePath));
     const reusableImages = existingBeatAssets.filter(
       a => a.mediaKind === 'image' && a.filePath && fs.existsSync(a.filePath) && !a.provider.includes('procedural')
     );
+
+    if (shortBeats && shortBeats.length >= 6) {
+      const assets: CuratedBeatAsset[] = [];
+      for (let i = 0; i < shortBeats.length; i++) {
+        const beat = shortBeats[i];
+        const slotNum = i + 1;
+        const vidOut = path.join(workDir, 'videos_9x16', `short_vid_${slotNum}.mp4`);
+        const imgOut = path.join(workDir, 'scenes_9x16', `short_scene_${slotNum}.jpg`);
+
+        if (beat.visualType === 'animated_map' && (script.bridgeShort.mapSpec?.from || script.primaryMapSpec?.from)) {
+          assets.push({
+            sceneNumber: slotNum,
+            mediaKind: 'animated_map',
+            provider: 'motion-graphics-map',
+            mapSpec: script.bridgeShort.mapSpec || script.primaryMapSpec,
+          });
+          continue;
+        }
+
+        if (beat.visualType === 'ai_cinema') {
+          const ai = await this.tryGenerateHeroAiImage({
+            promptEn: beat.visualPromptEn,
+            styleGuideEn: script.visualStyleGuideEn,
+            aspect: '9:16',
+            outPath: imgOut,
+          });
+          if (ai) {
+            assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: ai.path, provider: ai.provider });
+            continue;
+          }
+        }
+
+        const vid = await this.fetchCuratedVideoClip({
+          queries: beat.videoSearchQueries,
+          mood: script.mood,
+          aspect: '9:16',
+          outPath: vidOut,
+        });
+        if (vid) {
+          assets.push({
+            sceneNumber: slotNum,
+            mediaKind: 'video',
+            filePath: vid.path,
+            durationSec: vid.durationSec,
+            provider: vid.provider,
+          });
+          continue;
+        }
+
+        const aiFallback = await this.tryGenerateHeroAiImage({
+          promptEn: beat.visualPromptEn,
+          styleGuideEn: script.visualStyleGuideEn,
+          aspect: '9:16',
+          outPath: imgOut,
+        });
+        if (aiFallback) {
+          assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: aiFallback.path, provider: aiFallback.provider });
+        } else if (reusableImages.length > 0) {
+          const picked = reusableImages[i % reusableImages.length];
+          assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: picked.filePath, provider: `reused-img:${picked.provider}` });
+        } else if (reusableVideos.length > 0) {
+          const picked = reusableVideos[i % reusableVideos.length];
+          assets.push({ sceneNumber: slotNum, mediaKind: 'video', filePath: picked.filePath, durationSec: picked.durationSec, provider: `reused-hd:${picked.provider}` });
+        } else {
+          const fallbackImg = await this.generateDarkProceduralBackdrop(imgOut, '9:16');
+          assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: fallbackImg, provider: 'procedural-backdrop' });
+        }
+      }
+      return assets;
+    }
+
+    const vidQueries = script.bridgeShort.videoSearchQueries?.length
+      ? script.bridgeShort.videoSearchQueries
+      : script.bridgeShort.pexelsFallbackQueries || [];
+    const prompts = script.bridgeShort.visualPromptsEn || [];
+    const totalSlots = Math.max(11, Math.min(14, Math.max(vidQueries.length, 11)));
 
     const assets: CuratedBeatAsset[] = [];
     for (let i = 0; i < totalSlots; i++) {
@@ -529,9 +629,15 @@ export class EpisodeMediaCurator {
         continue;
       }
 
-      if ((i === 3 && prompts[0]) || (i === 8 && prompts[1])) {
+      const q = vidQueries[i % Math.max(1, vidQueries.length)] || '';
+      const vid = q
+        ? await this.fetchCuratedVideoClip({ queries: [q], mood: script.mood, aspect: '9:16', outPath: vidOut })
+        : null;
+      if (vid) {
+        assets.push({ sceneNumber: slotNum, mediaKind: 'video', filePath: vid.path, durationSec: vid.durationSec, provider: vid.provider });
+      } else if (prompts[i % Math.max(1, prompts.length)]) {
         const aiHook = await this.tryGenerateHeroAiImage({
-          promptEn: i === 3 ? prompts[0] : prompts[1],
+          promptEn: prompts[i % prompts.length],
           styleGuideEn: script.visualStyleGuideEn,
           aspect: '9:16',
           outPath: imgOut,
@@ -540,30 +646,16 @@ export class EpisodeMediaCurator {
           assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: aiHook.path, provider: aiHook.provider });
           continue;
         }
-      }
-
-      if (i >= 5 && i % 2 === 1 && reusableVideos.length > 0) {
-        const picked = reusableVideos[(i * 3) % reusableVideos.length];
-        assets.push({
-          sceneNumber: slotNum,
-          mediaKind: 'video',
-          filePath: picked.filePath,
-          durationSec: picked.durationSec,
-          provider: `reused-hd:${picked.provider}`,
-        });
-        continue;
-      }
-
-      const q = vidQueries[i % Math.max(1, vidQueries.length)] || 'medical monitor dark pulse';
-      const vid = await this.fetchCuratedVideoClip({ queries: [q], mood: script.mood, aspect: '9:16', outPath: vidOut });
-      if (vid) {
-        assets.push({ sceneNumber: slotNum, mediaKind: 'video', filePath: vid.path, durationSec: vid.durationSec, provider: vid.provider });
+        if (reusableImages.length > 0) {
+          const picked = reusableImages[i % reusableImages.length];
+          assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: picked.filePath, provider: `reused-img:${picked.provider}` });
+        } else {
+          const fallbackImg = await this.generateDarkProceduralBackdrop(imgOut, '9:16');
+          assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: fallbackImg, provider: 'procedural-backdrop' });
+        }
       } else if (reusableVideos.length > 0) {
         const picked = reusableVideos[i % reusableVideos.length];
         assets.push({ sceneNumber: slotNum, mediaKind: 'video', filePath: picked.filePath, durationSec: picked.durationSec, provider: `reused-hd:${picked.provider}` });
-      } else if (reusableImages.length > 0) {
-        const picked = reusableImages[i % reusableImages.length];
-        assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: picked.filePath, provider: `reused-img:${picked.provider}` });
       } else {
         const fallbackImg = await this.generateDarkProceduralBackdrop(imgOut, '9:16');
         assets.push({ sceneNumber: slotNum, mediaKind: 'image', filePath: fallbackImg, provider: 'procedural-backdrop' });

@@ -37,7 +37,7 @@ export const CONFIG = {
   TELEGRAM_CHAT_ID: (process.env.SURV_TELEGRAM_CHAT_ID || process.env.TELEGRAM_CHAT_ID || '').trim(),
 
   // Visual & quota guardrails (fits 2 episodes/day comfortably inside 10,000 free Cloudflare daily neurons)
-  MAX_AI_IMAGES_PER_EPISODE: 14,
+  MAX_AI_IMAGES_PER_EPISODE: 26,
   MAX_AI_VIDEO_CLIPS_PER_EPISODE: 2,
   CINEMA_LETTERBOX: true,
 };
