@@ -68,7 +68,9 @@ jobs:
             const mxHour = parseInt(parts.hour, 10);
             console.log(`Hora actual en Ciudad de México: ${mxDate} ${parts.hour}:${parts.minute} | evento=${eventName}`);
 
-            const forceRun = (process.env.FORCE_RUN || "").toLowerCase() === "true";
+            const forceRaw = (process.env.FORCE_RUN || "").trim().toLowerCase();
+            const forceRun = ["true", "si", "1", "yes", "y"].includes(forceRaw);
+            console.log(`force_run recibido=[${process.env.FORCE_RUN || ""}] -> forzar=${forceRun}`);
             const hasCustomTopic = Boolean((process.env.CUSTOM_TOPIC || "").trim());
             if ((eventName === "schedule" || eventName === "workflow_dispatch") && !forceRun && !hasCustomTopic) {
               if (mxHour < 8 || mxHour >= 21) {
