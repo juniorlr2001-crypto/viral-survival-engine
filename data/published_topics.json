@@ -5,7 +5,8 @@
     "niveles-profundidad-oceano-cuerpo",
     "elevador-caida-libre-fisica",
     "descompresion-byford-dolphin",
-    "niveles-fuerza-g-john-stapp"
+    "niveles-fuerza-g-john-stapp",
+    "auto-hundiendo-45-segundos"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -17,7 +18,9 @@
     "elevator",
     "accidente_del_byford_dolphin",
     "byford_dolphin",
-    "john_stapp"
+    "john_stapp",
+    "ahogamiento",
+    "vehicle_submersion"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -25,9 +28,10 @@
     "que_le_pasa_a_tu_cuerpo_en_cada_nivel_del_oceano_de_10_metros_hasta_los_11_000_metros",
     "por_que_saltar_en_un_elevador_que_cae_es_mortal_y_la_unica_postura_fisica_que_salva_tu_vida",
     "que_le_ocurre_al_cuerpo_humano_en_0_1_segundos_si_la_presion_cae_de_9_atmosferas_a_1",
-    "cuantas_fuerzas_g_puede_soportar_tu_cuerpo_antes_de_apagarse_del_nivel_1g_hasta_los_46_2g"
+    "cuantas_fuerzas_g_puede_soportar_tu_cuerpo_antes_de_apagarse_del_nivel_1g_hasta_los_46_2g",
+    "tienes_exactamente_45_segundos_si_tu_auto_cae_al_agua_por_que_esperar_a_que_se_llene_es_un_error_fatal"
   ],
-  "lastCategory": "escalada_niveles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -70,6 +74,13 @@
       "wikiTitleEs": "John_Stapp",
       "titleSeed": "¿Cuántas Fuerzas G puede soportar tu cuerpo antes de apagarse? Del Nivel 1G hasta los 46.2G",
       "usedAt": "2026-11-30T03:10:19.420Z"
+    },
+    {
+      "id": "auto-hundiendo-45-segundos",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Ahogamiento",
+      "titleSeed": "Tienes exactamente 45 segundos si tu auto cae al agua: por qué esperar a que se llene es un error fatal",
+      "usedAt": "2026-11-30T15:15:00.014Z"
     }
   ]
 }
