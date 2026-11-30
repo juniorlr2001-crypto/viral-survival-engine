@@ -1,6 +1,10 @@
 name: Viral Survival Simulation 9AM & 3PM Cloud Auto-Publish
 
 on:
+  # Disparo manual extra: editar .github/force-run.txt y hacer push a main (ignora el guardia de horario)
+  push:
+    branches: [main]
+    paths: ['.github/force-run.txt']
   # Disparado puntualmente a las 9:00 AM y 3:00 PM (America/Mexico_City) vía cron-job.org (cero disparos de madrugada de GitHub)
   workflow_dispatch:
     inputs:
