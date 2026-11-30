@@ -1,18 +1,42 @@
 {
-  "updatedAt": "2026-11-29T21:21:10.034Z",
+  "updatedAt": "2026-11-30T03:10:31.357Z",
   "channelSubscribers": 5,
   "liveVideos": [
+    {
+      "videoId": "8D0wPa09174",
+      "title": "Por qué saltar así te destruye en 0.1 segundos",
+      "publishedAt": "2026-11-29T21:21:37Z",
+      "durationSec": 721,
+      "isShort": false,
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "likeRate": 0,
+      "compositeScore": 0
+    },
+    {
+      "videoId": "f3wSLhxPpQw",
+      "title": "Por qué aguantar la respiración te destruye en segundos #Shorts",
+      "publishedAt": "2026-11-29T21:21:26Z",
+      "durationSec": 21,
+      "isShort": true,
+      "views": 517,
+      "likes": 8,
+      "comments": 1,
+      "likeRate": 0.0155,
+      "compositeScore": 1157
+    },
     {
       "videoId": "-JsO3gaOUg8",
       "title": "Por qué saltar en un ascensor en caída es mortal",
       "publishedAt": "2026-11-28T08:52:02Z",
       "durationSec": 590,
       "isShort": false,
-      "views": 7,
+      "views": 8,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 26.6
+      "compositeScore": 30.4
     },
     {
       "videoId": "pro1NElPwrM",
@@ -20,11 +44,11 @@
       "publishedAt": "2026-11-28T08:51:59Z",
       "durationSec": 20,
       "isShort": true,
-      "views": 1065,
+      "views": 1066,
       "likes": 10,
       "comments": 2,
       "likeRate": 0.0094,
-      "compositeScore": 1595
+      "compositeScore": 1596
     },
     {
       "videoId": "5EFrGWUsZJ4",
@@ -36,7 +60,9 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 15.2
+      "averageViewDurationSec": 83,
+      "averageViewPercentage": 14.59,
+      "compositeScore": 6.8
     },
     {
       "videoId": "i8poBnsOwaE",
@@ -44,11 +70,13 @@
       "publishedAt": "2026-11-27T21:54:31Z",
       "durationSec": 47,
       "isShort": true,
-      "views": 1048,
+      "views": 1060,
       "likes": 21,
       "comments": 2,
-      "likeRate": 0.02,
-      "compositeScore": 1974
+      "likeRate": 0.0198,
+      "averageViewDurationSec": 24,
+      "averageViewPercentage": 53.05,
+      "compositeScore": 1404.8
     },
     {
       "videoId": "0xPrCpymMMM",
@@ -56,11 +84,13 @@
       "publishedAt": "2026-11-27T17:43:51Z",
       "durationSec": 29,
       "isShort": true,
-      "views": 3078,
+      "views": 3140,
       "likes": 21,
       "comments": 1,
-      "likeRate": 0.0068,
-      "compositeScore": 3919
+      "likeRate": 0.0067,
+      "averageViewDurationSec": 29,
+      "averageViewPercentage": 101.2,
+      "compositeScore": 5371.7
     },
     {
       "videoId": "4sxGUIdfl7o",
@@ -68,11 +98,13 @@
       "publishedAt": "2026-11-27T17:43:50Z",
       "durationSec": 596,
       "isShort": false,
-      "views": 29,
+      "views": 30,
       "likes": 1,
       "comments": 1,
-      "likeRate": 0.0345,
-      "compositeScore": 110.2
+      "likeRate": 0.0333,
+      "averageViewDurationSec": 273,
+      "averageViewPercentage": 45.89,
+      "compositeScore": 104.6
     },
     {
       "videoId": "ardRRZQWNQ0",
@@ -84,7 +116,9 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 57
+      "averageViewDurationSec": 175,
+      "averageViewPercentage": 30.39,
+      "compositeScore": 34.6
     },
     {
       "videoId": "xSfxfL-aDvo",
@@ -92,11 +126,13 @@
       "publishedAt": "2026-11-27T07:10:50Z",
       "durationSec": 31,
       "isShort": true,
-      "views": 1267,
+      "views": 1271,
       "likes": 13,
       "comments": 2,
-      "likeRate": 0.0103,
-      "compositeScore": 1905
+      "likeRate": 0.0102,
+      "averageViewDurationSec": 15,
+      "averageViewPercentage": 50,
+      "compositeScore": 1272.7
     }
   ],
   "episodes": [
@@ -119,11 +155,11 @@
       "documentaryVideoId": "-JsO3gaOUg8",
       "shortVideoId": "pro1NElPwrM",
       "createdAt": "2026-11-28T08:51:36.515Z",
-      "docuViews": 7,
+      "docuViews": 8,
       "docuLikes": 0,
-      "shortViews": 1065,
+      "shortViews": 1066,
       "shortLikes": 10,
-      "rewardScore": 1807.8
+      "rewardScore": 1839.2
     },
     {
       "slug": "descompresion-byford-dolphin-2026-11-29",
@@ -143,7 +179,32 @@
       "shortDurationSec": 20.7,
       "documentaryVideoId": "8D0wPa09174",
       "shortVideoId": "f3wSLhxPpQw",
-      "createdAt": "2026-11-29T21:21:10.034Z"
+      "createdAt": "2026-11-29T21:21:10.034Z",
+      "docuViews": 0,
+      "docuLikes": 0,
+      "shortViews": 517,
+      "shortLikes": 8,
+      "rewardScore": 1157
+    },
+    {
+      "slug": "niveles-fuerza-g-john-stapp-2026-11-30",
+      "topicId": "niveles-fuerza-g-john-stapp",
+      "category": "escalada_niveles",
+      "narrativeArchetype": "level_escalation",
+      "thumbnailArchetype": "cinema_bottom",
+      "accentPalette": "crimson_alert",
+      "narratorVoice": "Orus",
+      "musicVariant": "clockwork_trauma",
+      "shortCaptionTheme": "crimson_alert",
+      "youtubeTitle": "¿Cuántas Fuerzas G soporta tu cuerpo?",
+      "shortTitle": "¿Cuántas Gs soporta tu cuerpo antes de apagarse? #Shorts",
+      "thumbnailHeadline": "46 FUERZAS G",
+      "thumbnailStatBadge": "46.2 G",
+      "shortWordCount": 71,
+      "shortDurationSec": 22.1,
+      "documentaryVideoId": "dA3RLPBpnKQ",
+      "shortVideoId": "K5MkKxVD6mE",
+      "createdAt": "2026-11-30T03:10:31.356Z"
     }
   ],
   "recentStockVideoIds": [
@@ -276,12 +337,66 @@
     "pexels:34311630",
     "pexels:18068664",
     "pexels:6520227",
-    "pexels:40896196"
+    "pexels:40896196",
+    "pexels:8460293",
+    "pexels:30843744",
+    "pexels:9737839",
+    "pixabay:154496",
+    "pexels:6631149",
+    "pexels:6285968",
+    "pexels:31767899",
+    "pexels:35217626",
+    "pexels:10801914",
+    "pexels:31196472",
+    "pixabay:21114",
+    "pexels:3920652",
+    "pexels:38132855",
+    "pixabay:287263",
+    "pexels:6739601",
+    "pexels:855944",
+    "pixabay:8989",
+    "pexels:39498759",
+    "pexels:5432437",
+    "pixabay:254664",
+    "pexels:36754480",
+    "pexels:32299851",
+    "pexels:5762549",
+    "pexels:8273661",
+    "pexels:40775101",
+    "pexels:854273",
+    "pexels:7298096",
+    "pexels:5963369",
+    "pixabay:159088",
+    "pexels:11516511",
+    "pexels:35525596",
+    "pexels:35080292",
+    "pexels:28953923",
+    "pexels:38905689",
+    "pexels:14116853",
+    "pexels:35525585",
+    "pexels:5571842",
+    "pexels:7830053",
+    "pixabay:4363",
+    "pixabay:14214",
+    "pixabay:4041",
+    "pexels:6415877",
+    "pexels:33717344",
+    "pexels:6631154",
+    "pexels:6547791",
+    "pexels:32810124",
+    "pexels:14909857",
+    "pexels:28709421",
+    "pexels:7580478",
+    "pexels:30328363",
+    "pexels:6613098",
+    "pixabay:52039",
+    "pexels:7106858"
   ],
   "recentStatBadges": [
     "0.1% VIVE",
     "99% MORTAL",
     "50G IMPACTO",
-    "9 ATM A 1"
+    "9 ATM A 1",
+    "46.2 G"
   ]
 }

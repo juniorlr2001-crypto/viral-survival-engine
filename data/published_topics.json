@@ -4,7 +4,8 @@
     "corriente-resaca-error-mortal",
     "niveles-profundidad-oceano-cuerpo",
     "elevador-caida-libre-fisica",
-    "descompresion-byford-dolphin"
+    "descompresion-byford-dolphin",
+    "niveles-fuerza-g-john-stapp"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -15,16 +16,18 @@
     "ascensor",
     "elevator",
     "accidente_del_byford_dolphin",
-    "byford_dolphin"
+    "byford_dolphin",
+    "john_stapp"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
     "el_error_en_los_primeros_30_segundos_que_ahoga_al_95_en_la_playa_como_escapar_de_una_corriente_de_resaca",
     "que_le_pasa_a_tu_cuerpo_en_cada_nivel_del_oceano_de_10_metros_hasta_los_11_000_metros",
     "por_que_saltar_en_un_elevador_que_cae_es_mortal_y_la_unica_postura_fisica_que_salva_tu_vida",
-    "que_le_ocurre_al_cuerpo_humano_en_0_1_segundos_si_la_presion_cae_de_9_atmosferas_a_1"
+    "que_le_ocurre_al_cuerpo_humano_en_0_1_segundos_si_la_presion_cae_de_9_atmosferas_a_1",
+    "cuantas_fuerzas_g_puede_soportar_tu_cuerpo_antes_de_apagarse_del_nivel_1g_hasta_los_46_2g"
   ],
-  "lastCategory": "cuerpo_limite",
+  "lastCategory": "escalada_niveles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -60,6 +63,13 @@
       "wikiTitleEs": "Accidente_del_Byford_Dolphin",
       "titleSeed": "¿Qué le ocurre al cuerpo humano en 0.1 segundos si la presión cae de 9 atmósferas a 1?",
       "usedAt": "2026-11-29T21:20:59.582Z"
+    },
+    {
+      "id": "niveles-fuerza-g-john-stapp",
+      "category": "escalada_niveles",
+      "wikiTitleEs": "John_Stapp",
+      "titleSeed": "¿Cuántas Fuerzas G puede soportar tu cuerpo antes de apagarse? Del Nivel 1G hasta los 46.2G",
+      "usedAt": "2026-11-30T03:10:19.420Z"
     }
   ]
 }
