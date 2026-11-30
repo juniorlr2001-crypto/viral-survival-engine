@@ -247,15 +247,15 @@ export async function generateDocumentaryScript(
 ): Promise<DocumentaryScript> {
   const isQuick = Boolean(options.quickMode);
   const plan = options.creativePlan;
-  const chapterCount = isQuick ? 2 : 6;
-  const beatsPerChapter = isQuick ? 6 : 12;
-  const wordsPerChapter = isQuick ? '75 a 95' : '215 a 245';
+  const chapterCount = isQuick ? 2 : 5;
+  const beatsPerChapter = isQuick ? 6 : 14;
+  const wordsPerChapter = isQuick ? '75 a 95' : '150 a 175';
   const totalTargetWords = isQuick
     ? '160 a 190 palabras (~1 min)'
-    : '1,320 a 1,460 palabras (8.5 a 9.5 minutos de simulación intensa sin relleno)';
+    : '760 a 860 palabras (4.8 a 5.5 minutos de ritmo implacable y cero relleno)';
 
-  const shortMinW = plan?.targetShortMinWords || 62;
-  const shortMaxW = plan?.targetShortMaxWords || 74;
+  const shortMinW = plan?.targetShortMinWords || 55;
+  const shortMaxW = plan?.targetShortMaxWords || 68;
 
   const factsBlock = topic.verifiedFacts
     ? topic.verifiedFacts.slice(0, 4200)
@@ -286,23 +286,26 @@ ${learningBlock}
 DOSSIER CIENTÍFICO/HISTÓRICO REAL (Wikipedia):
 ${factsBlock}
 
-REGLAS ESTRICTAS PARA PÚBLICO FRÍO Y ANTI-EFECTO FÁBRICA:
-1. Extensión 16:9: ${totalTargetWords}, dividido en exactamente ${chapterCount} fases de ${wordsPerChapter} palabras cada una en segunda persona ("Tú / Tu cuerpo / Tus pulmones"), directo, visceral, cero relleno poético y sin markdown.
-2. SEGUNDO 0.0 (COLD OPEN UNIVERSAL): Arranca en la primera sílaba con el peligro físico o biológico directo sobre el espectador ("En el primer segundo en que...", "Si cometes este movimiento...", "Una sola gota basta para..."). PROHIBIDO saludar o dar introducciones lentas.
-3. "youtubeTitle" (EMPAQUETADO MÓVIL <= 58 CARACTERES):
+REGLAS ESTRICTAS PARA RETENCIÓN >75% Y ANTI-SLOP IA:
+1. Extensión 16:9: ${totalTargetWords}, dividido en exactamente ${chapterCount} fases de ${wordsPerChapter} palabras cada una en segunda persona ("Tú / Tu cuerpo / Tus pulmones"), directo, físico, cero relleno poético y sin markdown.
+2. SEGUNDO 0.0 + OPEN LOOP (GANCHO IRRESISTIBLE): Arranca en la primera sílaba con el error mortal o la física directa sobre el espectador ("El 95% comete este error en el primer segundo...", "Una sola gota basta para...", "Si haces esto, tus pulmones colapsan en..."). PROHIBIDO saludar o dar introducciones lentas. Además, el final de CADA fase debe abrir una nueva incógnita física que obligue a ver la siguiente fase (nunca cierres la tensión hasta el último capítulo).
+3. PROHIBIDO CLICHÉS DE IA (ESTILO HUMANO VERITASIUM / ZACK D. FILMS):
+   - NUNCA uses frases genéricas de IA como "en un abrir y cerrar de ojos", "batalla silenciosa", "dato escalofriante", "bomba de tiempo", "sin previo aviso", "desenlace fatal", "imagina por un momento".
+   - Usa COMPARACIONES FÍSICAS TANGIBLES y fuentes reales verificables ("tus pulmones se comprimen al tamaño de una pelota de tenis", "la presión equivale a tres autos sobre tu pecho", citando Ley de Boyle / NASA / NEJM / caso clínico real).
+4. "youtubeTitle" (EMPAQUETADO MÓVIL <= 58 CARACTERES):
    - Máximo 58 caracteres ideales (tope absoluto 64 caracteres) para verse COMPLETO sin cortarse en celulares.
    - Comprensible por un adolescente y un adulto por igual en 1 segundo. Evita dos puntos ":" innecesarios.
-4. Cada fase incluye "vitals" reales coherentes con ese instante ("phaseLabel", "survivalPct", "heartRateBpm", "vitalMetricLabel", "organOrSystem") y exactamente ${beatsPerChapter} planos ("scenes", 72 cortes rápidos cada ~6.5s):
-   - ~7 planos "video_broll" con 3 búsquedas cortas en inglés ("videoSearchQueries").
-   - 2 planos "ai_cinema" con prompt 70mm bien iluminado y realista EN INGLÉS ("visualPromptEn", sin texto).
-   - 1 plano "biometric_hud", 1 plano "stat_dossier" con cifra exacta ("statOverlay"), y "animated_map" o "archival_evidence" cuando aplique.
-5. "bridgeShort" (DISEÑO VIRAL DE BUCLE PERFECTO — 24 A 29 SEGUNDOS):
-   - "narrationEs": ESTRICTAMENTE ENTRE ${shortMinW} Y ${shortMaxW} PALABRAS en segunda persona.
-   - Segundos 0-2: Gancho biológico/físico instantáneo imposible de deslizar.
-   - Segundos 2-24: Escalada rápida con datos exactos y cómo afecta a tu cuerpo.
-   - Últimos 3 segundos (LOOP CIRCULAR): PROHIBIDO despedirse o decir "Mira el video completo". Cierra con un conector intrigante que enganche gramaticalmente con la primera palabra del segundo 0:00.
-   - "pinnedComment": Pregunta rápida A vs B sobre qué haría el espectador para explotar comentarios en el Short + referencia natural al título completo en el canal.
-   - Incluye 15 búsquedas verticales ("videoSearchQueries") y 3 prompts verticales ("visualPromptsEn").
+5. Cada fase incluye "vitals" reales coherentes con ese instante ("phaseLabel", "survivalPct", "heartRateBpm", "vitalMetricLabel", "organOrSystem") y exactamente ${beatsPerChapter} planos ("scenes", 70 cortes rápidos cada ~4.3s):
+   - ~9 planos "video_broll" con 3 búsquedas cortas en inglés ("videoSearchQueries") de acción real verificable.
+   - 2 planos "ai_cinema" con prompt DE DIAGRAMA ANATÓMICO 3D O SIMULACIÓN FORENSE CLARA Y BIEN ILUMINADA EN INGLÉS ("visualPromptEn", ej. clean 3D medical cross-section anatomical render, laboratory forensic visualization, crisp studio lighting, sin texto ni arte oscuro genérico).
+   - 1 plano "biometric_hud", 1 plano "stat_dossier" con cifra física y fuente verificada ("statOverlay"), y "animated_map" o "archival_evidence" cuando aplique.
+6. "bridgeShort" (RETENCIÓN >=75% + BUCLE CIRCULAR INVISIBLE — 21 A 26 SEGUNDOS):
+   - "narrationEs": ESTRICTAMENTE ENTRE ${shortMinW} Y ${shortMaxW} PALABRAS en segunda persona, ritmo ultrarrápido y cero frases largas.
+   - Segundos 0-2: INTERRUPCIÓN DE PATRÓN + MISTERIO INMEDIATO (error contraintuitivo o cifra física chocante; nunca reveles la solución en los primeros 5 segundos).
+   - Segundos 2-21: Escalada física paso a paso con el mecanismo anatómico exacto ("Demuéstralo" con ciencia real).
+   - Últimos 2 segundos (LOOP CIRCULAR SIN PAUSA): PROHIBIDO despedirse o decir "Mira el video completo". Termina con una cláusula inconclusa que conecte gramaticalmente directo con la primera palabra del segundo 0:00.
+   - "pinnedComment": Pregunta polarizante A vs B o reto físico ("¿Tú qué harías...?") + referencia natural al título completo en el canal.
+   - Incluye 15 búsquedas verticales ("videoSearchQueries") y 3 prompts verticales de diagrama 3D anatómico/físico ("visualPromptsEn").
 6. MINIATURA 16:9 DE ALTO BRILLO Y CTR:
    - "thumbnailHeadline": 2 o 3 PALABRAS COMPLETAS EN ESPAÑOL EN MAYÚSCULAS (máx 14 chars en total, ej. "NO SALTES", "1 GOTA BASTA", "45 SEGUNDOS", "NO NADES ASÍ", "PULMÓN ROTO"). PROHIBIDO frases cortadas a la mitad como "11KM BAJO" o terminar en preposición ("BAJO", "DE", "EN").
    - "thumbnailStatBadge": dato corto ESPECÍFICO Y ÚNICO de este caso (máx 11 chars, ej. "1,100 ATM", "195 BPM", "-40°C", "15 SEG", "95% FALLA"). PROHIBIDO usar "0.1% VIVE".

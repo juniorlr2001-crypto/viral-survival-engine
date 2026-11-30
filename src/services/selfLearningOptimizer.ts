@@ -69,6 +69,8 @@ export interface LiveVideoMetric {
   likes: number;
   comments: number;
   likeRate: number;
+  averageViewDurationSec?: number;
+  averageViewPercentage?: number;
   compositeScore: number;
 }
 
@@ -93,8 +95,10 @@ export interface EpisodeLedgerEntry {
   createdAt: string;
   docuViews?: number;
   docuLikes?: number;
+  docuRetentionPct?: number;
   shortViews?: number;
   shortLikes?: number;
+  shortRetentionPct?: number;
   rewardScore?: number;
 }
 
@@ -178,6 +182,43 @@ async function fetchYouTubeToken(): Promise<string | null> {
   }
 }
 
+async function fetchRetentionMetricsMap(
+  token: string
+): Promise<Map<string, { averageViewDurationSec: number; averageViewPercentage: number }>> {
+  const out = new Map<string, { averageViewDurationSec: number; averageViewPercentage: number }>();
+  try {
+    const endDate = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    const startDate = new Date(Date.now() - 90 * 86_400_000).toISOString().slice(0, 10);
+    const url =
+      `https://youtubeanalytics.googleapis.com/v2/reports?ids=channel==MINE` +
+      `&startDate=${startDate}&endDate=${endDate}` +
+      `&metrics=views,averageViewDuration,averageViewPercentage&dimensions=video&sort=-views&maxResults=100`;
+    const res = await fetch(url, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) return out;
+    const data: any = await res.json();
+    const headers: string[] = (data?.columnHeaders || []).map((c: any) => String(c?.name || ''));
+    const vidIdx = headers.indexOf('video');
+    const avdIdx = headers.indexOf('averageViewDuration');
+    const avpIdx = headers.indexOf('averageViewPercentage');
+    if (vidIdx < 0 || avpIdx < 0) return out;
+
+    for (const row of data?.rows || []) {
+      const vid = String(row[vidIdx] || '');
+      if (!vid) continue;
+      out.set(vid, {
+        averageViewDurationSec: avdIdx >= 0 ? Number(row[avdIdx] || 0) : 0,
+        averageViewPercentage: Number(row[avpIdx] || 0),
+      });
+    }
+  } catch {
+    // Graceful fallback if YouTube Analytics API is disabled or scope not granted yet
+  }
+  return out;
+}
+
 export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState> {
   const memory = loadPerformanceMemory();
   const token = await fetchYouTubeToken();
@@ -214,7 +255,8 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
       { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(12_000) }
     );
     if (!vRes.ok) return memory;
-    const vData: any = await vRes.json();
+    const [vData, retentionMap]: [any, Map<string, { averageViewDurationSec: number; averageViewPercentage: number }>] =
+      await Promise.all([vRes.json(), fetchRetentionMetricsMap(token)]);
     const now = Date.now();
 
     const liveVideos: LiveVideoMetric[] = [];
@@ -229,10 +271,15 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
       const ageHours = Math.max(1, (now - new Date(publishedAt).getTime()) / 3_600_000);
       const likeRate = views > 0 ? likes / views : 0;
       const commentRate = views > 0 ? comments / views : 0;
+      const ret = retentionMap.get(String(v.id));
 
       const engagementBoost = 1 + Math.min(2.8, likeRate * 36 + commentRate * 85);
+      const retentionBoost =
+        ret && ret.averageViewPercentage > 0
+          ? Math.max(0.45, Math.min(2.5, ret.averageViewPercentage / (isShort ? 75 : 50)))
+          : 1.0;
       const freshnessBoost = ageHours >= 2 && ageHours <= 20 ? 1.3 : 1.0;
-      const compositeScore = Number((views * engagementBoost * freshnessBoost).toFixed(1));
+      const compositeScore = Number((views * engagementBoost * retentionBoost * freshnessBoost).toFixed(1));
 
       liveVideos.push({
         videoId: String(v.id),
@@ -244,6 +291,8 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
         likes,
         comments,
         likeRate: Number(likeRate.toFixed(4)),
+        averageViewDurationSec: ret?.averageViewDurationSec,
+        averageViewPercentage: ret?.averageViewPercentage,
         compositeScore,
       });
     }
@@ -257,10 +306,12 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
       if (docu) {
         ep.docuViews = docu.views;
         ep.docuLikes = docu.likes;
+        if (typeof docu.averageViewPercentage === 'number') ep.docuRetentionPct = docu.averageViewPercentage;
       }
       if (sh) {
         ep.shortViews = sh.views;
         ep.shortLikes = sh.likes;
+        if (typeof sh.averageViewPercentage === 'number') ep.shortRetentionPct = sh.averageViewPercentage;
       }
       if (docu || sh) {
         ep.rewardScore = Number(((docu?.compositeScore || 0) * 8 + (sh?.compositeScore || 0)).toFixed(1));
@@ -269,7 +320,7 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
 
     savePerformanceMemory(memory);
     console.log(
-      `[SelfLearning] 🧠 Telemetría sincronizada (${liveVideos.length} videos en vivo · ${memory.channelSubscribers} subs).`
+      `[SelfLearning] 🧠 Telemetría sincronizada (${liveVideos.length} videos · ${retentionMap.size} con retención Analytics · ${memory.channelSubscribers} subs).`
     );
   } catch (err: any) {
     console.warn(`[SelfLearning] ⚠️ No se pudo sincronizar telemetría: ${err?.message || err}`);
@@ -332,13 +383,13 @@ function computeOptimalShortWordBounds(liveVideos: LiveVideoMetric[]): { minWord
     v => v.isShort && v.durationSec >= 18 && v.durationSec <= 85 && v.views >= 50
   );
   if (matureShorts.length < 4) {
-    return { minWords: 62, maxWords: 74 }; // ~24-29s proven winner (e.g. 29s Playa = 1,733+ views!)
+    return { minWords: 55, maxWords: 68 }; // ~22-26s loop-first sweet spot
   }
 
   const buckets = [
-    { minSec: 18, maxSec: 33, minWords: 60, maxWords: 74, scores: [] as number[] },
-    { minSec: 34, maxSec: 44, minWords: 74, maxWords: 86, scores: [] as number[] },
-    { minSec: 45, maxSec: 90, minWords: 85, maxWords: 96, scores: [] as number[] },
+    { minSec: 18, maxSec: 32, minWords: 55, maxWords: 68, scores: [] as number[] },
+    { minSec: 33, maxSec: 44, minWords: 68, maxWords: 80, scores: [] as number[] },
+    { minSec: 45, maxSec: 90, minWords: 80, maxWords: 92, scores: [] as number[] },
   ];
 
   for (const s of matureShorts) {
@@ -452,13 +503,25 @@ export function buildSelfLearningCreativePlan(
     if (topShorts.length > 0) {
       lines.push(
         `- Shorts ganadores reales del canal: ${topShorts
-          .map(s => `"${s.title.replace(/\s*#shorts/i, '')}" (${s.views} vistas, ${(s.likeRate * 100).toFixed(1)}% likes, ${s.durationSec}s)`)
+          .map(s => {
+            const retPart = typeof s.averageViewPercentage === 'number' && s.averageViewPercentage > 0
+              ? `, ${s.averageViewPercentage.toFixed(0)}% retención`
+              : '';
+            return `"${s.title.replace(/\s*#shorts/i, '')}" (${s.views} vistas, ${(s.likeRate * 100).toFixed(1)}% likes, ${s.durationSec}s${retPart})`;
+          })
           .join(' | ')}.`
       );
     }
     if (topLongs.length > 0) {
       lines.push(
-        `- Videos 16:9 con mayor tracción inicial: ${topLongs.map(l => `"${l.title}" (${l.views} vistas)`).join(' | ')}.`
+        `- Videos 16:9 con mayor tracción inicial: ${topLongs
+          .map(l => {
+            const retPart = typeof l.averageViewPercentage === 'number' && l.averageViewPercentage > 0
+              ? `, ${l.averageViewPercentage.toFixed(0)}% retención`
+              : '';
+            return `"${l.title}" (${l.views} vistas${retPart})`;
+          })
+          .join(' | ')}.`
       );
     }
     lines.push(

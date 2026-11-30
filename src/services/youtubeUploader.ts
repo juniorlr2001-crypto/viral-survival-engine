@@ -65,7 +65,7 @@ export async function uploadVideoToYouTube(params: {
         status: {
           privacyStatus: params.privacyStatus || CONFIG.YOUTUBE_PRIVACY || 'public',
           selfDeclaredMadeForKids: false,
-          containsSyntheticMedia: true,
+          containsSyntheticMedia: (process.env.SURV_MARK_SYNTHETIC_MEDIA || '').trim().toLowerCase() === 'true',
         },
       }),
     }

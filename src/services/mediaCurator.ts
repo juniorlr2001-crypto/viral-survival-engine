@@ -276,7 +276,7 @@ export class EpisodeMediaCurator {
       : 'vertical 9:16 portrait framing';
     const lightingCue = params.ignoreBudget
       ? 'authentic 70mm IMAX biomedical & physics simulation poster lighting, crisp rim light on right-side subject, dark atmospheric negative space on the left for typography, high contrast, NO cartoon look'
-      : `${params.styleGuideEn}, 35mm scientific documentary photography, volumetric lighting`;
+      : `${params.styleGuideEn}, crisp 3D scientific & anatomical cutaway visualization, clean medical studio rim lighting, sharp forensic documentary detail, NOT generic dark fantasy AI art`;
     const fullPrompt = `${params.promptEn}. ${lightingCue}, ${aspectCue}, ultra sharp 8k detail, NO text, NO letters, NO watermark, NO logos.`;
 
     const maxAttempts = params.ignoreBudget ? 3 : 1;
@@ -529,9 +529,9 @@ export class EpisodeMediaCurator {
         continue;
       }
 
-      if ((i === 0 && prompts[0]) || (i === 6 && prompts[1])) {
+      if ((i === 3 && prompts[0]) || (i === 8 && prompts[1])) {
         const aiHook = await this.tryGenerateHeroAiImage({
-          promptEn: i === 0 ? prompts[0] : prompts[1],
+          promptEn: i === 3 ? prompts[0] : prompts[1],
           styleGuideEn: script.visualStyleGuideEn,
           aspect: '9:16',
           outPath: imgOut,

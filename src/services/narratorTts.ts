@@ -50,6 +50,45 @@ function sanitizeSpokenEs(text: string): string {
     .trim();
 }
 
+async function trimDeadAirAndTightenAudio(
+  filePath: string,
+  style: 'documentary' | 'short' = 'documentary'
+): Promise<number> {
+  const gapSec = style === 'short' ? '0.14' : '0.26';
+  const ext = path.extname(filePath);
+  const tmpPath = filePath.replace(new RegExp(`\\${ext}$`), `.tight${ext}`);
+  const chain = [
+    `silenceremove=start_periods=1:start_duration=0:start_threshold=-46dB:stop_periods=-1:stop_duration=${gapSec}:stop_threshold=-44dB`,
+    'areverse',
+    'silenceremove=start_periods=1:start_duration=0:start_threshold=-46dB',
+    'areverse',
+  ].join(',');
+
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const cmd = ffmpeg().input(filePath).audioFilters(chain);
+      if (ext === '.wav') cmd.outputOptions(['-y', '-c:a pcm_s16le']);
+      else cmd.outputOptions(['-y', '-c:a libmp3lame', '-b:a 192k']);
+      cmd.output(tmpPath).on('end', () => resolve()).on('error', err => reject(err)).run();
+    });
+    if (fs.existsSync(tmpPath) && fs.statSync(tmpPath).size > 4000) {
+      const newDur = await getMediaDurationSec(tmpPath);
+      if (newDur >= 2) {
+        fs.renameSync(tmpPath, filePath);
+        return newDur;
+      }
+    }
+  } catch {
+    // Keep original file if tightening fails
+  }
+  try {
+    if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+  } catch {
+    // ignore
+  }
+  return getMediaDurationSec(filePath);
+}
+
 let lastGeminiTtsCallMs = 0;
 
 /**
@@ -141,7 +180,7 @@ export async function generateNarrationAudio(options: {
               const wavBuf = /wav/i.test(mime) ? rawBuf : wrapPcm16ToWav(rawBuf, sampleRate, 1, 16);
               if (wavBuf.length > 4000) {
                 fs.writeFileSync(wavPath, wavBuf);
-                const dur = await getMediaDurationSec(wavPath);
+                const dur = await trimDeadAirAndTightenAudio(wavPath, options.style);
                 console.log(`[NarratorTTS] 🎙️ ${ttsModel} (${selectedVoice}) -> ${path.basename(wavPath)} (${dur.toFixed(1)}s)`);
                 return { audioPath: wavPath, durationSec: dur, provider: `${ttsModel}:${selectedVoice}` };
               }
@@ -171,7 +210,7 @@ export async function generateNarrationAudio(options: {
       });
       await tts.ttsPromise(cleanText, mp3Path);
       if (fs.existsSync(mp3Path) && fs.statSync(mp3Path).size > 2000) {
-        const dur = await getMediaDurationSec(mp3Path);
+        const dur = await trimDeadAirAndTightenAudio(mp3Path, options.style);
         console.log(`[NarratorTTS] 🎙️ Edge Neural TTS (${voice}) -> ${path.basename(mp3Path)} (${dur.toFixed(1)}s)`);
         return { audioPath: mp3Path, durationSec: dur, provider: `edge-tts:${voice}` };
       }

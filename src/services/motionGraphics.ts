@@ -747,28 +747,28 @@ export async function buildShortKineticOverlayPng(params: {
     theme === 'cyan_pulse' ? '#00F5D4' : theme === 'crimson_alert' ? '#FF4D4D' : '#FFE600';
 
   const safeHook = escXml(params.hookTitle.toUpperCase().slice(0, 32));
-  const captionLines = wrapLines(params.captionChunk.toUpperCase(), 15, 3);
+  const captionLines = wrapLines(params.captionChunk.toUpperCase(), 14, 2);
 
   const liveSurvPct = Math.max(0.6, Number((98 * Math.pow(1 - params.progress * 0.92, 1.8)).toFixed(1)));
   const survColor = getSurvivalColor(liveSurvPct);
 
-  const startY = 1120 - (captionLines.length - 1) * 44;
+  const startY = 1135 - (captionLines.length - 1) * 48;
   const captionSvg = captionLines
     .map((line, i) =>
       outlinedSvgText({
         x: width / 2,
-        y: startY + i * 88,
+        y: startY + i * 96,
         text: line,
-        fontSize: 74,
+        fontSize: 82,
         fill: i === captionLines.length - 1 ? highlightColor : '#FFFFFF',
         strokeColor: '#020617',
-        strokeWidth: 15,
-        letterSpacing: 1.2,
+        strokeWidth: 16,
+        letterSpacing: 1.4,
       })
     )
     .join('');
 
-  const showTopHook = params.progress <= 0.42;
+  const showTopHook = params.progress <= 0.16;
   const topSvg = showTopHook
     ? `<rect x="92" y="148" width="896" height="72" rx="36" fill="#020617" fill-opacity="0.84" stroke="${survColor}" stroke-width="3"/>
        <text x="540" y="195" text-anchor="middle" fill="#FFFFFF" font-family="Arial Black, Liberation Sans, Segoe UI, sans-serif" font-size="29" font-weight="900" letter-spacing="1.5">${safeHook}</text>

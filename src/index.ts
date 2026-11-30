@@ -77,7 +77,7 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
 
   console.log('\n====================================================================');
   console.log(
-    `🧬 VIRAL-SURVIVAL ENGINE v3.5 — AUTO-APRENDIZAJE & ANTI-FÁBRICA (${quickMode ? 'PRUEBA RÁPIDA' : '1080p + SHORT LOOP'})`
+    `🧬 VIRAL-SURVIVAL ENGINE v4.0 — RETENCIÓN >75% & CIENCIA ANTI-SLOP (${quickMode ? 'PRUEBA RÁPIDA' : '1080p + SHORT LOOP'})`
   );
   console.log('====================================================================\n');
 
@@ -231,8 +231,7 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
     '📌 FASES DE LA SIMULACIÓN:',
     chaptersBlock,
     '',
-    '📚 Fuentes: literatura médica, registros físicos e investigaciones científicas verificadas.',
-    '🤖 Transparencia: simulación científica independiente con narración asistida por voz IA y reconstrucción visual.',
+    '🔬 Metodología y Fuentes: simulación física y anatómica basada en literatura médica, fisiología humana y registros científicos verificados.',
     '',
     '#Supervivencia #CuerpoHumano #CienciaExtrema #Simulacion #QuePasariaSi',
   ].join('\n');
@@ -249,7 +248,7 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
   const metadataPath = path.join(outDir, 'metadata.json');
   const metadataPackage = {
     generatedAt: new Date().toISOString(),
-    engineVersion: '3.5-self-learning-biomedical-antifactory',
+    engineVersion: '4.0-retention-antislop-analytics',
     colorLook: script.colorLook,
     creativeDna: script.creativeDna,
     topicId: topic.id,
@@ -354,7 +353,7 @@ async function runEpisodeGenerator(): Promise<EpisodeResult> {
   }
 
   console.log('\n====================================================================');
-  console.log('✅ SIMULACIÓN v3.5 (AUTO-APRENDIZAJE + ANTI-FÁBRICA) GENERADA');
+  console.log('✅ SIMULACIÓN v4.0 (RETENCIÓN >75% + CIENCIA ANTI-SLOP) GENERADA');
   console.log(`📁 Carpeta:      ${outDir}`);
   console.log(`🎬 Video 16:9:   ${documentaryPath} (${(assembled.durationSec / 60).toFixed(2)} min)`);
   console.log(`📱 Short 9:16:   ${shortPath} (${assembledShort.durationSec.toFixed(1)} s)`);

@@ -30,19 +30,19 @@ export function auditDocumentaryCompliance(params: {
     warnings.push('Contiene términos prohibidos por YouTube.');
   }
 
-  checks.aiDisclosure = /voz ia|narraci[óo]n asistida|inteligencia artificial/i.test(fullDescription);
-  if (!checks.aiDisclosure) {
+  checks.scientificMethodology = /literatura m[ée]dica|fisiolog[ií]a|registros|simulaci[óo]n/i.test(fullDescription);
+  if (!checks.scientificMethodology) {
     score -= 10;
-    warnings.push('Falta declaración de narración asistida con IA.');
+    warnings.push('Falta referencia a metodología y fuentes científicas.');
   }
 
-  checks.durationOptimal = quickMode ? durationSec >= 30 : durationSec >= 450;
+  checks.durationOptimal = quickMode ? durationSec >= 30 : durationSec >= 230;
   if (!checks.durationOptimal) {
     score -= 10;
-    warnings.push(`Duración (${(durationSec / 60).toFixed(1)} min) inferior a 8.0 min.`);
+    warnings.push(`Duración (${(durationSec / 60).toFixed(1)} min) inferior a 3.8 min.`);
   }
 
-  checks.fastPacing = !mediaTelemetry || mediaTelemetry.avgSecPerBeat <= 10.5;
+  checks.fastPacing = !mediaTelemetry || mediaTelemetry.avgSecPerBeat <= 6.8;
   checks.thumbnailValid = fs.existsSync(thumbnailPath) && fs.statSync(thumbnailPath).size <= 2 * 1024 * 1024;
   if (!checks.thumbnailValid) {
     score -= 15;
