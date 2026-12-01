@@ -6,7 +6,8 @@
     "elevador-caida-libre-fisica",
     "descompresion-byford-dolphin",
     "niveles-fuerza-g-john-stapp",
-    "auto-hundiendo-45-segundos"
+    "auto-hundiendo-45-segundos",
+    "anatoli-bugorski-acelerador-particulas"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -20,7 +21,8 @@
     "byford_dolphin",
     "john_stapp",
     "ahogamiento",
-    "vehicle_submersion"
+    "vehicle_submersion",
+    "anatoli_bugorski"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -29,9 +31,10 @@
     "por_que_saltar_en_un_elevador_que_cae_es_mortal_y_la_unica_postura_fisica_que_salva_tu_vida",
     "que_le_ocurre_al_cuerpo_humano_en_0_1_segundos_si_la_presion_cae_de_9_atmosferas_a_1",
     "cuantas_fuerzas_g_puede_soportar_tu_cuerpo_antes_de_apagarse_del_nivel_1g_hasta_los_46_2g",
-    "tienes_exactamente_45_segundos_si_tu_auto_cae_al_agua_por_que_esperar_a_que_se_llene_es_un_error_fatal"
+    "tienes_exactamente_45_segundos_si_tu_auto_cae_al_agua_por_que_esperar_a_que_se_llene_es_un_error_fatal",
+    "metio_la_cabeza_dentro_de_un_acelerador_de_particulas_encendido_y_un_rayo_de_protones_atraveso_su_cerebro"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -81,6 +84,13 @@
       "wikiTitleEs": "Ahogamiento",
       "titleSeed": "Tienes exactamente 45 segundos si tu auto cae al agua: por qué esperar a que se llene es un error fatal",
       "usedAt": "2026-11-30T15:15:00.014Z"
+    },
+    {
+      "id": "anatoli-bugorski-acelerador-particulas",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Anatoli_Bugorski",
+      "titleSeed": "Metió la cabeza dentro de un acelerador de partículas encendido y un rayo de protones atravesó su cerebro",
+      "usedAt": "2026-12-01T16:31:16.277Z"
     }
   ]
 }

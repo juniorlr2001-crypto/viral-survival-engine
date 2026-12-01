@@ -1,18 +1,42 @@
 {
-  "updatedAt": "2026-11-30T15:15:15.470Z",
-  "channelSubscribers": 5,
+  "updatedAt": "2026-12-01T16:31:28.708Z",
+  "channelSubscribers": 7,
   "liveVideos": [
+    {
+      "videoId": "gSq4GEF6VrQ",
+      "title": "Tienes 45 segundos si tu auto cae al agua #Shorts",
+      "publishedAt": "2026-11-30T15:15:31Z",
+      "durationSec": 14,
+      "isShort": true,
+      "views": 1170,
+      "likes": 12,
+      "comments": 1,
+      "likeRate": 0.0103,
+      "compositeScore": 1687
+    },
+    {
+      "videoId": "S-RdcQAY2Ls",
+      "title": "Tienes 45 segundos si tu auto cae al agua",
+      "publishedAt": "2026-11-30T15:15:29Z",
+      "durationSec": 366,
+      "isShort": false,
+      "views": 10,
+      "likes": 2,
+      "comments": 4,
+      "likeRate": 0.2,
+      "compositeScore": 38
+    },
     {
       "videoId": "dA3RLPBpnKQ",
       "title": "¿Cuántas Fuerzas G soporta tu cuerpo?",
       "publishedAt": "2026-11-30T03:11:31Z",
       "durationSec": 288,
       "isShort": false,
-      "views": 0,
+      "views": 7,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 0
+      "compositeScore": 26.6
     },
     {
       "videoId": "K5MkKxVD6mE",
@@ -20,11 +44,11 @@
       "publishedAt": "2026-11-30T03:10:42Z",
       "durationSec": 23,
       "isShort": true,
-      "views": 3,
+      "views": 10,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 14.8
+      "compositeScore": 38
     },
     {
       "videoId": "8D0wPa09174",
@@ -32,11 +56,11 @@
       "publishedAt": "2026-11-29T21:21:37Z",
       "durationSec": 721,
       "isShort": false,
-      "views": 0,
+      "views": 4,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 0
+      "compositeScore": 15.2
     },
     {
       "videoId": "f3wSLhxPpQw",
@@ -44,11 +68,11 @@
       "publishedAt": "2026-11-29T21:21:26Z",
       "durationSec": 21,
       "isShort": true,
-      "views": 737,
-      "likes": 8,
+      "views": 765,
+      "likes": 9,
       "comments": 1,
-      "likeRate": 0.0109,
-      "compositeScore": 1443
+      "likeRate": 0.0118,
+      "compositeScore": 1174
     },
     {
       "videoId": "-JsO3gaOUg8",
@@ -60,6 +84,8 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
+      "averageViewDurationSec": 194,
+      "averageViewPercentage": 32.99,
       "compositeScore": 30.4
     },
     {
@@ -68,11 +94,13 @@
       "publishedAt": "2026-11-28T08:51:59Z",
       "durationSec": 20,
       "isShort": true,
-      "views": 1069,
+      "views": 1068,
       "likes": 10,
       "comments": 2,
       "likeRate": 0.0094,
-      "compositeScore": 1599
+      "averageViewDurationSec": 15,
+      "averageViewPercentage": 75.34,
+      "compositeScore": 1203.9
     },
     {
       "videoId": "5EFrGWUsZJ4",
@@ -86,7 +114,7 @@
       "likeRate": 0,
       "averageViewDurationSec": 83,
       "averageViewPercentage": 14.59,
-      "compositeScore": 6.8
+      "compositeScore": 15.2
     },
     {
       "videoId": "i8poBnsOwaE",
@@ -94,13 +122,13 @@
       "publishedAt": "2026-11-27T21:54:31Z",
       "durationSec": 47,
       "isShort": true,
-      "views": 1060,
+      "views": 1063,
       "likes": 21,
       "comments": 2,
       "likeRate": 0.0198,
       "averageViewDurationSec": 24,
-      "averageViewPercentage": 53.05,
-      "compositeScore": 1404.8
+      "averageViewPercentage": 53,
+      "compositeScore": 1054.2
     },
     {
       "videoId": "0xPrCpymMMM",
@@ -108,13 +136,13 @@
       "publishedAt": "2026-11-27T17:43:51Z",
       "durationSec": 29,
       "isShort": true,
-      "views": 3174,
+      "views": 3309,
       "likes": 22,
       "comments": 1,
-      "likeRate": 0.0069,
-      "averageViewDurationSec": 29,
-      "averageViewPercentage": 101.2,
-      "compositeScore": 5466.1
+      "likeRate": 0.0066,
+      "averageViewDurationSec": 28,
+      "averageViewPercentage": 96.7,
+      "compositeScore": 4047.9
     },
     {
       "videoId": "4sxGUIdfl7o",
@@ -122,13 +150,13 @@
       "publishedAt": "2026-11-27T17:43:50Z",
       "durationSec": 596,
       "isShort": false,
-      "views": 33,
+      "views": 48,
       "likes": 1,
       "comments": 1,
-      "likeRate": 0.0303,
-      "averageViewDurationSec": 273,
-      "averageViewPercentage": 45.89,
-      "compositeScore": 115.1
+      "likeRate": 0.0208,
+      "averageViewDurationSec": 218,
+      "averageViewPercentage": 36.61,
+      "compositeScore": 169
     },
     {
       "videoId": "ardRRZQWNQ0",
@@ -140,9 +168,9 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "averageViewDurationSec": 175,
-      "averageViewPercentage": 30.39,
-      "compositeScore": 34.6
+      "averageViewDurationSec": 167,
+      "averageViewPercentage": 29.049999999999997,
+      "compositeScore": 57
     },
     {
       "videoId": "xSfxfL-aDvo",
@@ -150,13 +178,13 @@
       "publishedAt": "2026-11-27T07:10:50Z",
       "durationSec": 31,
       "isShort": true,
-      "views": 1272,
+      "views": 1276,
       "likes": 13,
       "comments": 2,
       "likeRate": 0.0102,
       "averageViewDurationSec": 15,
-      "averageViewPercentage": 50,
-      "compositeScore": 1273.3
+      "averageViewPercentage": 49.97,
+      "compositeScore": 956.4
     }
   ],
   "episodes": [
@@ -181,9 +209,11 @@
       "createdAt": "2026-11-28T08:51:36.515Z",
       "docuViews": 8,
       "docuLikes": 0,
-      "shortViews": 1069,
+      "shortViews": 1068,
       "shortLikes": 10,
-      "rewardScore": 1842.2
+      "rewardScore": 1447.1,
+      "docuRetentionPct": 32.99,
+      "shortRetentionPct": 75.34
     },
     {
       "slug": "descompresion-byford-dolphin-2026-11-29",
@@ -204,11 +234,11 @@
       "documentaryVideoId": "8D0wPa09174",
       "shortVideoId": "f3wSLhxPpQw",
       "createdAt": "2026-11-29T21:21:10.034Z",
-      "docuViews": 0,
+      "docuViews": 4,
       "docuLikes": 0,
-      "shortViews": 737,
-      "shortLikes": 8,
-      "rewardScore": 1443
+      "shortViews": 765,
+      "shortLikes": 9,
+      "rewardScore": 1295.6
     },
     {
       "slug": "niveles-fuerza-g-john-stapp-2026-11-30",
@@ -229,11 +259,11 @@
       "documentaryVideoId": "dA3RLPBpnKQ",
       "shortVideoId": "K5MkKxVD6mE",
       "createdAt": "2026-11-30T03:10:31.356Z",
-      "docuViews": 0,
+      "docuViews": 7,
       "docuLikes": 0,
-      "shortViews": 3,
+      "shortViews": 10,
       "shortLikes": 0,
-      "rewardScore": 14.8
+      "rewardScore": 250.8
     },
     {
       "slug": "auto-hundiendo-45-segundos-2026-11-30",
@@ -253,52 +283,35 @@
       "shortDurationSec": 13.4,
       "documentaryVideoId": "S-RdcQAY2Ls",
       "shortVideoId": "gSq4GEF6VrQ",
-      "createdAt": "2026-11-30T15:15:15.470Z"
+      "createdAt": "2026-11-30T15:15:15.470Z",
+      "docuViews": 10,
+      "docuLikes": 2,
+      "shortViews": 1170,
+      "shortLikes": 12,
+      "rewardScore": 1991
+    },
+    {
+      "slug": "anatoli-bugorski-acelerador-particulas-2026-12-01",
+      "topicId": "anatoli-bugorski-acelerador-particulas",
+      "category": "casos_imposibles",
+      "narrativeArchetype": "patient_zero_mystery",
+      "thumbnailArchetype": "forensic_dossier",
+      "accentPalette": "solar_amber",
+      "narratorVoice": "Charon",
+      "musicVariant": "neural_synapse",
+      "shortCaptionTheme": "gold_impact",
+      "youtubeTitle": "Rayos de protones: El error que atravesó su cerebro",
+      "shortTitle": "Metió la cabeza en un acelerador de partículas #Shorts",
+      "thumbnailHeadline": "PROTÓN MORTAL",
+      "thumbnailStatBadge": "100% MORTAL",
+      "shortWordCount": 77,
+      "shortDurationSec": 22.5,
+      "documentaryVideoId": "kwfEFDor_M4",
+      "shortVideoId": "71Fyoeo21Tw",
+      "createdAt": "2026-12-01T16:31:28.708Z"
     }
   ],
   "recentStockVideoIds": [
-    "pexels:855481",
-    "pexels:6279831",
-    "pexels:6130551",
-    "pexels:11722228",
-    "pexels:3130182",
-    "pexels:7986187",
-    "pexels:3981872",
-    "pexels:18388881",
-    "pexels:13948021",
-    "pexels:8435479",
-    "pexels:31751364",
-    "pexels:6130550",
-    "pexels:38808544",
-    "pexels:16257216",
-    "pexels:18622568",
-    "pexels:19286016",
-    "pexels:40318230",
-    "pexels:38736274",
-    "pexels:6136988",
-    "pexels:35146064",
-    "pexels:6079433",
-    "pexels:12336262",
-    "pexels:14058978",
-    "pexels:5874387",
-    "pexels:11585106",
-    "pexels:7579340",
-    "pexels:4565683",
-    "pexels:6477955",
-    "pexels:3195394",
-    "pexels:36017433",
-    "pexels:7413680",
-    "pexels:17370002",
-    "pexels:39966867",
-    "pexels:8460287",
-    "pexels:35765823",
-    "pexels:29019829",
-    "pexels:5592640",
-    "pexels:8319633",
-    "pexels:34660986",
-    "pexels:31794139",
-    "pexels:7089606",
-    "pexels:7672119",
     "pexels:3945008",
     "pexels:7148950",
     "pexels:5930438",
@@ -516,7 +529,49 @@
     "pexels:7423726",
     "pixabay:375336",
     "pexels:9162015",
-    "pexels:15283975"
+    "pexels:15283975",
+    "pexels:8944450",
+    "pixabay:336159",
+    "pixabay:84373",
+    "pixabay:12500",
+    "pixabay:39959",
+    "pixabay:271801",
+    "pixabay:4058",
+    "pixabay:387109",
+    "pexels:11680517",
+    "pixabay:184033",
+    "pixabay:23205",
+    "pixabay:55903",
+    "pexels:8381327",
+    "pixabay:37422",
+    "pixabay:11578",
+    "pixabay:22315",
+    "pixabay:306248",
+    "pixabay:187285",
+    "pexels:5642851",
+    "pixabay:243156",
+    "pixabay:380293",
+    "pixabay:23134",
+    "pixabay:359786",
+    "pixabay:134429",
+    "pixabay:15564",
+    "pexels:5283815",
+    "pexels:40631962",
+    "pixabay:331161",
+    "pexels:9837842",
+    "pexels:5623817",
+    "pixabay:50331",
+    "pexels:3196600",
+    "pixabay:198117",
+    "pixabay:108251",
+    "pixabay:32267",
+    "pixabay:342580",
+    "pixabay:206173",
+    "pixabay:320732",
+    "pixabay:330028",
+    "pixabay:306060",
+    "pixabay:298707",
+    "pexels:7034348"
   ],
   "recentStatBadges": [
     "0.1% VIVE",
@@ -524,6 +579,7 @@
     "50G IMPACTO",
     "9 ATM A 1",
     "46.2 G",
-    "400 KG"
+    "400 KG",
+    "100% MORTAL"
   ]
 }
