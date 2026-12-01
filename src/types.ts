@@ -160,6 +160,7 @@ export interface BridgeShortSpec {
 }
 
 export interface DocumentaryScript {
+  visualAlignmentVersion: number;
   topicId: string;
   slug: string;
   category: TopicCategory;

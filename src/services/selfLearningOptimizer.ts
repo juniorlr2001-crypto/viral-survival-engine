@@ -71,6 +71,8 @@ export interface LiveVideoMetric {
   likeRate: number;
   averageViewDurationSec?: number;
   averageViewPercentage?: number;
+  impressions?: number;
+  impressionClickThroughRate?: number;
   compositeScore: number;
 }
 
@@ -96,9 +98,11 @@ export interface EpisodeLedgerEntry {
   docuViews?: number;
   docuLikes?: number;
   docuRetentionPct?: number;
+  docuCtr?: number;
   shortViews?: number;
   shortLikes?: number;
   shortRetentionPct?: number;
+  shortCtr?: number;
   rewardScore?: number;
 }
 
@@ -160,6 +164,7 @@ function parseIsoDurationSec(iso: string): number {
 
 async function fetchYouTubeToken(): Promise<string | null> {
   if (!CONFIG.YOUTUBE_CLIENT_ID || !CONFIG.YOUTUBE_CLIENT_SECRET || !CONFIG.YOUTUBE_REFRESH_TOKEN) {
+    console.warn('[SelfLearning] Faltan credenciales OAuth de YouTube; no se puede actualizar la telemetría.');
     return null;
   }
   try {
@@ -174,30 +179,48 @@ async function fetchYouTubeToken(): Promise<string | null> {
       }),
       signal: AbortSignal.timeout(12_000),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const error: any = await res.json().catch(() => ({}));
+      console.warn(`[SelfLearning] OAuth refresh respondió HTTP ${res.status}: ${error?.error || 'error desconocido'}.`);
+      return null;
+    }
     const data: any = await res.json();
     return data?.access_token || null;
-  } catch {
+  } catch (err: any) {
+    console.warn(`[SelfLearning] Falló OAuth refresh: ${err?.message || err}`);
     return null;
   }
 }
 
 async function fetchRetentionMetricsMap(
-  token: string
+  token: string,
+  videoIds: string[]
 ): Promise<Map<string, { averageViewDurationSec: number; averageViewPercentage: number }>> {
   const out = new Map<string, { averageViewDurationSec: number; averageViewPercentage: number }>();
+  if (videoIds.length === 0) return out;
+
   try {
-    const endDate = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    const endDate = new Date().toISOString().slice(0, 10);
     const startDate = new Date(Date.now() - 90 * 86_400_000).toISOString().slice(0, 10);
-    const url =
-      `https://youtubeanalytics.googleapis.com/v2/reports?ids=channel==MINE` +
-      `&startDate=${startDate}&endDate=${endDate}` +
-      `&metrics=views,averageViewDuration,averageViewPercentage&dimensions=video&sort=-views&maxResults=100`;
+    const params = new URLSearchParams({
+      ids: 'channel==MINE',
+      startDate,
+      endDate,
+      dimensions: 'video',
+      filters: `video==${videoIds.join(',')}`,
+      metrics: 'averageViewDuration,averageViewPercentage',
+      maxResults: '100',
+    });
+    const url = `https://youtubeanalytics.googleapis.com/v2/reports?${params}`;
     const res = await fetch(url, {
       headers: { Authorization: `Bearer ${token}` },
       signal: AbortSignal.timeout(10_000),
     });
-    if (!res.ok) return out;
+    if (!res.ok) {
+      const scopeHint = res.status === 403 ? ' Reautoriza YouTube con el permiso yt-analytics.readonly.' : '';
+      console.warn(`[SelfLearning] Analytics de retención respondió HTTP ${res.status}.${scopeHint}`);
+      return out;
+    }
     const data: any = await res.json();
     const headers: string[] = (data?.columnHeaders || []).map((c: any) => String(c?.name || ''));
     const vidIdx = headers.indexOf('video');
@@ -213,8 +236,8 @@ async function fetchRetentionMetricsMap(
         averageViewPercentage: Number(row[avpIdx] || 0),
       });
     }
-  } catch {
-    // Graceful fallback if YouTube Analytics API is disabled or scope not granted yet
+  } catch (err: any) {
+    console.warn(`[SelfLearning] No se pudieron leer métricas de retención: ${err?.message || err}`);
   }
   return out;
 }
@@ -222,14 +245,20 @@ async function fetchRetentionMetricsMap(
 export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState> {
   const memory = loadPerformanceMemory();
   const token = await fetchYouTubeToken();
-  if (!token) return memory;
+  if (!token) {
+    console.warn('[SelfLearning] No se pudieron consultar métricas: falta o no es válido el OAuth de YouTube.');
+    return memory;
+  }
 
   try {
     const chRes = await fetch(
       'https://www.googleapis.com/youtube/v3/channels?part=statistics,contentDetails&mine=true',
       { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10_000) }
     );
-    if (!chRes.ok) return memory;
+    if (!chRes.ok) {
+      console.warn(`[SelfLearning] YouTube channels API respondió HTTP ${chRes.status}.`);
+      return memory;
+    }
     const chData: any = await chRes.json();
     const ch = chData?.items?.[0];
     if (!ch) return memory;
@@ -242,7 +271,10 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
       `https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(uploadsId)}&maxResults=45`,
       { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10_000) }
     );
-    if (!plRes.ok) return memory;
+    if (!plRes.ok) {
+      console.warn(`[SelfLearning] YouTube uploads API respondió HTTP ${plRes.status}.`);
+      return memory;
+    }
     const plData: any = await plRes.json();
     const videoIds: string[] = (plData?.items || [])
       .map((it: any) => String(it?.contentDetails?.videoId || ''))
@@ -254,9 +286,17 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
       `https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics,contentDetails&id=${videoIds.join(',')}`,
       { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(12_000) }
     );
-    if (!vRes.ok) return memory;
-    const [vData, retentionMap]: [any, Map<string, { averageViewDurationSec: number; averageViewPercentage: number }>] =
-      await Promise.all([vRes.json(), fetchRetentionMetricsMap(token)]);
+    if (!vRes.ok) {
+      console.warn(`[SelfLearning] YouTube videos API respondió HTTP ${vRes.status}.`);
+      return memory;
+    }
+    const [vData, retentionMap]: [
+      any,
+      Map<string, { averageViewDurationSec: number; averageViewPercentage: number }>
+    ] = await Promise.all([
+      vRes.json(),
+      fetchRetentionMetricsMap(token, videoIds),
+    ]);
     const now = Date.now();
 
     const liveVideos: LiveVideoMetric[] = [];
@@ -272,11 +312,12 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
       const likeRate = views > 0 ? likes / views : 0;
       const commentRate = views > 0 ? comments / views : 0;
       const ret = retentionMap.get(String(v.id));
+      const hasMatureRetention = typeof ret?.averageViewPercentage === 'number' && views >= 50;
 
       const engagementBoost = 1 + Math.min(2.8, likeRate * 36 + commentRate * 85);
       const retentionBoost =
-        ret && ret.averageViewPercentage > 0
-          ? Math.max(0.45, Math.min(2.5, ret.averageViewPercentage / (isShort ? 75 : 50)))
+        hasMatureRetention && ret
+          ? Math.max(0.45, Math.min(1.6, ret.averageViewPercentage / (isShort ? 100 : 75)))
           : 1.0;
       const freshnessBoost = ageHours >= 2 && ageHours <= 20 ? 1.3 : 1.0;
       const compositeScore = Number((views * engagementBoost * retentionBoost * freshnessBoost).toFixed(1));
@@ -307,11 +348,13 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
         ep.docuViews = docu.views;
         ep.docuLikes = docu.likes;
         if (typeof docu.averageViewPercentage === 'number') ep.docuRetentionPct = docu.averageViewPercentage;
+        if (typeof docu.impressionClickThroughRate === 'number') ep.docuCtr = docu.impressionClickThroughRate;
       }
       if (sh) {
         ep.shortViews = sh.views;
         ep.shortLikes = sh.likes;
         if (typeof sh.averageViewPercentage === 'number') ep.shortRetentionPct = sh.averageViewPercentage;
+        if (typeof sh.impressionClickThroughRate === 'number') ep.shortCtr = sh.impressionClickThroughRate;
       }
       if (docu || sh) {
         ep.rewardScore = Number(((docu?.compositeScore || 0) * 8 + (sh?.compositeScore || 0)).toFixed(1));
@@ -320,7 +363,31 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
 
     savePerformanceMemory(memory);
     console.log(
-      `[SelfLearning] 🧠 Telemetría sincronizada (${liveVideos.length} videos · ${retentionMap.size} con retención Analytics · ${memory.channelSubscribers} subs).`
+      `[SelfLearning] 🧠 Telemetría sincronizada (${liveVideos.length} videos · ${retentionMap.size} con retención · ${memory.channelSubscribers} subs).`
+    );
+    const weightedRetention = (videos: LiveVideoMetric[]) => {
+      const measured = videos.filter(video => video.views >= 50 && typeof video.averageViewPercentage === 'number');
+      const totalViews = measured.reduce((sum, video) => sum + video.views, 0);
+      return totalViews > 0
+        ? measured.reduce((sum, video) => sum + (video.averageViewPercentage || 0) * video.views, 0) / totalViews
+        : undefined;
+    };
+    const longVideos = liveVideos.filter(video => !video.isShort);
+    const shorts = liveVideos.filter(video => video.isShort);
+    const longRetention = weightedRetention(longVideos);
+    const shortRetention = weightedRetention(shorts);
+    const ctrVideos = longVideos.filter(
+      video => video.views >= 50 && (video.impressions || 0) >= 100 && typeof video.impressionClickThroughRate === 'number'
+    );
+    const totalImpressions = ctrVideos.reduce((sum, video) => sum + (video.impressions || 0), 0);
+    const longCtr = totalImpressions > 0
+      ? ctrVideos.reduce(
+          (sum, video) => sum + (video.impressionClickThroughRate || 0) * (video.impressions || 0),
+          0
+        ) / totalImpressions
+      : undefined;
+    console.log(
+      `[SelfLearning] 🎯 Promedios ponderados: videos largos ${longRetention === undefined ? 'sin datos' : `${longRetention.toFixed(1)}% (objetivo ≥75%)`}; Shorts ${shortRetention === undefined ? 'sin datos' : `${shortRetention.toFixed(1)}% (objetivo ≥100%)`}; CTR miniaturas ${longCtr === undefined ? 'requiere YouTube Reporting API' : `${(longCtr * 100).toFixed(1)}%`}.`
     );
   } catch (err: any) {
     console.warn(`[SelfLearning] ⚠️ No se pudo sincronizar telemetría: ${err?.message || err}`);
@@ -507,7 +574,10 @@ export function buildSelfLearningCreativePlan(
             const retPart = typeof s.averageViewPercentage === 'number' && s.averageViewPercentage > 0
               ? `, ${s.averageViewPercentage.toFixed(0)}% retención`
               : '';
-            return `"${s.title.replace(/\s*#shorts/i, '')}" (${s.views} vistas, ${(s.likeRate * 100).toFixed(1)}% likes, ${s.durationSec}s${retPart})`;
+            const ctrPart = typeof s.impressionClickThroughRate === 'number' && s.impressions
+              ? `, ${(s.impressionClickThroughRate * 100).toFixed(1)}% CTR`
+              : '';
+            return `"${s.title.replace(/\s*#shorts/i, '')}" (${s.views} vistas, ${(s.likeRate * 100).toFixed(1)}% likes, ${s.durationSec}s${retPart}${ctrPart})`;
           })
           .join(' | ')}.`
       );
@@ -519,13 +589,19 @@ export function buildSelfLearningCreativePlan(
             const retPart = typeof l.averageViewPercentage === 'number' && l.averageViewPercentage > 0
               ? `, ${l.averageViewPercentage.toFixed(0)}% retención`
               : '';
-            return `"${l.title}" (${l.views} vistas${retPart})`;
+            const ctrPart = typeof l.impressionClickThroughRate === 'number' && l.impressions
+              ? `, ${(l.impressionClickThroughRate * 100).toFixed(1)}% CTR`
+              : '';
+            return `"${l.title}" (${l.views} vistas${retPart}${ctrPart})`;
           })
           .join(' | ')}.`
       );
     }
     lines.push(
       '- PATRÓN PROBADO: Funcionan el peligro cotidiano inmediato ("en los primeros 30 segundos...", "1 gota...", "tu cuerpo a...") y Shorts rápidos de ~26-30s sin despedida.'
+    );
+    lines.push(
+      '- OBJETIVOS DE CALIDAD (metas, no garantías): optimizar videos largos hacia ≥75% de retención media y Shorts hacia ≥100% (las repeticiones pueden superar 100%); usar CTR real solo con suficientes impresiones y sin sacrificar precisión médica ni claridad.'
     );
   }
 
