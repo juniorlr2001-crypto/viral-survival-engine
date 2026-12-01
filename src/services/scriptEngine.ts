@@ -518,35 +518,108 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
 
   const rawShort = raw.bridgeShort || {};
   const rawShortBeats: any[] = Array.isArray(rawShort.shortBeats) ? rawShort.shortBeats : [];
+  const shortQueryFallbacks: string[] = Array.isArray(rawShort.videoSearchQueries)
+    ? rawShort.videoSearchQueries.map((query: any) => String(query).trim())
+    : [];
   const normalizedShortBeats = rawShortBeats.slice(0, 11)
-    .map((b: any) => ({
-      spokenBeatEs: String(b?.spokenBeatEs || '')
-        .replace(/\[[^\]]*\]/g, '')
-        .replace(/\*\*|\*/g, '')
-        .replace(/\s+/g, ' ')
-        .trim(),
-      visualType: (['video_broll', 'ai_cinema', 'animated_map'].includes(b?.visualType)
-        ? b.visualType
-        : 'video_broll') as 'video_broll' | 'ai_cinema' | 'animated_map',
-      visualPromptEn: String(
-        b?.visualPromptEn || `${topic.visualTheme}, clean 3D anatomical visualization, studio lighting, no text`
-      ).trim(),
-      videoSearchQueries: Array.isArray(b?.videoSearchQueries)
-        ? b.videoSearchQueries.map((q: any) => String(q).trim()).filter(Boolean).slice(0, 3)
-        : [],
-    }))
-    .filter(b => b.spokenBeatEs.length > 0 && (b.videoSearchQueries.length > 0 || b.visualPromptEn));
+    .map((b: any, index: number) => {
+      const videoSearchQueries = Array.isArray(b?.videoSearchQueries)
+        ? b.videoSearchQueries.map((query: any) => String(query).trim()).filter(Boolean).slice(0, 3)
+        : [];
+      if (videoSearchQueries.length === 0 && shortQueryFallbacks[index]) {
+        videoSearchQueries.push(shortQueryFallbacks[index]);
+      }
+
+      return {
+        spokenBeatEs: String(b?.spokenBeatEs || '')
+          .replace(/\[[^\]]*\]/g, '')
+          .replace(/\*\*|\*/g, '')
+          .replace(/\s+/g, ' ')
+          .trim(),
+        visualType: (['video_broll', 'ai_cinema', 'animated_map'].includes(b?.visualType)
+          ? b.visualType
+          : 'video_broll') as 'video_broll' | 'ai_cinema' | 'animated_map',
+        visualPromptEn: String(b?.visualPromptEn || '').trim(),
+        videoSearchQueries,
+      };
+    });
+  const cleanShortNarration = (text: string) => text
+    .replace(/\[[^\]]*\]/g, '')
+    .replace(/\*\*|\*|##|#/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const beatShortNarration = normalizedShortBeats.map(beat => beat.spokenBeatEs).join(' ').trim();
+  const rawShortNarration = cleanShortNarration(String(rawShort.narrationEs || ''));
+  const rawShortWordCount = rawShortNarration.split(/\s+/).filter(Boolean).length;
+  const beatShortWordCount = beatShortNarration.split(/\s+/).filter(Boolean).length;
+  const shortNarrationSource = rawShortWordCount >= shortMinW && rawShortWordCount <= shortMaxW
+    ? rawShortNarration
+    : beatShortWordCount >= shortMinW && beatShortWordCount <= shortMaxW
+      ? beatShortNarration
+      : rawShortNarration || beatShortNarration;
+  const sourceShortWords = shortNarrationSource.split(/\s+/).filter(Boolean);
+  const normalizeShortText = (text: string) => text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
   const shortBeatWordCount = normalizedShortBeats.reduce(
     (total, beat) => total + beat.spokenBeatEs.split(/\s+/).filter(Boolean).length,
     0
   );
+  const hasCompleteShortVisuals = normalizedShortBeats.length === 11 &&
+    normalizedShortBeats.every(beat => beat.visualPromptEn.length > 0 && beat.videoSearchQueries.length > 0);
+  const sourceShortWordCount = sourceShortWords.length;
+  const shortNarrationMatchesBeats =
+    normalizeShortText(beatShortNarration) === normalizeShortText(shortNarrationSource);
+
+  if (
+    hasCompleteShortVisuals &&
+    sourceShortWordCount >= shortMinW &&
+    sourceShortWordCount <= shortMaxW &&
+    (!shortNarrationMatchesBeats || shortBeatWordCount < shortMinW || shortBeatWordCount > shortMaxW)
+  ) {
+    const beatWeights = normalizedShortBeats.map(beat => Math.max(1, beat.spokenBeatEs.split(/\s+/).filter(Boolean).length));
+    const totalBeatWeight = beatWeights.reduce((total, weight) => total + weight, 0);
+    let wordOffset = 0;
+    let cumulativeWeight = 0;
+
+    for (let beatIndex = 0; beatIndex < normalizedShortBeats.length; beatIndex++) {
+      cumulativeWeight += beatWeights[beatIndex];
+      const remainingBeats = normalizedShortBeats.length - beatIndex - 1;
+      const proportionalEnd = Math.round((cumulativeWeight / totalBeatWeight) * sourceShortWordCount);
+      const wordEnd = beatIndex === normalizedShortBeats.length - 1
+        ? sourceShortWordCount
+        : Math.min(
+            sourceShortWordCount - remainingBeats,
+            Math.max(wordOffset + 1, proportionalEnd)
+          );
+      normalizedShortBeats[beatIndex].spokenBeatEs = sourceShortWords.slice(wordOffset, wordEnd).join(' ');
+      wordOffset = wordEnd;
+    }
+
+    console.warn(
+      '[ScriptEngine] Los fragmentos del Short no coincidían con su narración; se redistribuyó el texto original en orden entre los 11 visuales específicos.'
+    );
+  }
+
+  const finalShortWordCount = normalizedShortBeats.reduce(
+    (total, beat) => total + beat.spokenBeatEs.split(/\s+/).filter(Boolean).length,
+    0
+  );
+  const shortVisualsMissing = normalizedShortBeats.filter(
+    beat => !beat.visualPromptEn || beat.videoSearchQueries.length === 0
+  ).length;
   if (
     normalizedShortBeats.length !== 11 ||
-    normalizedShortBeats.some(beat => !beat.visualPromptEn || beat.videoSearchQueries.length === 0) ||
-    shortBeatWordCount < shortMinW ||
-    shortBeatWordCount > shortMaxW
+    shortVisualsMissing > 0 ||
+    finalShortWordCount < shortMinW ||
+    finalShortWordCount > shortMaxW
   ) {
-    throw new Error('El Short no devolvió 11 beats visuales sincronizados dentro del límite de palabras.');
+    throw new Error(
+      `El Short no devolvió beats visuales válidos: ${normalizedShortBeats.length}/11 beats, ${finalShortWordCount} palabras (rango ${shortMinW}-${shortMaxW}), ${shortVisualsMissing} sin visuales específicos.`
+    );
   }
 
   const shortPrompts = normalizedShortBeats.map(beat => beat.visualPromptEn).slice(0, 4);
