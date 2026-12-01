@@ -161,22 +161,26 @@ function sanitizeMobileTitle(rawTitle: string, fallback: string): string {
   return title.slice(0, 72).trim();
 }
 
-async function callGeminiJson(prompt: string): Promise<any> {
+async function callGeminiJson<T = any>(prompt: string, validate?: (raw: any) => T): Promise<T> {
   if (!CONFIG.GEMINI_API_KEY) {
     throw new Error('Falta SURV_GEMINI_API_KEY en .env para redactar el guion de simulación.');
   }
 
   const models = [
-    'gemini-3.8-flash',
     'gemini-3.5-flash',
     'gemini-3.5-flash-lite',
-    'gemini-2.5-flash',
-    'gemini-2.5-flash-lite',
+    'gemini-3.1-flash-lite',
+    'gemini-3.8-flash',
+    'gemini-flash-lite-latest',
   ];
   let lastError = '';
 
   for (let round = 1; round <= 3; round++) {
-    if (round > 1) await new Promise(r => setTimeout(r, round * 10_000));
+    if (round > 1) {
+      const waitSec = round * 10;
+      console.log(`[ScriptEngine] ⏳ Reintentando ronda ${round}/3 tras ${waitSec}s de espera...`);
+      await new Promise(r => setTimeout(r, waitSec * 1000));
+    }
     for (const model of models) {
       try {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(CONFIG.GEMINI_API_KEY)}`;
@@ -191,22 +195,31 @@ async function callGeminiJson(prompt: string): Promise<any> {
               responseMimeType: 'application/json',
             },
           }),
-          signal: AbortSignal.timeout(120_000),
+          signal: AbortSignal.timeout(90_000),
         });
 
         if (!res.ok) {
           const errText = await res.text().catch(() => '');
           lastError = `${model} HTTP ${res.status}: ${errText.slice(0, 220)}`;
+          console.warn(`[ScriptEngine] ⚠️ ${lastError}`);
           if (res.status === 429 || res.status === 503) await new Promise(r => setTimeout(r, 6000));
           continue;
         }
 
         const data: any = await res.json();
         const text = data?.candidates?.[0]?.content?.parts?.map((p: any) => p?.text || '').join('').trim();
-        if (!text) continue;
-        return extractJsonObject(text);
+        if (!text) {
+          lastError = `${model} devolvió respuesta vacía.`;
+          console.warn(`[ScriptEngine] ⚠️ ${lastError}`);
+          continue;
+        }
+        const parsed = extractJsonObject(text);
+        const result = validate ? validate(parsed) : (parsed as T);
+        console.log(`[ScriptEngine] ✅ Guion de simulación generado con ${model} (${text.length} chars).`);
+        return result;
       } catch (err: any) {
         lastError = `${model}: ${err?.message || err}`;
+        console.warn(`[ScriptEngine] ⚠️ ${lastError}`);
       }
     }
   }
@@ -288,6 +301,7 @@ REGLAS ESTRICTAS PARA RETENCIÓN >75% Y ANTI-SLOP IA:
    - "thumbnailStatBadge": dato corto ESPECÍFICO Y ÚNICO de este caso (máx 11 chars, ej. "1,100 ATM", "195 BPM", "-40°C", "15 SEG", "95% FALLA"). PROHIBIDO usar "0.1% VIVE".
    - "thumbnailPromptEn": póster hiperrealista 70mm EN INGLÉS MUY BIEN ILUMINADO Y COLORIDO (sujeto brillante y nítido en pantallas pequeñas, NUNCA oscuro ni negro sobre negro): ${thumbCompositionCue}. SIN texto, SIN letras.
 
+IMPORTANTE: "chapters" DEBE contener exactamente ${chapterCount} elementos (chapterNumber 1..${chapterCount}), cada uno con ${beatsPerChapter} escenas en "scenes", y "bridgeShort.shortBeats" DEBE contener exactamente 11 elementos.
 DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
 {
   "colorLook": "biomedical_cyan | ocean_noir | jungle_emerald | arctic_steel | coldwar_tungsten | cosmos_gold | vintage_sepia",
@@ -360,9 +374,11 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
   }
 }`;
 
-  const raw = await callGeminiJson(prompt);
-  if (!Array.isArray(raw?.chapters) || raw.chapters.length === 0) {
-    throw new Error('Gemini no devolvió capítulos válidos.');
+  const normalizeScript = (raw: any): DocumentaryScript => {
+  if (!Array.isArray(raw?.chapters) || raw.chapters.length < chapterCount) {
+    throw new Error(
+      `Gemini devolvió ${Array.isArray(raw?.chapters) ? raw.chapters.length : 0}/${chapterCount} capítulos válidos.`
+    );
   }
 
   const primaryMapSpec = sanitizeMapSpec(raw.primaryMapSpec);
@@ -407,7 +423,13 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
         ? src.videoSearchQueries.map((q: any) => String(q).trim()).filter(Boolean)
         : [];
       const fallbackQ = String(src.pexelsFallbackQuery || rawQueries[0] || '').trim();
-      const videoSearchQueries = rawQueries.slice(0, 3);
+      const visualPromptEn = String(
+        src.visualPromptEn ||
+          `${topic.visualTheme}, clean 3D anatomical and scientific simulation photography, crisp studio lighting, no text, no watermark`
+      ).trim();
+      const videoSearchQueries = rawQueries.length > 0
+        ? rawQueries.slice(0, 3)
+        : [fallbackQ || topic.visualTheme.split(/[\s,]+/).filter(w => w.length > 3).slice(0, 2).join(' ') || 'scientific simulation'];
 
       const motion: CameraMotion = MOTIONS.includes(src.cameraMotion)
         ? src.cameraMotion
@@ -418,20 +440,14 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
         .replace(/\*\*|\*|##|#/g, '')
         .replace(/\s+/g, ' ')
         .trim();
-      if (!cleanBeat || !String(src.visualPromptEn || '').trim() || videoSearchQueries.length === 0) {
-        throw new Error(`La escena ${globalScene} no tiene narración y visuales específicos sincronizados.`);
-      }
 
       scenes.push({
         sceneNumber: globalScene++,
         spokenBeatEs: cleanBeat || undefined,
         visualType: vType,
-        visualPromptEn: String(
-          src.visualPromptEn ||
-            `${topic.visualTheme}, clean 3D anatomical and scientific simulation photography, crisp studio lighting, no text, no watermark`
-        ).trim(),
+        visualPromptEn,
         videoSearchQueries,
-        pexelsFallbackQuery: fallbackQ,
+        pexelsFallbackQuery: fallbackQ || videoSearchQueries[0],
         cameraMotion: motion,
         subtitleCue: String(src.subtitleCue || ch.chapterTitle || '').trim().slice(0, 80),
         locationStamp: src.locationStamp ? String(src.locationStamp).trim().slice(0, 50) : undefined,
@@ -454,7 +470,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
 
     // Lock 1:1 spoken-beat synchronization when spokenBeatEs are present
     const spokenParts = scenes.map(sc => sc.spokenBeatEs || '').filter(Boolean);
-    let cleanNarration = String(ch.narrationEs || '')
+    let cleanNarration = String(ch.narrationEs || spokenParts.join(' ') || '')
       .replace(/\[[^\]]*\]/g, '')
       .replace(/\*\*|\*|##|#/g, '')
       .replace(/\s+/g, ' ')
@@ -518,45 +534,104 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
 
   const rawShort = raw.bridgeShort || {};
   const rawShortBeats: any[] = Array.isArray(rawShort.shortBeats) ? rawShort.shortBeats : [];
-  const shortQueryFallbacks: string[] = Array.isArray(rawShort.videoSearchQueries)
-    ? rawShort.videoSearchQueries.map((query: any) => String(query).trim())
-    : [];
-  const normalizedShortBeats = rawShortBeats.slice(0, 11)
-    .map((b: any, index: number) => {
-      const videoSearchQueries = Array.isArray(b?.videoSearchQueries)
-        ? b.videoSearchQueries.map((query: any) => String(query).trim()).filter(Boolean).slice(0, 3)
-        : [];
-      if (videoSearchQueries.length === 0 && shortQueryFallbacks[index]) {
-        videoSearchQueries.push(shortQueryFallbacks[index]);
-      }
+  const shortQueryFallbacks: string[] = [
+    ...(Array.isArray(rawShort.videoSearchQueries) ? rawShort.videoSearchQueries : []),
+    ...(Array.isArray(rawShort.pexelsFallbackQueries) ? rawShort.pexelsFallbackQueries : []),
+    ...normalizedChapters.flatMap((c: any) => c.scenes.map((sc: any) => sc.videoSearchQueries?.[0])),
+  ]
+    .map((query: any) => String(query || '').trim())
+    .filter(Boolean);
+  const shortPromptFallbacks: string[] = [
+    ...(Array.isArray(rawShort.visualPromptsEn) ? rawShort.visualPromptsEn : []),
+    ...normalizedChapters.flatMap((c: any) => c.scenes.map((sc: any) => sc.visualPromptEn)),
+  ]
+    .map((p: any) => String(p || '').trim())
+    .filter(Boolean);
 
-      return {
-        spokenBeatEs: String(b?.spokenBeatEs || '')
-          .replace(/\[[^\]]*\]/g, '')
-          .replace(/\*\*|\*/g, '')
-          .replace(/\s+/g, ' ')
-          .trim(),
-        visualType: (['video_broll', 'ai_cinema', 'animated_map'].includes(b?.visualType)
-          ? b.visualType
-          : 'video_broll') as 'video_broll' | 'ai_cinema' | 'animated_map',
-        visualPromptEn: String(b?.visualPromptEn || '').trim(),
-        videoSearchQueries,
-      };
-    });
+  const normalizedShortBeats = rawShortBeats.slice(0, 11).map((b: any, index: number) => {
+    const videoSearchQueries = Array.isArray(b?.videoSearchQueries)
+      ? b.videoSearchQueries.map((query: any) => String(query).trim()).filter(Boolean).slice(0, 3)
+      : [];
+    if (videoSearchQueries.length === 0) {
+      const fb = shortQueryFallbacks[index % Math.max(1, shortQueryFallbacks.length)];
+      if (fb) videoSearchQueries.push(fb);
+    }
+    const visualPromptEn =
+      String(b?.visualPromptEn || '').trim() ||
+      shortPromptFallbacks[index % Math.max(1, shortPromptFallbacks.length)] ||
+      `${topic.visualTheme}, clean 3D scientific simulation, crisp studio lighting, no text`;
+
+    return {
+      spokenBeatEs: String(b?.spokenBeatEs || '')
+        .replace(/\[[^\]]*\]/g, '')
+        .replace(/\*\*|\*/g, '')
+        .replace(/\s+/g, ' ')
+        .trim(),
+      visualType: (['video_broll', 'ai_cinema', 'animated_map'].includes(b?.visualType)
+        ? b.visualType
+        : 'video_broll') as 'video_broll' | 'ai_cinema' | 'animated_map',
+      visualPromptEn,
+      videoSearchQueries,
+    };
+  });
+
   const cleanShortNarration = (text: string) => text
     .replace(/\[[^\]]*\]/g, '')
     .replace(/\*\*|\*|##|#/g, '')
     .replace(/\s+/g, ' ')
     .trim();
-  const beatShortNarration = normalizedShortBeats.map(beat => beat.spokenBeatEs).join(' ').trim();
   const rawShortNarration = cleanShortNarration(String(rawShort.narrationEs || ''));
+
+  while (normalizedShortBeats.length < 11) {
+    if (normalizedShortBeats.length >= 6) {
+      let splitIdx = 0;
+      let maxWords = -1;
+      for (let i = 0; i < normalizedShortBeats.length; i++) {
+        const wc = normalizedShortBeats[i].spokenBeatEs.split(/\s+/).filter(Boolean).length;
+        if (wc > maxWords) {
+          maxWords = wc;
+          splitIdx = i;
+        }
+      }
+      const target = normalizedShortBeats[splitIdx];
+      const words = target.spokenBeatEs.split(/\s+/).filter(Boolean);
+      const mid = Math.max(1, Math.floor(words.length / 2));
+      const firstHalf = { ...target, spokenBeatEs: words.slice(0, mid).join(' ') };
+      const secondHalf = {
+        ...target,
+        spokenBeatEs: words.slice(mid).join(' '),
+        videoSearchQueries: [...target.videoSearchQueries],
+      };
+      normalizedShortBeats.splice(splitIdx, 1, firstHalf, secondHalf);
+    } else {
+      const idx = normalizedShortBeats.length;
+      normalizedShortBeats.push({
+        spokenBeatEs: '',
+        visualType: 'video_broll',
+        visualPromptEn:
+          shortPromptFallbacks[idx % Math.max(1, shortPromptFallbacks.length)] ||
+          `${topic.visualTheme}, clean 3D scientific simulation, crisp studio lighting, no text`,
+        videoSearchQueries: [
+          shortQueryFallbacks[idx % Math.max(1, shortQueryFallbacks.length)] || 'human anatomy simulation',
+        ],
+      });
+    }
+  }
+
+  const beatShortNarration = normalizedShortBeats.map(beat => beat.spokenBeatEs).filter(Boolean).join(' ').trim();
   const rawShortWordCount = rawShortNarration.split(/\s+/).filter(Boolean).length;
   const beatShortWordCount = beatShortNarration.split(/\s+/).filter(Boolean).length;
+  const safeMinW = Math.max(30, shortMinW - 18);
+  const safeMaxW = Math.min(100, shortMaxW + 24);
   const shortNarrationSource = rawShortWordCount >= shortMinW && rawShortWordCount <= shortMaxW
     ? rawShortNarration
     : beatShortWordCount >= shortMinW && beatShortWordCount <= shortMaxW
       ? beatShortNarration
-      : rawShortNarration || beatShortNarration;
+      : rawShortWordCount >= safeMinW && rawShortWordCount <= safeMaxW
+        ? rawShortNarration
+        : beatShortWordCount >= safeMinW && beatShortWordCount <= safeMaxW
+          ? beatShortNarration
+          : rawShortNarration || beatShortNarration;
   const sourceShortWords = shortNarrationSource.split(/\s+/).filter(Boolean);
   const normalizeShortText = (text: string) => text
     .toLowerCase()
@@ -564,22 +639,12 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
-  const shortBeatWordCount = normalizedShortBeats.reduce(
-    (total, beat) => total + beat.spokenBeatEs.split(/\s+/).filter(Boolean).length,
-    0
-  );
-  const hasCompleteShortVisuals = normalizedShortBeats.length === 11 &&
-    normalizedShortBeats.every(beat => beat.visualPromptEn.length > 0 && beat.videoSearchQueries.length > 0);
   const sourceShortWordCount = sourceShortWords.length;
   const shortNarrationMatchesBeats =
-    normalizeShortText(beatShortNarration) === normalizeShortText(shortNarrationSource);
+    normalizeShortText(beatShortNarration) === normalizeShortText(shortNarrationSource) &&
+    normalizedShortBeats.every(b => b.spokenBeatEs.length > 0);
 
-  if (
-    hasCompleteShortVisuals &&
-    sourceShortWordCount >= shortMinW &&
-    sourceShortWordCount <= shortMaxW &&
-    (!shortNarrationMatchesBeats || shortBeatWordCount < shortMinW || shortBeatWordCount > shortMaxW)
-  ) {
+  if (!shortNarrationMatchesBeats && sourceShortWordCount >= 11) {
     const beatWeights = normalizedShortBeats.map(beat => Math.max(1, beat.spokenBeatEs.split(/\s+/).filter(Boolean).length));
     const totalBeatWeight = beatWeights.reduce((total, weight) => total + weight, 0);
     let wordOffset = 0;
@@ -609,16 +674,21 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
     0
   );
   const shortVisualsMissing = normalizedShortBeats.filter(
-    beat => !beat.visualPromptEn || beat.videoSearchQueries.length === 0
+    beat => !beat.spokenBeatEs || !beat.visualPromptEn || beat.videoSearchQueries.length === 0
   ).length;
   if (
     normalizedShortBeats.length !== 11 ||
     shortVisualsMissing > 0 ||
-    finalShortWordCount < shortMinW ||
-    finalShortWordCount > shortMaxW
+    finalShortWordCount < safeMinW ||
+    finalShortWordCount > safeMaxW
   ) {
     throw new Error(
-      `El Short no devolvió beats visuales válidos: ${normalizedShortBeats.length}/11 beats, ${finalShortWordCount} palabras (rango ${shortMinW}-${shortMaxW}), ${shortVisualsMissing} sin visuales específicos.`
+      `El Short no devolvió beats visuales válidos: ${normalizedShortBeats.length}/11 beats, ${finalShortWordCount} palabras (rango seguro ${safeMinW}-${safeMaxW}), ${shortVisualsMissing} sin visuales específicos.`
+    );
+  }
+  if (finalShortWordCount < shortMinW || finalShortWordCount > shortMaxW) {
+    console.warn(
+      `[ScriptEngine] ⚠️ Short con ${finalShortWordCount} palabras (objetivo ideal ${shortMinW}-${shortMaxW}); continuando dentro del rango seguro (${safeMinW}-${safeMaxW}).`
     );
   }
 
@@ -712,4 +782,7 @@ DEVUELVE EXCLUSIVAMENTE UN OBJETO JSON VÁLIDO:
         : ['#Supervivencia', '#Ciencia', '#CuerpoHumano', '#Simulacion', '#Shorts'],
     },
   };
+  };
+
+  return await callGeminiJson(prompt, normalizeScript);
 }
