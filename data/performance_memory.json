@@ -1,18 +1,42 @@
 {
-  "updatedAt": "2026-12-01T16:31:28.708Z",
+  "updatedAt": "2026-12-01T21:13:06.499Z",
   "channelSubscribers": 7,
   "liveVideos": [
+    {
+      "videoId": "71Fyoeo21Tw",
+      "title": "Metió la cabeza en un acelerador de partículas #Shorts",
+      "publishedAt": "2026-12-01T16:31:49Z",
+      "durationSec": 23,
+      "isShort": true,
+      "views": 191,
+      "likes": 4,
+      "comments": 1,
+      "likeRate": 0.0209,
+      "compositeScore": 546
+    },
+    {
+      "videoId": "kwfEFDor_M4",
+      "title": "Rayos de protones: El error que atravesó su cerebro",
+      "publishedAt": "2026-12-01T16:31:46Z",
+      "durationSec": 314,
+      "isShort": false,
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "likeRate": 0,
+      "compositeScore": 4.9
+    },
     {
       "videoId": "gSq4GEF6VrQ",
       "title": "Tienes 45 segundos si tu auto cae al agua #Shorts",
       "publishedAt": "2026-11-30T15:15:31Z",
       "durationSec": 14,
       "isShort": true,
-      "views": 1170,
+      "views": 1166,
       "likes": 12,
       "comments": 1,
       "likeRate": 0.0103,
-      "compositeScore": 1687
+      "compositeScore": 1683
     },
     {
       "videoId": "S-RdcQAY2Ls",
@@ -36,6 +60,8 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
+      "averageViewDurationSec": 0,
+      "averageViewPercentage": 0,
       "compositeScore": 26.6
     },
     {
@@ -48,6 +74,8 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
+      "averageViewDurationSec": 16,
+      "averageViewPercentage": 71.41,
       "compositeScore": 38
     },
     {
@@ -60,6 +88,8 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
+      "averageViewDurationSec": 0,
+      "averageViewPercentage": 0,
       "compositeScore": 15.2
     },
     {
@@ -68,11 +98,13 @@
       "publishedAt": "2026-11-29T21:21:26Z",
       "durationSec": 21,
       "isShort": true,
-      "views": 765,
-      "likes": 9,
+      "views": 860,
+      "likes": 13,
       "comments": 1,
-      "likeRate": 0.0118,
-      "compositeScore": 1174
+      "likeRate": 0.0151,
+      "averageViewDurationSec": 14,
+      "averageViewPercentage": 68.27,
+      "compositeScore": 964.7
     },
     {
       "videoId": "-JsO3gaOUg8",
@@ -84,8 +116,8 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "averageViewDurationSec": 194,
-      "averageViewPercentage": 32.99,
+      "averageViewDurationSec": 167,
+      "averageViewPercentage": 28.449999999999996,
       "compositeScore": 30.4
     },
     {
@@ -99,8 +131,8 @@
       "comments": 2,
       "likeRate": 0.0094,
       "averageViewDurationSec": 15,
-      "averageViewPercentage": 75.34,
-      "compositeScore": 1203.9
+      "averageViewPercentage": 75.12,
+      "compositeScore": 1200.4
     },
     {
       "videoId": "5EFrGWUsZJ4",
@@ -126,9 +158,9 @@
       "likes": 21,
       "comments": 2,
       "likeRate": 0.0198,
-      "averageViewDurationSec": 24,
-      "averageViewPercentage": 53,
-      "compositeScore": 1054.2
+      "averageViewDurationSec": 26,
+      "averageViewPercentage": 55.94,
+      "compositeScore": 1112.6
     },
     {
       "videoId": "0xPrCpymMMM",
@@ -136,13 +168,13 @@
       "publishedAt": "2026-11-27T17:43:51Z",
       "durationSec": 29,
       "isShort": true,
-      "views": 3309,
+      "views": 3323,
       "likes": 22,
       "comments": 1,
       "likeRate": 0.0066,
-      "averageViewDurationSec": 28,
-      "averageViewPercentage": 96.7,
-      "compositeScore": 4047.9
+      "averageViewDurationSec": 27,
+      "averageViewPercentage": 96.33,
+      "compositeScore": 4045.9
     },
     {
       "videoId": "4sxGUIdfl7o",
@@ -154,8 +186,8 @@
       "likes": 1,
       "comments": 1,
       "likeRate": 0.0208,
-      "averageViewDurationSec": 218,
-      "averageViewPercentage": 36.61,
+      "averageViewDurationSec": 202,
+      "averageViewPercentage": 33.97,
       "compositeScore": 169
     },
     {
@@ -183,8 +215,8 @@
       "comments": 2,
       "likeRate": 0.0102,
       "averageViewDurationSec": 15,
-      "averageViewPercentage": 49.97,
-      "compositeScore": 956.4
+      "averageViewPercentage": 49.85,
+      "compositeScore": 954.1
     }
   ],
   "episodes": [
@@ -211,9 +243,9 @@
       "docuLikes": 0,
       "shortViews": 1068,
       "shortLikes": 10,
-      "rewardScore": 1447.1,
-      "docuRetentionPct": 32.99,
-      "shortRetentionPct": 75.34
+      "rewardScore": 1443.6,
+      "docuRetentionPct": 28.449999999999996,
+      "shortRetentionPct": 75.12
     },
     {
       "slug": "descompresion-byford-dolphin-2026-11-29",
@@ -236,9 +268,11 @@
       "createdAt": "2026-11-29T21:21:10.034Z",
       "docuViews": 4,
       "docuLikes": 0,
-      "shortViews": 765,
-      "shortLikes": 9,
-      "rewardScore": 1295.6
+      "shortViews": 860,
+      "shortLikes": 13,
+      "rewardScore": 1086.3,
+      "docuRetentionPct": 0,
+      "shortRetentionPct": 68.27
     },
     {
       "slug": "niveles-fuerza-g-john-stapp-2026-11-30",
@@ -263,7 +297,9 @@
       "docuLikes": 0,
       "shortViews": 10,
       "shortLikes": 0,
-      "rewardScore": 250.8
+      "rewardScore": 250.8,
+      "docuRetentionPct": 0,
+      "shortRetentionPct": 71.41
     },
     {
       "slug": "auto-hundiendo-45-segundos-2026-11-30",
@@ -286,9 +322,9 @@
       "createdAt": "2026-11-30T15:15:15.470Z",
       "docuViews": 10,
       "docuLikes": 2,
-      "shortViews": 1170,
+      "shortViews": 1166,
       "shortLikes": 12,
-      "rewardScore": 1991
+      "rewardScore": 1987
     },
     {
       "slug": "anatoli-bugorski-acelerador-particulas-2026-12-01",
@@ -308,46 +344,35 @@
       "shortDurationSec": 22.5,
       "documentaryVideoId": "kwfEFDor_M4",
       "shortVideoId": "71Fyoeo21Tw",
-      "createdAt": "2026-12-01T16:31:28.708Z"
+      "createdAt": "2026-12-01T16:31:28.708Z",
+      "docuViews": 1,
+      "docuLikes": 0,
+      "shortViews": 191,
+      "shortLikes": 4,
+      "rewardScore": 585.2
+    },
+    {
+      "slug": "estampida-humana-fisica-fluidos-2026-12-01",
+      "topicId": "estampida-humana-fisica-fluidos",
+      "category": "fisica_supervivencia",
+      "narrativeArchetype": "versus_survival_duel",
+      "thumbnailArchetype": "editorial_right",
+      "accentPalette": "ice_laser",
+      "narratorVoice": "Fenrir",
+      "musicVariant": "abyssal_pressure",
+      "shortCaptionTheme": "cyan_pulse",
+      "youtubeTitle": "Por qué 7 personas por metro cuadrado vuelven líquida a una multitud",
+      "shortTitle": "Por qué 7 personas por m2 te vuelven líquido 🛑 #Shorts",
+      "thumbnailHeadline": "PULMÓN ROTO",
+      "thumbnailStatBadge": "7 PERS/M²",
+      "shortWordCount": 77,
+      "shortDurationSec": 21,
+      "documentaryVideoId": "zE85RucKng0",
+      "shortVideoId": "JLmYZbkiuMk",
+      "createdAt": "2026-12-01T21:13:06.499Z"
     }
   ],
   "recentStockVideoIds": [
-    "pexels:3945008",
-    "pexels:7148950",
-    "pexels:5930438",
-    "pexels:6130124",
-    "pexels:31751326",
-    "pexels:38905686",
-    "pexels:39580202",
-    "pexels:26834766",
-    "pexels:37149347",
-    "pexels:6296287",
-    "pexels:40184985",
-    "pexels:8240695",
-    "pexels:15434928",
-    "pexels:41205513",
-    "pexels:7846332",
-    "pexels:29927093",
-    "pexels:38667616",
-    "pexels:33839907",
-    "pexels:4941354",
-    "pexels:13835751",
-    "pexels:8829494",
-    "pexels:30744462",
-    "pexels:35313775",
-    "pexels:35073036",
-    "pexels:4926193",
-    "pexels:7033926",
-    "pexels:7647690",
-    "pexels:29564687",
-    "pexels:35480237",
-    "pexels:35210851",
-    "pexels:35516561",
-    "pexels:7088941",
-    "pexels:8944117",
-    "pexels:30643794",
-    "pexels:8940767",
-    "pexels:8460285",
     "pexels:39933086",
     "pexels:8381409",
     "pexels:40720985",
@@ -571,7 +596,43 @@
     "pixabay:330028",
     "pixabay:306060",
     "pixabay:298707",
-    "pexels:7034348"
+    "pexels:7034348",
+    "pexels:39239777",
+    "pexels:6130551",
+    "pexels:5848336",
+    "pixabay:330027",
+    "pexels:35218024",
+    "pixabay:302857",
+    "pixabay:41794",
+    "pixabay:76132",
+    "pixabay:9451",
+    "pixabay:253409",
+    "pixabay:53902",
+    "pixabay:327059",
+    "pexels:31969169",
+    "pixabay:339847",
+    "pixabay:304265",
+    "pixabay:372821",
+    "pexels:8540022",
+    "pexels:36035831",
+    "pexels:6133763",
+    "pixabay:208501",
+    "pixabay:228164",
+    "pixabay:358508",
+    "pexels:38779095",
+    "pixabay:115894",
+    "pixabay:208915",
+    "pexels:6130550",
+    "pixabay:98176",
+    "pixabay:1758",
+    "pixabay:342951",
+    "pexels:35177631",
+    "pexels:9503147",
+    "pixabay:47085",
+    "pixabay:135000",
+    "pixabay:344466",
+    "pixabay:217018",
+    "pexels:6800487"
   ],
   "recentStatBadges": [
     "0.1% VIVE",
@@ -580,6 +641,7 @@
     "9 ATM A 1",
     "46.2 G",
     "400 KG",
-    "100% MORTAL"
+    "100% MORTAL",
+    "7 PERS/M²"
   ]
 }
