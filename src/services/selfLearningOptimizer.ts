@@ -242,6 +242,177 @@ async function fetchRetentionMetricsMap(
   return out;
 }
 
+interface ThumbnailReachMetric {
+  impressions: number;
+  impressionClickThroughRate: number;
+}
+
+function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = '';
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (char === '"') {
+        quoted = false;
+      } else {
+        field += char;
+      }
+    } else if (char === '"') {
+      quoted = true;
+    } else if (char === ',') {
+      row.push(field);
+      field = '';
+    } else if (char === '\n') {
+      row.push(field.replace(/\r$/, ''));
+      rows.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += char;
+    }
+  }
+
+  if (field || row.length > 0) {
+    row.push(field.replace(/\r$/, ''));
+    rows.push(row);
+  }
+  return rows;
+}
+
+async function fetchThumbnailReachMetricsMap(
+  token: string,
+  videoIds: string[]
+): Promise<Map<string, ThumbnailReachMetric>> {
+  const out = new Map<string, ThumbnailReachMetric>();
+  if (videoIds.length === 0) return out;
+
+  try {
+    const headers = { Authorization: `Bearer ${token}` };
+    const jobs: any[] = [];
+    let pageToken = '';
+    do {
+      const params = new URLSearchParams({ pageSize: '100' });
+      if (pageToken) params.set('pageToken', pageToken);
+      const res = await fetch(`https://youtubereporting.googleapis.com/v1/jobs?${params}`, {
+        headers,
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (!res.ok) {
+        const error: any = await res.json().catch(() => ({}));
+        const reason = (error?.error?.errors || [])
+          .map((item: any) => item?.reason)
+          .filter(Boolean)
+          .join(', ');
+        console.warn(
+          `[SelfLearning] YouTube Reporting jobs respondió HTTP ${res.status}${reason ? ` (${reason})` : ''}: ${error?.error?.message || 'revisa la API, el proyecto de Google Cloud y el permiso OAuth.'}`
+        );
+        return out;
+      }
+      const data: any = await res.json();
+      jobs.push(...(data?.jobs || []));
+      pageToken = String(data?.nextPageToken || '');
+    } while (pageToken);
+
+    let job = jobs.find((item: any) => item?.reportTypeId === 'channel_reach_basic_a1');
+    if (!job) {
+      const createRes = await fetch('https://youtubereporting.googleapis.com/v1/jobs', {
+        method: 'POST',
+        headers: { ...headers, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          reportTypeId: 'channel_reach_basic_a1',
+          name: 'Thumbnail impressions and CTR',
+        }),
+        signal: AbortSignal.timeout(12_000),
+      });
+      if (!createRes.ok) {
+        console.warn(`[SelfLearning] No se pudo crear el job de CTR de YouTube Reporting (HTTP ${createRes.status}).`);
+        return out;
+      }
+      job = await createRes.json();
+      console.log('[SelfLearning] Job de CTR creado; YouTube puede tardar hasta 24 horas en generar el primer reporte.');
+    }
+    if (!job?.id) return out;
+
+    const startTimeAtOrAfter = new Date(Date.now() - 90 * 86_400_000).toISOString();
+    const reports: any[] = [];
+    pageToken = '';
+    do {
+      const params = new URLSearchParams({ pageSize: '100', startTimeAtOrAfter });
+      if (pageToken) params.set('pageToken', pageToken);
+      const res = await fetch(
+        `https://youtubereporting.googleapis.com/v1/jobs/${encodeURIComponent(job.id)}/reports?${params}`,
+        { headers, signal: AbortSignal.timeout(12_000) }
+      );
+      if (!res.ok) {
+        console.warn(`[SelfLearning] YouTube Reporting reports respondió HTTP ${res.status}.`);
+        return out;
+      }
+      const data: any = await res.json();
+      reports.push(...(data?.reports || []));
+      pageToken = String(data?.nextPageToken || '');
+    } while (pageToken);
+
+    const videoIdSet = new Set(videoIds);
+    for (let offset = 0; offset < reports.length; offset += 5) {
+      const batch = reports.slice(offset, offset + 5);
+      const reportRows = await Promise.all(batch.map(async report => {
+        try {
+          const downloadUrl = new URL(String(report?.downloadUrl || ''));
+          if (downloadUrl.protocol !== 'https:') return [];
+          const res = await fetch(downloadUrl, {
+            headers,
+            signal: AbortSignal.timeout(20_000),
+          });
+          if (!res.ok) {
+            console.warn(`[SelfLearning] Descarga de reporte CTR respondió HTTP ${res.status}.`);
+            return [];
+          }
+          return parseCsv(await res.text());
+        } catch (err: any) {
+          console.warn(`[SelfLearning] No se pudo descargar un reporte CTR: ${err?.message || err}`);
+          return [];
+        }
+      }));
+
+      for (const rows of reportRows) {
+        if (rows.length < 2) continue;
+        const headersRow = rows[0].map(value => value.replace(/^\uFEFF/, '').trim());
+        const videoIndex = headersRow.indexOf('video_id');
+        const impressionsIndex = headersRow.indexOf('video_thumbnail_impressions');
+        const ctrIndex = headersRow.indexOf('video_thumbnail_impressions_ctr');
+        if (videoIndex < 0 || impressionsIndex < 0 || ctrIndex < 0) continue;
+
+        for (const row of rows.slice(1)) {
+          const videoId = String(row[videoIndex] || '').trim();
+          const impressions = Number(row[impressionsIndex]);
+          const rawCtr = Number(row[ctrIndex]);
+          if (!videoIdSet.has(videoId) || !Number.isFinite(impressions) || impressions <= 0 || !Number.isFinite(rawCtr)) {
+            continue;
+          }
+          const ctr = rawCtr > 1 ? rawCtr / 100 : rawCtr;
+          if (ctr < 0 || ctr > 1) continue;
+          const current = out.get(videoId) || { impressions: 0, impressionClickThroughRate: 0 };
+          const totalImpressions = current.impressions + impressions;
+          current.impressionClickThroughRate =
+            (current.impressionClickThroughRate * current.impressions + ctr * impressions) / totalImpressions;
+          current.impressions = totalImpressions;
+          out.set(videoId, current);
+        }
+      }
+    }
+  } catch (err: any) {
+    console.warn(`[SelfLearning] No se pudieron consultar métricas de CTR de YouTube Reporting: ${err?.message || err}`);
+  }
+  return out;
+}
+
 export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState> {
   const memory = loadPerformanceMemory();
   const token = await fetchYouTubeToken();
@@ -290,13 +461,16 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
       console.warn(`[SelfLearning] YouTube videos API respondió HTTP ${vRes.status}.`);
       return memory;
     }
-    const [vData, retentionMap]: [
+    const [vData, retentionMap, thumbnailReachMetrics]: [
       any,
-      Map<string, { averageViewDurationSec: number; averageViewPercentage: number }>
+      Map<string, { averageViewDurationSec: number; averageViewPercentage: number }>,
+      Map<string, ThumbnailReachMetric>
     ] = await Promise.all([
       vRes.json(),
       fetchRetentionMetricsMap(token, videoIds),
+      fetchThumbnailReachMetricsMap(token, videoIds),
     ]);
+    const previousMetrics = new Map(memory.liveVideos.map(video => [video.videoId, video]));
     const now = Date.now();
 
     const liveVideos: LiveVideoMetric[] = [];
@@ -312,6 +486,11 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
       const likeRate = views > 0 ? likes / views : 0;
       const commentRate = views > 0 ? comments / views : 0;
       const ret = retentionMap.get(String(v.id));
+      const reach = thumbnailReachMetrics.get(String(v.id));
+      const previous = previousMetrics.get(String(v.id));
+      const impressions = reach?.impressions ?? previous?.impressions;
+      const impressionClickThroughRate =
+        reach?.impressionClickThroughRate ?? previous?.impressionClickThroughRate;
       const hasMatureRetention = typeof ret?.averageViewPercentage === 'number' && views >= 50;
 
       const engagementBoost = 1 + Math.min(2.8, likeRate * 36 + commentRate * 85);
@@ -319,8 +498,13 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
         hasMatureRetention && ret
           ? Math.max(0.45, Math.min(1.6, ret.averageViewPercentage / (isShort ? 100 : 75)))
           : 1.0;
+      const hasMatureCtr =
+        typeof impressionClickThroughRate === 'number' && (impressions || 0) >= 100;
+      const ctrBoost = hasMatureCtr
+        ? Math.max(0.65, Math.min(1.35, (impressionClickThroughRate || 0) / 0.06))
+        : 1.0;
       const freshnessBoost = ageHours >= 2 && ageHours <= 20 ? 1.3 : 1.0;
-      const compositeScore = Number((views * engagementBoost * retentionBoost * freshnessBoost).toFixed(1));
+      const compositeScore = Number((views * engagementBoost * retentionBoost * ctrBoost * freshnessBoost).toFixed(1));
 
       liveVideos.push({
         videoId: String(v.id),
@@ -334,6 +518,8 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
         likeRate: Number(likeRate.toFixed(4)),
         averageViewDurationSec: ret?.averageViewDurationSec,
         averageViewPercentage: ret?.averageViewPercentage,
+        impressions,
+        impressionClickThroughRate,
         compositeScore,
       });
     }
@@ -363,32 +549,23 @@ export async function syncLiveChannelTelemetry(): Promise<PerformanceMemoryState
 
     savePerformanceMemory(memory);
     console.log(
-      `[SelfLearning] 🧠 Telemetría sincronizada (${liveVideos.length} videos · ${retentionMap.size} con retención · ${memory.channelSubscribers} subs).`
+      `[SelfLearning] 🧠 Telemetría sincronizada (${liveVideos.length} videos · ${memory.channelSubscribers} subs).`
     );
-    const weightedRetention = (videos: LiveVideoMetric[]) => {
-      const measured = videos.filter(video => video.views >= 50 && typeof video.averageViewPercentage === 'number');
-      const totalViews = measured.reduce((sum, video) => sum + video.views, 0);
-      return totalViews > 0
-        ? measured.reduce((sum, video) => sum + (video.averageViewPercentage || 0) * video.views, 0) / totalViews
-        : undefined;
-    };
-    const longVideos = liveVideos.filter(video => !video.isShort);
-    const shorts = liveVideos.filter(video => video.isShort);
-    const longRetention = weightedRetention(longVideos);
-    const shortRetention = weightedRetention(shorts);
-    const ctrVideos = longVideos.filter(
-      video => video.views >= 50 && (video.impressions || 0) >= 100 && typeof video.impressionClickThroughRate === 'number'
-    );
-    const totalImpressions = ctrVideos.reduce((sum, video) => sum + (video.impressions || 0), 0);
-    const longCtr = totalImpressions > 0
-      ? ctrVideos.reduce(
-          (sum, video) => sum + (video.impressionClickThroughRate || 0) * (video.impressions || 0),
-          0
-        ) / totalImpressions
-      : undefined;
-    console.log(
-      `[SelfLearning] 🎯 Promedios ponderados: videos largos ${longRetention === undefined ? 'sin datos' : `${longRetention.toFixed(1)}% (objetivo ≥75%)`}; Shorts ${shortRetention === undefined ? 'sin datos' : `${shortRetention.toFixed(1)}% (objetivo ≥100%)`}; CTR miniaturas ${longCtr === undefined ? 'requiere YouTube Reporting API' : `${(longCtr * 100).toFixed(1)}%`}.`
-    );
+    for (const video of liveVideos) {
+      const title = video.title.replace(/\s+/g, ' ').slice(0, 100) || '(sin título)';
+      const retentionTarget = video.isShort ? 100 : 75;
+      const retention = typeof video.averageViewPercentage === 'number'
+        ? `${video.averageViewPercentage.toFixed(1)}% / ${retentionTarget}% (${video.averageViewPercentage >= retentionTarget ? 'meta cumplida' : 'meta pendiente'}${video.views < 50 ? ', muestra pequeña' : ''})`
+        : video.views < 50
+          ? `pendiente de muestra (${video.views}/50 vistas)`
+          : 'sin datos de Analytics';
+      const ctr = typeof video.impressionClickThroughRate === 'number'
+        ? `${(video.impressionClickThroughRate * 100).toFixed(1)}% (${video.impressions || 0} impresiones${(video.impressions || 0) < 100 ? ', muestra pequeña' : ''})`
+        : 'sin datos de Reporting API';
+      console.log(
+        `[SelfLearning] 📊 ${title} [${video.videoId}] · ${video.views} vistas · retención ${retention} · CTR ${ctr}.`
+      );
+    }
   } catch (err: any) {
     console.warn(`[SelfLearning] ⚠️ No se pudo sincronizar telemetría: ${err?.message || err}`);
   }
