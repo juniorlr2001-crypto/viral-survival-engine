@@ -36,8 +36,8 @@ export const CONFIG = {
   TELEGRAM_BOT_TOKEN: (process.env.SURV_TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '').trim(),
   TELEGRAM_CHAT_ID: (process.env.SURV_TELEGRAM_CHAT_ID || process.env.TELEGRAM_CHAT_ID || '').trim(),
 
-  // Visual & quota guardrails (fits 2 episodes/day comfortably inside 10,000 free Cloudflare daily neurons)
-  MAX_AI_IMAGES_PER_EPISODE: 26,
+  // Visual & quota guardrails (prefer real HD footage & clean 3D anatomical diagrams over AI faces)
+  MAX_AI_IMAGES_PER_EPISODE: 8,
   MAX_AI_VIDEO_CLIPS_PER_EPISODE: 2,
   CINEMA_LETTERBOX: true,
 };

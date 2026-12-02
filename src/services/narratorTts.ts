@@ -54,7 +54,7 @@ async function trimDeadAirAndTightenAudio(
   filePath: string,
   style: 'documentary' | 'short' = 'documentary'
 ): Promise<number> {
-  const gapSec = style === 'short' ? '0.14' : '0.26';
+  const gapSec = style === 'short' ? '0.24' : '0.26';
   const ext = path.extname(filePath);
   const tmpPath = filePath.replace(new RegExp(`\\${ext}$`), `.tight${ext}`);
   const chain = [
@@ -124,7 +124,7 @@ export async function generateNarrationAudio(options: {
     const primaryVoice = options.voiceName || 'Fenrir';
     const styleDirective =
       options.style === 'short'
-        ? 'Lee en español latinoamericano neutro con ritmo RÁPIDO, urgente, directo e hipnótico estilo simulación viral (Zack D. Films / Brew): cero pausas largas, máxima energía para atrapar al público en el primer segundo. Lee ÚNICAMENTE el texto exacto:'
+        ? 'Lee en español latinoamericano neutro con ritmo claro, directo y envolvente, con pausas breves naturales para que el espectador entienda cada dato y vea cada imagen sin sentir prisa. Lee ÚNICAMENTE el texto exacto:'
         : 'Lee en español latinoamericano neutro como un narrador de simulaciones científicas y supervivencia de alto impacto: voz grave, directa, tensa y envolvente, hablándole directamente al espectador en segunda persona. Lee ÚNICAMENTE el texto exacto:';
 
     const ttsModels: Array<{ id: string; supportsDirective: boolean }> = [
@@ -205,7 +205,7 @@ export async function generateNarrationAudio(options: {
       const tts = new EdgeTTS({
         voice,
         lang: voice.slice(0, 5),
-        rate: options.style === 'short' ? '+8%' : '+4%',
+        rate: options.style === 'short' ? '+2%' : '+3%',
         pitch: 'default',
       });
       await tts.ttsPromise(cleanText, mp3Path);

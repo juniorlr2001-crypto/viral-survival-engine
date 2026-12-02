@@ -496,7 +496,7 @@ export async function assembleDocumentaryVideo(params: {
         } else if (asset.mediaKind === 'biometric_hud' && asset.biometricHud) {
           const bioPng = path.join(clipsDir, `ov_bio_${pad}.png`);
           await buildBiometricHudOverlayPng({ vitals: asset.biometricHud, width: WIDTH, height: HEIGHT, outPath: bioPng });
-          const bioOverlay: TimedOverlaySpec = { pngPath: bioPng, startSec: 0.2, endSec: Math.max(2.0, perBeatSec - 0.25) };
+          const bioOverlay: TimedOverlaySpec = { pngPath: bioPng, startSec: 0.05, endSec: Math.max(2.0, perBeatSec - 0.05) };
 
           if (asset.backgroundVideoPath && fs.existsSync(asset.backgroundVideoPath)) {
             await renderVideoBrollBeat({
@@ -509,7 +509,22 @@ export async function assembleDocumentaryVideo(params: {
               fps: FPS,
               mood: script.mood,
               colorLook: script.colorLook,
-              blurSigma: 7,
+              blurSigma: 2,
+              overlay: bioOverlay,
+              fadeInChapter,
+              fadeOutChapter: isChapterLast,
+            });
+          } else if (asset.filePath && fs.existsSync(asset.filePath)) {
+            await renderStillCinemaBeat({
+              imagePath: asset.filePath,
+              outPath: clipPath,
+              durationSec: perBeatSec,
+              width: WIDTH,
+              height: HEIGHT,
+              fps: FPS,
+              motion: sc.cameraMotion,
+              mood: script.mood,
+              colorLook: script.colorLook,
               overlay: bioOverlay,
               fadeInChapter,
               fadeOutChapter: isChapterLast,
@@ -538,7 +553,7 @@ export async function assembleDocumentaryVideo(params: {
         } else if (asset.mediaKind === 'stat_dossier' && asset.statOverlay) {
           const dossierPng = path.join(clipsDir, `ov_dossier_${pad}.png`);
           await buildStatDossierOverlayPng({ stat: asset.statOverlay, mood: script.mood, width: WIDTH, height: HEIGHT, outPath: dossierPng });
-          const dossierOverlay: TimedOverlaySpec = { pngPath: dossierPng, startSec: 0.25, endSec: Math.max(2.0, perBeatSec - 0.25) };
+          const dossierOverlay: TimedOverlaySpec = { pngPath: dossierPng, startSec: 0.05, endSec: Math.max(2.0, perBeatSec - 0.05) };
 
           if (asset.backgroundVideoPath && fs.existsSync(asset.backgroundVideoPath)) {
             await renderVideoBrollBeat({
@@ -551,7 +566,22 @@ export async function assembleDocumentaryVideo(params: {
               fps: FPS,
               mood: script.mood,
               colorLook: script.colorLook,
-              blurSigma: 7,
+              blurSigma: 0,
+              overlay: dossierOverlay,
+              fadeInChapter,
+              fadeOutChapter: isChapterLast,
+            });
+          } else if (asset.filePath && fs.existsSync(asset.filePath)) {
+            await renderStillCinemaBeat({
+              imagePath: asset.filePath,
+              outPath: clipPath,
+              durationSec: perBeatSec,
+              width: WIDTH,
+              height: HEIGHT,
+              fps: FPS,
+              motion: sc.cameraMotion,
+              mood: script.mood,
+              colorLook: script.colorLook,
               overlay: dossierOverlay,
               fadeInChapter,
               fadeOutChapter: isChapterLast,
@@ -660,8 +690,7 @@ function buildViralShortCaptionChunks(narrationEs: string, fallbackHook: string)
   for (const w of words) {
     cur.push(w);
     const endsPunct = /[.!?…,:;]$/.test(w);
-    const charLen = cur.join(' ').length;
-    if (cur.length >= 3 || (cur.length >= 2 && (charLen >= 13 || endsPunct)) || (cur.length === 1 && w.length >= 12)) {
+    if (cur.length >= 5 || (cur.length >= 3 && endsPunct)) {
       chunks.push(cur.join(' '));
       cur = [];
     }
@@ -694,14 +723,11 @@ export async function assembleBridgeShortVideo(params: {
   const bgClipPaths: string[] = [];
   const totalTargetBgSec = shortDurationSec + 0.35;
   const shortBeats = script.bridgeShort.shortBeats;
-  const hasSyncedShortBeats = Boolean(shortBeats && shortBeats.length === shortAssets.length && shortBeats.length >= 6);
+  const hasSyncedShortBeats = Boolean(shortBeats && shortBeats.length === shortAssets.length && shortBeats.length >= 1);
   const totalShortBeatChars = hasSyncedShortBeats
     ? shortBeats!.reduce((acc, b) => acc + Math.max(10, b.spokenBeatEs.length), 0) || 1
     : 1;
-  const hookDurations = [0.78, 0.86, 0.94];
-  const hookUsed = !hasSyncedShortBeats && shortAssets.length >= 6 ? hookDurations.reduce((a, b) => a + b, 0) : 0;
-  const restCount = Math.max(1, shortAssets.length - (hookUsed > 0 ? hookDurations.length : 0));
-  const restPerBgSec = Math.max(1.1, (totalTargetBgSec - hookUsed) / restCount);
+  const restPerBgSec = Math.max(2.6, totalTargetBgSec / Math.max(1, shortAssets.length));
   const motions: CameraMotion[] = ['zoom_in', 'zoom_out', 'pan_right', 'pan_left'];
   const shortCutWhooshes: number[] = [];
   let bgTimelineSec = 0;
@@ -710,10 +736,8 @@ export async function assembleBridgeShortVideo(params: {
     const asset = shortAssets[i];
     const bgOut = path.join(shortDir, `short_bg_${i}.mp4`);
     const segBgSec = hasSyncedShortBeats
-      ? Math.max(1.0, (Math.max(10, shortBeats![i].spokenBeatEs.length) / totalShortBeatChars) * totalTargetBgSec)
-      : hookUsed > 0 && i < hookDurations.length
-        ? hookDurations[i]
-        : restPerBgSec;
+      ? Math.max(2.2, (Math.max(10, shortBeats![i].spokenBeatEs.length) / totalShortBeatChars) * totalTargetBgSec)
+      : restPerBgSec;
 
     if (asset.mediaKind === 'animated_map' && asset.mapSpec) {
       await renderAnimatedMapClip({ mapSpec: asset.mapSpec, mood: script.mood, outPath: bgOut, durationSec: segBgSec, width: W, height: H, fps: FPS });
@@ -723,7 +747,7 @@ export async function assembleBridgeShortVideo(params: {
       await renderStillCinemaBeat({ imagePath: asset.filePath, outPath: bgOut, durationSec: segBgSec, width: W, height: H, fps: FPS, motion: motions[i % motions.length], mood: script.mood, colorLook: script.colorLook });
     }
     if (fs.existsSync(bgOut)) {
-      if (i > 0 && bgTimelineSec < shortDurationSec - 0.45) {
+      if (i > 0 && i % 2 === 1 && bgTimelineSec > 0.6 && bgTimelineSec < shortDurationSec - 0.6 && shortCutWhooshes.length < 3) {
         shortCutWhooshes.push(Number(bgTimelineSec.toFixed(2)));
       }
       bgClipPaths.push(bgOut);
@@ -742,7 +766,7 @@ export async function assembleBridgeShortVideo(params: {
 
   for (let i = 0; i < captionChunks.length; i++) {
     const share = (captionChunks[i].length / totalChars) * shortDurationSec;
-    const segDur = i === captionChunks.length - 1 ? Math.max(0.35, shortDurationSec - cursor) : Math.max(0.38, share);
+    const segDur = i === captionChunks.length - 1 ? Math.max(0.85, shortDurationSec - cursor) : Math.max(1.2, share);
 
     const ovPng = path.join(shortDir, `short_ov_${i}.png`);
     await buildShortKineticOverlayPng({
