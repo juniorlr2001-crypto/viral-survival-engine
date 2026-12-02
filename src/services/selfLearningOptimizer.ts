@@ -624,16 +624,16 @@ function pickAdaptiveVariant<T extends string>(
 
 function computeOptimalShortWordBounds(liveVideos: LiveVideoMetric[]): { minWords: number; maxWords: number } {
   const matureShorts = liveVideos.filter(
-    v => v.isShort && v.durationSec >= 18 && v.durationSec <= 85 && v.views >= 50
+    v => v.isShort && v.durationSec >= 16 && v.durationSec <= 85 && v.views >= 50
   );
   if (matureShorts.length < 4) {
-    return { minWords: 55, maxWords: 68 }; // ~22-26s loop-first sweet spot
+    return { minWords: 50, maxWords: 62 }; // ~18-22s high-loop sweet spot (>=100% retention)
   }
 
   const buckets = [
-    { minSec: 18, maxSec: 32, minWords: 55, maxWords: 68, scores: [] as number[] },
-    { minSec: 33, maxSec: 44, minWords: 68, maxWords: 80, scores: [] as number[] },
-    { minSec: 45, maxSec: 90, minWords: 80, maxWords: 92, scores: [] as number[] },
+    { minSec: 16, maxSec: 25, minWords: 50, maxWords: 62, scores: [] as number[] },
+    { minSec: 26, maxSec: 34, minWords: 62, maxWords: 72, scores: [] as number[] },
+    { minSec: 35, maxSec: 90, minWords: 74, maxWords: 86, scores: [] as number[] },
   ];
 
   for (const s of matureShorts) {
@@ -643,7 +643,7 @@ function computeOptimalShortWordBounds(liveVideos: LiveVideoMetric[]): { minWord
 
   let bestBucket = buckets[0];
   let bestAvg = buckets[0].scores.length
-    ? (buckets[0].scores.reduce((a, c) => a + c, 0) / buckets[0].scores.length) * 1.12
+    ? (buckets[0].scores.reduce((a, c) => a + c, 0) / buckets[0].scores.length) * 1.15
     : 1500;
 
   for (const b of buckets.slice(1)) {
@@ -774,8 +774,18 @@ export function buildSelfLearningCreativePlan(
           .join(' | ')}.`
       );
     }
+    const lowCtrLongs = matureLongs
+      .filter(l => typeof l.impressionClickThroughRate === 'number' && (l.impressions || 0) >= 100 && (l.impressionClickThroughRate || 0) < 0.025)
+      .slice(0, 3);
+    if (lowCtrLongs.length > 0) {
+      lines.push(
+        `- Títulos 16:9 con CTR BAJO (<2.5% — EVITAR ese formato vago o con spoiler): ${lowCtrLongs
+          .map(l => `"${l.title}" (${((l.impressionClickThroughRate || 0) * 100).toFixed(1)}% CTR en ${l.impressions} imp)`)
+          .join(' | ')}.`
+      );
+    }
     lines.push(
-      '- PATRÓN PROBADO: Funcionan el peligro cotidiano inmediato ("en los primeros 30 segundos...", "1 gota...", "tu cuerpo a...") y Shorts rápidos de ~26-30s sin despedida.'
+      '- PATRÓN PROBADO: Funcionan el peligro cotidiano inmediato ("en los primeros 30 segundos...", "1 gota...", "tu cuerpo a...") y Shorts rápidos de ~18-23s con bucle circular sin despedida.'
     );
     lines.push(
       '- OBJETIVOS DE CALIDAD (metas, no garantías): optimizar videos largos hacia ≥75% de retención media y Shorts hacia ≥100% (las repeticiones pueden superar 100%); usar CTR real solo con suficientes impresiones y sin sacrificar precisión médica ni claridad.'

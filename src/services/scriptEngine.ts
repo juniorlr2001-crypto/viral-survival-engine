@@ -168,17 +168,22 @@ async function callGeminiJson<T = any>(prompt: string, validate?: (raw: any) => 
 
   const models = [
     'gemini-3.5-flash',
+    'gemini-3.6-flash',
+    'gemini-3.7-flash',
+    'gemini-3.8-flash',
+    'gemini-2.5-flash',
+    'gemini-flash-latest',
     'gemini-3.5-flash-lite',
     'gemini-3.1-flash-lite',
-    'gemini-3.8-flash',
+    'gemini-2.5-flash-lite',
     'gemini-flash-lite-latest',
   ];
   let lastError = '';
 
-  for (let round = 1; round <= 3; round++) {
+  for (let round = 1; round <= 4; round++) {
     if (round > 1) {
-      const waitSec = round * 10;
-      console.log(`[ScriptEngine] ⏳ Reintentando ronda ${round}/3 tras ${waitSec}s de espera...`);
+      const waitSec = round * 12;
+      console.log(`[ScriptEngine] ⏳ Reintentando ronda ${round}/4 tras ${waitSec}s de espera...`);
       await new Promise(r => setTimeout(r, waitSec * 1000));
     }
     for (const model of models) {
@@ -202,7 +207,7 @@ async function callGeminiJson<T = any>(prompt: string, validate?: (raw: any) => 
           const errText = await res.text().catch(() => '');
           lastError = `${model} HTTP ${res.status}: ${errText.slice(0, 220)}`;
           console.warn(`[ScriptEngine] ⚠️ ${lastError}`);
-          if (res.status === 429 || res.status === 503) await new Promise(r => setTimeout(r, 6000));
+          if (res.status === 429 || res.status === 503) await new Promise(r => setTimeout(r, 8000));
           continue;
         }
 
@@ -234,13 +239,13 @@ export async function generateDocumentaryScript(
   const plan = options.creativePlan;
   const chapterCount = isQuick ? 2 : 5;
   const beatsPerChapter = isQuick ? 6 : 14;
-  const wordsPerChapter = isQuick ? '75 a 95' : '150 a 175';
+  const wordsPerChapter = isQuick ? '75 a 95' : '125 a 145';
   const totalTargetWords = isQuick
     ? '160 a 190 palabras (~1 min)'
-    : '760 a 860 palabras (4.8 a 5.5 minutos de ritmo implacable y cero relleno)';
+    : '625 a 725 palabras (4.0 a 4.7 minutos de ritmo implacable y cero relleno)';
 
-  const shortMinW = plan?.targetShortMinWords || 55;
-  const shortMaxW = plan?.targetShortMaxWords || 68;
+  const shortMinW = plan?.targetShortMinWords || 50;
+  const shortMaxW = plan?.targetShortMaxWords || 62;
 
   const factsBlock = topic.verifiedFacts
     ? topic.verifiedFacts.slice(0, 4200)
@@ -273,20 +278,20 @@ ${factsBlock}
 
 REGLAS ESTRICTAS PARA RETENCIÓN >75% Y ANTI-SLOP IA:
 1. Extensión 16:9: ${totalTargetWords}, dividido en exactamente ${chapterCount} fases de ${wordsPerChapter} palabras cada una en segunda persona ("Tú / Tu cuerpo / Tus pulmones"), directo, físico, cero relleno poético y sin markdown.
-2. SEGUNDO 0.0 + OPEN LOOP (GANCHO IRRESISTIBLE): Arranca en la primera sílaba con el error mortal o la física directa sobre el espectador ("El 95% comete este error en el primer segundo...", "Una sola gota basta para...", "Si haces esto, tus pulmones colapsan en..."). PROHIBIDO saludar o dar introducciones lentas. Además, el final de CADA fase debe abrir una nueva incógnita física que obligue a ver la siguiente fase (nunca cierres la tensión hasta el último capítulo).
+2. SEGUNDO 0.0 + OPEN LOOP ACUMULATIVO (RETENCIÓN >=75%): Arranca en la primera sílaba con el error mortal o la física directa sobre el espectador ("El 95% comete este error en el primer segundo...", "Una sola gota basta para...", "Si haces esto, tus pulmones colapsan en..."). PROHIBIDO saludar o dar introducciones lentas. En los primeros 15 segundos plantea una paradoja física contraintuitiva que SOLO se resuelve en la fase 5, inserta un giro de re-enganche al abrir la fase 3 ("Pero la verdadera trampa mortal ocurre un segundo después...") y cierra cada fase con una incógnita sin resolver.
 3. PROHIBIDO CLICHÉS DE IA (ESTILO HUMANO VERITASIUM / ZACK D. FILMS):
    - NUNCA uses frases genéricas de IA como "en un abrir y cerrar de ojos", "batalla silenciosa", "dato escalofriante", "bomba de tiempo", "sin previo aviso", "desenlace fatal", "imagina por un momento".
    - Usa COMPARACIONES FÍSICAS TANGIBLES y fuentes reales verificables ("tus pulmones se comprimen al tamaño de una pelota de tenis", "la presión equivale a tres autos sobre tu pecho", citando Ley de Boyle / NASA / NEJM / caso clínico real).
-4. "youtubeTitle" (EMPAQUETADO MÓVIL <= 58 CARACTERES):
-   - Máximo 58 caracteres ideales (tope absoluto 64 caracteres) para verse COMPLETO sin cortarse en celulares.
-   - Comprensible por un adolescente y un adulto por igual en 1 segundo. Evita dos puntos ":" innecesarios.
+4. "youtubeTitle" (EMPAQUETADO MÓVIL DE ALTO CTR >=5% — CERO SPOILERS):
+   - Máximo 54 caracteres ideales (tope absoluto 60) para verse COMPLETO sin cortarse en celulares.
+   - Comprensible al instante con brecha de curiosidad abierta; PROHIBIDO dar la respuesta en el título o repetir literalmente las palabras de "thumbnailHeadline". Evita dos puntos ":" innecesarios.
 5. Cada fase incluye "vitals" reales coherentes con ese instante ("phaseLabel", "survivalPct", "heartRateBpm", "vitalMetricLabel", "organOrSystem") y exactamente ${beatsPerChapter} planos ("scenes", ~70 cortes sincronizados cada ~4.3s):
    - OBLIGATORIO PARA SINCRONIZACIÓN 1:1: Cada escena en "scenes" DEBE llevar "spokenBeatEs" (la frase exacta de 10-14 palabras que el narrador dice MIENTRAS se ve ese plano). La suma de todos los "spokenBeatEs" debe reproducir exactamente toda la narración de la fase, en orden y sin omisiones ni repeticiones.
    - REGLA DE ORO VISUAL: Tanto "visualPromptEn" como "videoSearchQueries" de cada escena DEBEN mostrar LITERALMENTE el objeto, órgano, entorno o acción física mencionada en SU propio "spokenBeatEs" (ej. si "spokenBeatEs" habla de los alvéolos colapsando, busca "lungs alveoli medical" o dibuja un diagrama 3D de alvéolos colapsando — PROHIBIDO poner nubes, pasillos oscuros o caras aleatorias).
    - ~8 planos "video_broll" con 3 búsquedas cortas de 2 palabras concretas en inglés ("videoSearchQueries").
    - 3 planos "ai_cinema" con prompt DE DIAGRAMA ANATÓMICO 3D O SIMULACIÓN FORENSE CLARA Y BIEN ILUMINADA EN INGLÉS ("visualPromptEn", ej. clean 3D medical cross-section anatomical render, laboratory forensic visualization, crisp studio lighting, sin texto ni arte oscuro genérico).
    - 1 plano "biometric_hud", 1 plano "stat_dossier" con cifra física y fuente verificada ("statOverlay"), y "animated_map" o "archival_evidence" cuando aplique.
-6. "bridgeShort" (RETENCIÓN >=75% + SINCRONIZACIÓN LITERAL BEAT POR BEAT — 21 A 26 SEGUNDOS):
+6. "bridgeShort" (RETENCIÓN >=100% + SINCRONIZACIÓN LITERAL BEAT POR BEAT — 18 A 23 SEGUNDOS):
    - "shortBeats": arreglo de exactamente 11 micro-escenas en orden cronológico. Cada micro-escena lleva:
      * "spokenBeatEs": fragmento exacto de narrationEs (distribuye ENTRE ${shortMinW} Y ${shortMaxW} PALABRAS de forma pareja entre los 11 beats).
      * "visualType": "video_broll" | "ai_cinema" | "animated_map" (usa "ai_cinema" cada vez que menciones un órgano por dentro o fenómeno imposible de filmar, y "video_broll" para acciones físicas filmables).
