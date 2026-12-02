@@ -8,7 +8,8 @@
     "niveles-fuerza-g-john-stapp",
     "auto-hundiendo-45-segundos",
     "anatoli-bugorski-acelerador-particulas",
-    "estampida-humana-fisica-fluidos"
+    "estampida-humana-fisica-fluidos",
+    "privacion-sueno-11-dias"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -25,7 +26,9 @@
     "vehicle_submersion",
     "anatoli_bugorski",
     "estampida_humana",
-    "crowd_collapses_and_crushes"
+    "crowd_collapses_and_crushes",
+    "privacion_del_sueno",
+    "randy_gardner_sleep_deprivation_experiment"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -36,9 +39,10 @@
     "cuantas_fuerzas_g_puede_soportar_tu_cuerpo_antes_de_apagarse_del_nivel_1g_hasta_los_46_2g",
     "tienes_exactamente_45_segundos_si_tu_auto_cae_al_agua_por_que_esperar_a_que_se_llene_es_un_error_fatal",
     "metio_la_cabeza_dentro_de_un_acelerador_de_particulas_encendido_y_un_rayo_de_protones_atraveso_su_cerebro",
-    "a_7_personas_por_metro_cuadrado_una_multitud_se_vuelve_liquida_como_sobrevivir_a_una_avalancha_humana"
+    "a_7_personas_por_metro_cuadrado_una_multitud_se_vuelve_liquida_como_sobrevivir_a_una_avalancha_humana",
+    "que_pasa_dentro_de_tu_cerebro_hora_por_hora_si_pasas_11_dias_sin_dormir_ni_un_segundo"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "cuerpo_limite",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -102,6 +106,13 @@
       "wikiTitleEs": "Estampida_humana",
       "titleSeed": "A 7 personas por metro cuadrado una multitud se vuelve líquida: cómo sobrevivir a una avalancha humana",
       "usedAt": "2026-12-01T21:12:40.785Z"
+    },
+    {
+      "id": "privacion-sueno-11-dias",
+      "category": "cuerpo_limite",
+      "wikiTitleEs": "Privación_del_sueño",
+      "titleSeed": "¿Qué pasa dentro de tu cerebro hora por hora si pasas 11 días sin dormir ni un segundo?",
+      "usedAt": "2026-12-02T15:15:42.848Z"
     }
   ]
 }
