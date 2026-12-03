@@ -10,7 +10,8 @@
     "anatoli-bugorski-acelerador-particulas",
     "estampida-humana-fisica-fluidos",
     "privacion-sueno-11-dias",
-    "harrison-okene-60-horas-bajo-mar"
+    "harrison-okene-60-horas-bajo-mar",
+    "descompresion-avion-10000-metros"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -30,7 +31,9 @@
     "crowd_collapses_and_crushes",
     "privacion_del_sueno",
     "randy_gardner_sleep_deprivation_experiment",
-    "harrison_okene"
+    "harrison_okene",
+    "vuelo_522_de_helios_airways",
+    "helios_airways_flight_522"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -43,9 +46,10 @@
     "metio_la_cabeza_dentro_de_un_acelerador_de_particulas_encendido_y_un_rayo_de_protones_atraveso_su_cerebro",
     "a_7_personas_por_metro_cuadrado_una_multitud_se_vuelve_liquida_como_sobrevivir_a_una_avalancha_humana",
     "que_pasa_dentro_de_tu_cerebro_hora_por_hora_si_pasas_11_dias_sin_dormir_ni_un_segundo",
-    "sobrevivio_60_horas_a_30_metros_bajo_el_mar_dentro_de_un_barco_hundido_en_oscuridad_total"
+    "sobrevivio_60_horas_a_30_metros_bajo_el_mar_dentro_de_un_barco_hundido_en_oscuridad_total",
+    "a_10_000_metros_tienes_solo_15_segundos_de_conciencia_util_si_se_abre_la_cabina_de_un_avion"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -123,6 +127,13 @@
       "wikiTitleEs": "Harrison_Okene",
       "titleSeed": "Sobrevivió 60 horas a 30 metros bajo el mar dentro de un barco hundido en oscuridad total",
       "usedAt": "2026-12-02T21:14:38.312Z"
+    },
+    {
+      "id": "descompresion-avion-10000-metros",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Vuelo_522_de_Helios_Airways",
+      "titleSeed": "A 10,000 metros tienes solo 15 segundos de conciencia útil si se abre la cabina de un avión",
+      "usedAt": "2026-12-03T15:12:49.573Z"
     }
   ]
 }
