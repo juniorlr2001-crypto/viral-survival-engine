@@ -12,7 +12,8 @@
     "privacion-sueno-11-dias",
     "harrison-okene-60-horas-bajo-mar",
     "descompresion-avion-10000-metros",
-    "vesna-vulovic-caida-10160-metros"
+    "vesna-vulovic-caida-10160-metros",
+    "virus-rabia-protocolo-milwaukee"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -35,7 +36,9 @@
     "harrison_okene",
     "vuelo_522_de_helios_airways",
     "helios_airways_flight_522",
-    "vesna_vulovic"
+    "vesna_vulovic",
+    "rabia",
+    "jeanna_giese"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -50,9 +53,10 @@
     "que_pasa_dentro_de_tu_cerebro_hora_por_hora_si_pasas_11_dias_sin_dormir_ni_un_segundo",
     "sobrevivio_60_horas_a_30_metros_bajo_el_mar_dentro_de_un_barco_hundido_en_oscuridad_total",
     "a_10_000_metros_tienes_solo_15_segundos_de_conciencia_util_si_se_abre_la_cabina_de_un_avion",
-    "cayo_10_160_metros_sin_paracaidas_cuando_su_avion_exploto_en_el_aire_y_sobrevivio_al_impacto"
+    "cayo_10_160_metros_sin_paracaidas_cuando_su_avion_exploto_en_el_aire_y_sobrevivio_al_impacto",
+    "el_virus_con_99_9_de_letalidad_que_hace_la_rabia_en_tu_sistema_nervioso_dia_por_dia"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "cuerpo_limite",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -144,6 +148,13 @@
       "wikiTitleEs": "Vesna_Vulović",
       "titleSeed": "Cayó 10,160 metros sin paracaídas cuando su avión explotó en el aire y sobrevivió al impacto",
       "usedAt": "2026-12-03T21:12:13.796Z"
+    },
+    {
+      "id": "virus-rabia-protocolo-milwaukee",
+      "category": "cuerpo_limite",
+      "wikiTitleEs": "Rabia",
+      "titleSeed": "El virus con 99.9% de letalidad: qué hace la rabia en tu sistema nervioso día por día",
+      "usedAt": "2026-12-04T15:11:45.680Z"
     }
   ]
 }
