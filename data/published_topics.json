@@ -14,7 +14,8 @@
     "descompresion-avion-10000-metros",
     "vesna-vulovic-caida-10160-metros",
     "virus-rabia-protocolo-milwaukee",
-    "anna-bagenholm-13-grados-bajo-hielo"
+    "anna-bagenholm-13-grados-bajo-hielo",
+    "medusa-irukandji-veneno"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -40,7 +41,9 @@
     "vesna_vulovic",
     "rabia",
     "jeanna_giese",
-    "anna_bagenholm"
+    "anna_bagenholm",
+    "sindrome_de_irukandji",
+    "irukandji_syndrome"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -57,9 +60,10 @@
     "a_10_000_metros_tienes_solo_15_segundos_de_conciencia_util_si_se_abre_la_cabina_de_un_avion",
     "cayo_10_160_metros_sin_paracaidas_cuando_su_avion_exploto_en_el_aire_y_sobrevivio_al_impacto",
     "el_virus_con_99_9_de_letalidad_que_hace_la_rabia_en_tu_sistema_nervioso_dia_por_dia",
-    "su_corazon_estuvo_detenido_3_horas_y_su_cuerpo_bajo_a_13_7_c_bajo_un_rio_congelado_y_desperto_sin_dano_cerebral"
+    "su_corazon_estuvo_detenido_3_horas_y_su_cuerpo_bajo_a_13_7_c_bajo_un_rio_congelado_y_desperto_sin_dano_cerebral",
+    "mide_1_centimetro_pero_su_roce_provoca_una_tormenta_de_adrenalina_mortal_en_20_minutos_irukandji"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "cuerpo_limite",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -165,6 +169,13 @@
       "wikiTitleEs": "Anna_Bågenholm",
       "titleSeed": "Su corazón estuvo detenido 3 horas y su cuerpo bajó a 13.7°C bajo un río congelado: y despertó sin daño cerebral",
       "usedAt": "2026-12-04T21:17:04.708Z"
+    },
+    {
+      "id": "medusa-irukandji-veneno",
+      "category": "cuerpo_limite",
+      "wikiTitleEs": "Síndrome_de_Irukandji",
+      "titleSeed": "Mide 1 centímetro pero su roce provoca una tormenta de adrenalina mortal en 20 minutos: Irukandji",
+      "usedAt": "2026-12-05T15:20:43.231Z"
     }
   ]
 }
