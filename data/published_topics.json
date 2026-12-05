@@ -15,7 +15,8 @@
     "vesna-vulovic-caida-10160-metros",
     "virus-rabia-protocolo-milwaukee",
     "anna-bagenholm-13-grados-bajo-hielo",
-    "medusa-irukandji-veneno"
+    "medusa-irukandji-veneno",
+    "phineas-gage-barra-hierro-cerebro"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -43,7 +44,8 @@
     "jeanna_giese",
     "anna_bagenholm",
     "sindrome_de_irukandji",
-    "irukandji_syndrome"
+    "irukandji_syndrome",
+    "phineas_gage"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -61,9 +63,10 @@
     "cayo_10_160_metros_sin_paracaidas_cuando_su_avion_exploto_en_el_aire_y_sobrevivio_al_impacto",
     "el_virus_con_99_9_de_letalidad_que_hace_la_rabia_en_tu_sistema_nervioso_dia_por_dia",
     "su_corazon_estuvo_detenido_3_horas_y_su_cuerpo_bajo_a_13_7_c_bajo_un_rio_congelado_y_desperto_sin_dano_cerebral",
-    "mide_1_centimetro_pero_su_roce_provoca_una_tormenta_de_adrenalina_mortal_en_20_minutos_irukandji"
+    "mide_1_centimetro_pero_su_roce_provoca_una_tormenta_de_adrenalina_mortal_en_20_minutos_irukandji",
+    "una_explosion_disparo_una_barra_de_hierro_de_6_kilos_a_traves_de_su_craneo_y_salio_caminando_y_hablando"
   ],
-  "lastCategory": "cuerpo_limite",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -176,6 +179,13 @@
       "wikiTitleEs": "Síndrome_de_Irukandji",
       "titleSeed": "Mide 1 centímetro pero su roce provoca una tormenta de adrenalina mortal en 20 minutos: Irukandji",
       "usedAt": "2026-12-05T15:20:43.231Z"
+    },
+    {
+      "id": "phineas-gage-barra-hierro-cerebro",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Phineas_Gage",
+      "titleSeed": "Una explosión disparó una barra de hierro de 6 kilos a través de su cráneo y salió caminando y hablando",
+      "usedAt": "2026-12-05T21:16:29.885Z"
     }
   ]
 }
