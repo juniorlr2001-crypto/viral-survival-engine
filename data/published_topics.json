@@ -17,7 +17,8 @@
     "anna-bagenholm-13-grados-bajo-hielo",
     "medusa-irukandji-veneno",
     "phineas-gage-barra-hierro-cerebro",
-    "shock-agua-helada-regla-1-10-1"
+    "shock-agua-helada-regla-1-10-1",
+    "aron-ralston-127-horas-canon"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -48,7 +49,8 @@
     "irukandji_syndrome",
     "phineas_gage",
     "respuesta_al_shock_por_frio",
-    "cold_shock_response"
+    "cold_shock_response",
+    "aron_ralston"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -68,9 +70,10 @@
     "su_corazon_estuvo_detenido_3_horas_y_su_cuerpo_bajo_a_13_7_c_bajo_un_rio_congelado_y_desperto_sin_dano_cerebral",
     "mide_1_centimetro_pero_su_roce_provoca_una_tormenta_de_adrenalina_mortal_en_20_minutos_irukandji",
     "una_explosion_disparo_una_barra_de_hierro_de_6_kilos_a_traves_de_su_craneo_y_salio_caminando_y_hablando",
-    "si_caes_en_agua_helada_no_mueres_de_frio_al_principio_la_regla_1_10_1_que_decide_si_vives"
+    "si_caes_en_agua_helada_no_mueres_de_frio_al_principio_la_regla_1_10_1_que_decide_si_vives",
+    "127_horas_atrapado_en_una_grieta_del_desierto_sin_agua_con_el_brazo_aplastado_por_una_roca_de_360_kilos"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -197,6 +200,13 @@
       "wikiTitleEs": "Respuesta_al_shock_por_frío",
       "titleSeed": "Si caes en agua helada no mueres de frío al principio: la regla 1-10-1 que decide si vives",
       "usedAt": "2026-12-06T15:12:25.790Z"
+    },
+    {
+      "id": "aron-ralston-127-horas-canon",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Aron_Ralston",
+      "titleSeed": "127 horas atrapado en una grieta del desierto sin agua con el brazo aplastado por una roca de 360 kilos",
+      "usedAt": "2026-12-06T21:16:32.622Z"
     }
   ]
 }
