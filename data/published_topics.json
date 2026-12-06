@@ -16,7 +16,8 @@
     "virus-rabia-protocolo-milwaukee",
     "anna-bagenholm-13-grados-bajo-hielo",
     "medusa-irukandji-veneno",
-    "phineas-gage-barra-hierro-cerebro"
+    "phineas-gage-barra-hierro-cerebro",
+    "shock-agua-helada-regla-1-10-1"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -45,7 +46,9 @@
     "anna_bagenholm",
     "sindrome_de_irukandji",
     "irukandji_syndrome",
-    "phineas_gage"
+    "phineas_gage",
+    "respuesta_al_shock_por_frio",
+    "cold_shock_response"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -64,9 +67,10 @@
     "el_virus_con_99_9_de_letalidad_que_hace_la_rabia_en_tu_sistema_nervioso_dia_por_dia",
     "su_corazon_estuvo_detenido_3_horas_y_su_cuerpo_bajo_a_13_7_c_bajo_un_rio_congelado_y_desperto_sin_dano_cerebral",
     "mide_1_centimetro_pero_su_roce_provoca_una_tormenta_de_adrenalina_mortal_en_20_minutos_irukandji",
-    "una_explosion_disparo_una_barra_de_hierro_de_6_kilos_a_traves_de_su_craneo_y_salio_caminando_y_hablando"
+    "una_explosion_disparo_una_barra_de_hierro_de_6_kilos_a_traves_de_su_craneo_y_salio_caminando_y_hablando",
+    "si_caes_en_agua_helada_no_mueres_de_frio_al_principio_la_regla_1_10_1_que_decide_si_vives"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -186,6 +190,13 @@
       "wikiTitleEs": "Phineas_Gage",
       "titleSeed": "Una explosión disparó una barra de hierro de 6 kilos a través de su cráneo y salió caminando y hablando",
       "usedAt": "2026-12-05T21:16:29.885Z"
+    },
+    {
+      "id": "shock-agua-helada-regla-1-10-1",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Respuesta_al_shock_por_frío",
+      "titleSeed": "Si caes en agua helada no mueres de frío al principio: la regla 1-10-1 que decide si vives",
+      "usedAt": "2026-12-06T15:12:25.790Z"
     }
   ]
 }

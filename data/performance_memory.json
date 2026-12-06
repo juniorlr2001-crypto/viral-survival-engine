@@ -1,18 +1,42 @@
 {
-  "updatedAt": "2026-12-05T21:16:42.925Z",
+  "updatedAt": "2026-12-06T15:12:39.134Z",
   "channelSubscribers": 15,
   "liveVideos": [
+    {
+      "videoId": "ViNx-G4PbBw",
+      "title": "Una barra de 6 kilos le atravesó el cerebro y sobrevivió #Shorts",
+      "publishedAt": "2026-12-05T21:17:16Z",
+      "durationSec": 33,
+      "isShort": true,
+      "views": 1000,
+      "likes": 5,
+      "comments": 1,
+      "likeRate": 0.005,
+      "compositeScore": 1644.5
+    },
+    {
+      "videoId": "lL90o-amHM4",
+      "title": "El error de 1848 que reveló el secreto del cerebro humano",
+      "publishedAt": "2026-12-05T21:17:03Z",
+      "durationSec": 417,
+      "isShort": false,
+      "views": 22,
+      "likes": 1,
+      "comments": 1,
+      "likeRate": 0.0455,
+      "compositeScore": 108.7
+    },
     {
       "videoId": "6aSzB4NGQbM",
       "title": "El roce de 1 cm que inunda tus pulmones de adrenalina #Shorts",
       "publishedAt": "2026-12-05T15:21:59Z",
       "durationSec": 25,
       "isShort": true,
-      "views": 14,
+      "views": 59,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 69.2
+      "compositeScore": 144
     },
     {
       "videoId": "pS_L0FwLnXI",
@@ -36,7 +60,9 @@
       "likes": 1,
       "comments": 1,
       "likeRate": 0.0625,
-      "compositeScore": 60.8
+      "impressions": 408,
+      "impressionClickThroughRate": 0.0196078431372549,
+      "compositeScore": 39.5
     },
     {
       "videoId": "3TvDwfrDgrA",
@@ -44,11 +70,13 @@
       "publishedAt": "2026-12-04T21:17:42Z",
       "durationSec": 29,
       "isShort": true,
-      "views": 842,
-      "likes": 9,
+      "views": 991,
+      "likes": 11,
       "comments": 1,
-      "likeRate": 0.0107,
-      "compositeScore": 1251
+      "likeRate": 0.0111,
+      "impressions": 6,
+      "impressionClickThroughRate": 0,
+      "compositeScore": 1472
     },
     {
       "videoId": "7nTEomVymzM",
@@ -68,11 +96,13 @@
       "publishedAt": "2026-12-04T15:12:25Z",
       "durationSec": 24,
       "isShort": true,
-      "views": 1019,
-      "likes": 7,
+      "views": 1073,
+      "likes": 8,
       "comments": 1,
-      "likeRate": 0.0069,
-      "compositeScore": 1356
+      "likeRate": 0.0075,
+      "impressions": 28,
+      "impressionClickThroughRate": 0.03571428571428571,
+      "compositeScore": 1446
     },
     {
       "videoId": "OWofsvpjvjQ",
@@ -80,15 +110,15 @@
       "publishedAt": "2026-12-03T21:13:13Z",
       "durationSec": 315,
       "isShort": false,
-      "views": 3,
+      "views": 5,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
       "averageViewDurationSec": 72,
       "averageViewPercentage": 23.17,
-      "impressions": 136,
-      "impressionClickThroughRate": 0.014705882352941176,
-      "compositeScore": 7.4
+      "impressions": 138,
+      "impressionClickThroughRate": 0.014492753623188406,
+      "compositeScore": 12.3
     },
     {
       "videoId": "LLv0EXsrpdo",
@@ -96,15 +126,15 @@
       "publishedAt": "2026-12-03T21:12:47Z",
       "durationSec": 29,
       "isShort": true,
-      "views": 1189,
+      "views": 1191,
       "likes": 6,
       "comments": 1,
       "likeRate": 0.005,
       "averageViewDurationSec": 13,
       "averageViewPercentage": 49.37,
-      "impressions": 4,
+      "impressions": 13,
       "impressionClickThroughRate": 0,
-      "compositeScore": 735.6
+      "compositeScore": 736.6
     },
     {
       "videoId": "bKQ_6nwfD5o",
@@ -118,6 +148,8 @@
       "likeRate": 0.0021,
       "averageViewDurationSec": 15,
       "averageViewPercentage": 63.73,
+      "impressions": 4,
+      "impressionClickThroughRate": 0,
       "compositeScore": 384.9
     },
     {
@@ -132,8 +164,8 @@
       "likeRate": 0,
       "averageViewDurationSec": 69,
       "averageViewPercentage": 22.53,
-      "impressions": 573,
-      "impressionClickThroughRate": 0.013961605584642234,
+      "impressions": 574,
+      "impressionClickThroughRate": 0.013937282229965157,
       "compositeScore": 27.2
     },
     {
@@ -142,15 +174,15 @@
       "publishedAt": "2026-12-02T21:15:17Z",
       "durationSec": 385,
       "isShort": false,
-      "views": 43,
+      "views": 44,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
       "averageViewDurationSec": 123,
       "averageViewPercentage": 31.980000000000004,
-      "impressions": 1473,
-      "impressionClickThroughRate": 0.01697216564833673,
-      "compositeScore": 83.2
+      "impressions": 2739,
+      "impressionClickThroughRate": 0.018985031033223805,
+      "compositeScore": 83.9
     },
     {
       "videoId": "8l5-5CKr1F0",
@@ -158,15 +190,15 @@
       "publishedAt": "2026-12-02T21:15:09Z",
       "durationSec": 21,
       "isShort": true,
-      "views": 1231,
+      "views": 1209,
       "likes": 13,
       "comments": 1,
-      "likeRate": 0.0106,
+      "likeRate": 0.0108,
       "averageViewDurationSec": 22,
-      "averageViewPercentage": 107.08,
-      "impressions": 4,
-      "impressionClickThroughRate": 0.25,
-      "compositeScore": 1910.3
+      "averageViewPercentage": 107.48,
+      "impressions": 10,
+      "impressionClickThroughRate": 0.2,
+      "compositeScore": 1893.8
     },
     {
       "videoId": "ghqiN2-Sb8E",
@@ -174,15 +206,15 @@
       "publishedAt": "2026-12-02T15:16:14Z",
       "durationSec": 604,
       "isShort": false,
-      "views": 14,
+      "views": 15,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
       "averageViewDurationSec": 110,
       "averageViewPercentage": 18.24,
-      "impressions": 752,
-      "impressionClickThroughRate": 0.010638297872340425,
-      "compositeScore": 34.6
+      "impressions": 1304,
+      "impressionClickThroughRate": 0.010736196319018405,
+      "compositeScore": 37.1
     },
     {
       "videoId": "X1F7LL1_KcE",
@@ -190,15 +222,15 @@
       "publishedAt": "2026-12-02T15:16:08Z",
       "durationSec": 29,
       "isShort": true,
-      "views": 126,
+      "views": 125,
       "likes": 10,
       "comments": 1,
-      "likeRate": 0.0794,
+      "likeRate": 0.08,
       "averageViewDurationSec": 19,
-      "averageViewPercentage": 66.13,
-      "impressions": 2,
+      "averageViewPercentage": 67.19,
+      "impressions": 5,
       "impressionClickThroughRate": 0,
-      "compositeScore": 316.6
+      "compositeScore": 319.2
     },
     {
       "videoId": "JLmYZbkiuMk",
@@ -212,8 +244,8 @@
       "likeRate": 0.0016,
       "averageViewDurationSec": 12,
       "averageViewPercentage": 56.76,
-      "impressions": 8,
-      "impressionClickThroughRate": 0.125,
+      "impressions": 13,
+      "impressionClickThroughRate": 0.07692307692307693,
       "compositeScore": 433.1
     },
     {
@@ -228,8 +260,8 @@
       "likeRate": 0,
       "averageViewDurationSec": 34,
       "averageViewPercentage": 13.930000000000001,
-      "impressions": 758,
-      "impressionClickThroughRate": 0.009234828496042216,
+      "impressions": 853,
+      "impressionClickThroughRate": 0.009378663540445486,
       "compositeScore": 12.3
     },
     {
@@ -238,15 +270,15 @@
       "publishedAt": "2026-12-01T16:31:49Z",
       "durationSec": 23,
       "isShort": true,
-      "views": 1138,
+      "views": 1137,
       "likes": 13,
       "comments": 1,
       "likeRate": 0.0114,
       "averageViewDurationSec": 17,
       "averageViewPercentage": 77.73,
-      "impressions": 47,
+      "impressions": 61,
       "impressionClickThroughRate": 0,
-      "compositeScore": 1314.4
+      "compositeScore": 1313.6
     },
     {
       "videoId": "kwfEFDor_M4",
@@ -260,8 +292,8 @@
       "likeRate": 0,
       "averageViewDurationSec": 127,
       "averageViewPercentage": 40.59,
-      "impressions": 939,
-      "impressionClickThroughRate": 0.010649627263045794,
+      "impressions": 1200,
+      "impressionClickThroughRate": 0.013333333333333334,
       "compositeScore": 80
     },
     {
@@ -276,7 +308,7 @@
       "likeRate": 0.0098,
       "averageViewDurationSec": 9,
       "averageViewPercentage": 68.32,
-      "impressions": 18,
+      "impressions": 26,
       "impressionClickThroughRate": 0,
       "compositeScore": 1193.6
     },
@@ -292,8 +324,8 @@
       "likeRate": 0.1818,
       "averageViewDurationSec": 52,
       "averageViewPercentage": 14.360000000000001,
-      "impressions": 732,
-      "impressionClickThroughRate": 0.01092896174863388,
+      "impressions": 787,
+      "impressionClickThroughRate": 0.010165184243964422,
       "compositeScore": 27.2
     },
     {
@@ -308,8 +340,8 @@
       "likeRate": 0,
       "averageViewDurationSec": 96,
       "averageViewPercentage": 33.38,
-      "impressions": 660,
-      "impressionClickThroughRate": 0.006060606060606061,
+      "impressions": 767,
+      "impressionClickThroughRate": 0.007822685788787483,
       "compositeScore": 24.7
     },
     {
@@ -324,8 +356,8 @@
       "likeRate": 0,
       "averageViewDurationSec": 15,
       "averageViewPercentage": 67.81,
-      "impressions": 37,
-      "impressionClickThroughRate": 0.05405405405405406,
+      "impressions": 41,
+      "impressionClickThroughRate": 0.04878048780487805,
       "compositeScore": 41.8
     },
     {
@@ -340,8 +372,8 @@
       "likeRate": 0,
       "averageViewDurationSec": 141,
       "averageViewPercentage": 19.65,
-      "impressions": 520,
-      "impressionClickThroughRate": 0.0038461538461538464,
+      "impressions": 537,
+      "impressionClickThroughRate": 0.0037243947858473,
       "compositeScore": 9.9
     },
     {
@@ -356,7 +388,7 @@
       "likeRate": 0.0107,
       "averageViewDurationSec": 13,
       "averageViewPercentage": 62.05,
-      "impressions": 12,
+      "impressions": 21,
       "impressionClickThroughRate": 0,
       "compositeScore": 1099.5
     },
@@ -372,8 +404,8 @@
       "likeRate": 0,
       "averageViewDurationSec": 167,
       "averageViewPercentage": 28.449999999999996,
-      "impressions": 410,
-      "impressionClickThroughRate": 0.012195121951219513,
+      "impressions": 411,
+      "impressionClickThroughRate": 0.012165450121654502,
       "compositeScore": 19.8
     },
     {
@@ -388,7 +420,7 @@
       "likeRate": 0.0093,
       "averageViewDurationSec": 15,
       "averageViewPercentage": 75.32,
-      "impressions": 87,
+      "impressions": 97,
       "impressionClickThroughRate": 0,
       "compositeScore": 1205.1
     },
@@ -404,8 +436,8 @@
       "likeRate": 0,
       "averageViewDurationSec": 83,
       "averageViewPercentage": 14.59,
-      "impressions": 579,
-      "impressionClickThroughRate": 0.0034542314335060447,
+      "impressions": 580,
+      "impressionClickThroughRate": 0.0034482758620689655,
       "compositeScore": 9.9
     },
     {
@@ -420,7 +452,7 @@
       "likeRate": 0.0198,
       "averageViewDurationSec": 26,
       "averageViewPercentage": 55.76,
-      "impressions": 19,
+      "impressions": 21,
       "impressionClickThroughRate": 0,
       "compositeScore": 1109.1
     },
@@ -436,7 +468,7 @@
       "likeRate": 0.0066,
       "averageViewDurationSec": 27,
       "averageViewPercentage": 94.24,
-      "impressions": 20,
+      "impressions": 24,
       "impressionClickThroughRate": 0,
       "compositeScore": 3958.1
     },
@@ -452,8 +484,8 @@
       "likeRate": 0.02,
       "averageViewDurationSec": 142,
       "averageViewPercentage": 23.95,
-      "impressions": 673,
-      "impressionClickThroughRate": 0.03268945022288262,
+      "impressions": 699,
+      "impressionClickThroughRate": 0.031473533619456366,
       "compositeScore": 50
     },
     {
@@ -468,8 +500,8 @@
       "likeRate": 0,
       "averageViewDurationSec": 160,
       "averageViewPercentage": 27.85,
-      "impressions": 452,
-      "impressionClickThroughRate": 0.022123893805309734,
+      "impressions": 487,
+      "impressionClickThroughRate": 0.02053388090349076,
       "compositeScore": 39.5
     },
     {
@@ -484,7 +516,7 @@
       "likeRate": 0.0102,
       "averageViewDurationSec": 15,
       "averageViewPercentage": 49.78,
-      "impressions": 59,
+      "impressions": 66,
       "impressionClickThroughRate": 0,
       "compositeScore": 952.8
     }
@@ -516,7 +548,7 @@
       "rewardScore": 1363.5,
       "docuRetentionPct": 28.449999999999996,
       "shortRetentionPct": 75.32,
-      "docuCtr": 0.012195121951219513,
+      "docuCtr": 0.012165450121654502,
       "shortCtr": 0
     },
     {
@@ -545,7 +577,7 @@
       "rewardScore": 1178.7,
       "docuRetentionPct": 19.65,
       "shortRetentionPct": 62.05,
-      "docuCtr": 0.0038461538461538464,
+      "docuCtr": 0.0037243947858473,
       "shortCtr": 0
     },
     {
@@ -574,8 +606,8 @@
       "rewardScore": 239.4,
       "docuRetentionPct": 33.38,
       "shortRetentionPct": 67.81,
-      "docuCtr": 0.006060606060606061,
-      "shortCtr": 0.05405405405405406
+      "docuCtr": 0.007822685788787483,
+      "shortCtr": 0.04878048780487805
     },
     {
       "slug": "auto-hundiendo-45-segundos-2026-11-30",
@@ -603,7 +635,7 @@
       "rewardScore": 1411.2,
       "docuRetentionPct": 14.360000000000001,
       "shortRetentionPct": 68.32,
-      "docuCtr": 0.01092896174863388,
+      "docuCtr": 0.010165184243964422,
       "shortCtr": 0
     },
     {
@@ -627,10 +659,10 @@
       "createdAt": "2026-12-01T16:31:28.708Z",
       "docuViews": 38,
       "docuLikes": 0,
-      "shortViews": 1138,
+      "shortViews": 1137,
       "shortLikes": 13,
-      "rewardScore": 1954.4,
-      "docuCtr": 0.010649627263045794,
+      "rewardScore": 1953.6,
+      "docuCtr": 0.013333333333333334,
       "shortCtr": 0,
       "docuRetentionPct": 40.59,
       "shortRetentionPct": 77.73
@@ -659,8 +691,8 @@
       "shortViews": 642,
       "shortLikes": 1,
       "rewardScore": 531.5,
-      "docuCtr": 0.009234828496042216,
-      "shortCtr": 0.125,
+      "docuCtr": 0.009378663540445486,
+      "shortCtr": 0.07692307692307693,
       "docuRetentionPct": 13.930000000000001,
       "shortRetentionPct": 56.76
     },
@@ -683,15 +715,15 @@
       "documentaryVideoId": "ghqiN2-Sb8E",
       "shortVideoId": "X1F7LL1_KcE",
       "createdAt": "2026-12-02T15:15:56.096Z",
-      "docuViews": 14,
+      "docuViews": 15,
       "docuLikes": 0,
-      "shortViews": 126,
+      "shortViews": 125,
       "shortLikes": 10,
-      "rewardScore": 593.4,
-      "docuCtr": 0.010638297872340425,
+      "rewardScore": 616,
+      "docuCtr": 0.010736196319018405,
       "shortCtr": 0,
       "docuRetentionPct": 18.24,
-      "shortRetentionPct": 66.13
+      "shortRetentionPct": 67.19
     },
     {
       "slug": "harrison-okene-60-horas-bajo-mar-2026-12-02",
@@ -712,15 +744,15 @@
       "documentaryVideoId": "vUaFMQYxBwU",
       "shortVideoId": "8l5-5CKr1F0",
       "createdAt": "2026-12-02T21:14:50.738Z",
-      "docuViews": 43,
+      "docuViews": 44,
       "docuLikes": 0,
-      "shortViews": 1231,
+      "shortViews": 1209,
       "shortLikes": 13,
-      "rewardScore": 2575.9,
-      "docuCtr": 0.01697216564833673,
-      "shortCtr": 0.25,
+      "rewardScore": 2565,
+      "docuCtr": 0.018985031033223805,
+      "shortCtr": 0.2,
       "docuRetentionPct": 31.980000000000004,
-      "shortRetentionPct": 107.08
+      "shortRetentionPct": 107.48
     },
     {
       "slug": "descompresion-avion-10000-metros-2026-12-03",
@@ -746,9 +778,10 @@
       "shortViews": 483,
       "shortLikes": 1,
       "rewardScore": 602.5,
-      "docuCtr": 0.013961605584642234,
+      "docuCtr": 0.013937282229965157,
       "docuRetentionPct": 22.53,
-      "shortRetentionPct": 63.73
+      "shortRetentionPct": 63.73,
+      "shortCtr": 0
     },
     {
       "slug": "vesna-vulovic-caida-10160-metros-2026-12-03",
@@ -769,12 +802,12 @@
       "documentaryVideoId": "OWofsvpjvjQ",
       "shortVideoId": "LLv0EXsrpdo",
       "createdAt": "2026-12-03T21:12:25.116Z",
-      "docuViews": 3,
+      "docuViews": 5,
       "docuLikes": 0,
-      "shortViews": 1189,
+      "shortViews": 1191,
       "shortLikes": 6,
-      "rewardScore": 794.8,
-      "docuCtr": 0.014705882352941176,
+      "rewardScore": 835,
+      "docuCtr": 0.014492753623188406,
       "shortCtr": 0,
       "docuRetentionPct": 23.17,
       "shortRetentionPct": 49.37
@@ -800,9 +833,10 @@
       "createdAt": "2026-12-04T15:12:07.622Z",
       "docuViews": 0,
       "docuLikes": 0,
-      "shortViews": 1019,
-      "shortLikes": 7,
-      "rewardScore": 1356
+      "shortViews": 1073,
+      "shortLikes": 8,
+      "rewardScore": 1446,
+      "shortCtr": 0.03571428571428571
     },
     {
       "slug": "anna-bagenholm-13-grados-bajo-hielo-2026-12-04",
@@ -825,9 +859,11 @@
       "createdAt": "2026-12-04T21:17:24.646Z",
       "docuViews": 16,
       "docuLikes": 1,
-      "shortViews": 842,
-      "shortLikes": 9,
-      "rewardScore": 1737.4
+      "shortViews": 991,
+      "shortLikes": 11,
+      "rewardScore": 1788,
+      "docuCtr": 0.0196078431372549,
+      "shortCtr": 0
     },
     {
       "slug": "medusa-irukandji-veneno-2026-12-05",
@@ -850,9 +886,9 @@
       "createdAt": "2026-12-05T15:20:57.263Z",
       "docuViews": 0,
       "docuLikes": 0,
-      "shortViews": 14,
+      "shortViews": 59,
       "shortLikes": 0,
-      "rewardScore": 69.2
+      "rewardScore": 144
     },
     {
       "slug": "phineas-gage-barra-hierro-cerebro-2026-12-05",
@@ -872,73 +908,35 @@
       "shortDurationSec": 32.8,
       "documentaryVideoId": "lL90o-amHM4",
       "shortVideoId": "ViNx-G4PbBw",
-      "createdAt": "2026-12-05T21:16:42.924Z"
+      "createdAt": "2026-12-05T21:16:42.924Z",
+      "docuViews": 22,
+      "docuLikes": 1,
+      "shortViews": 1000,
+      "shortLikes": 5,
+      "rewardScore": 2514.1
+    },
+    {
+      "slug": "shock-agua-helada-regla-1-10-1-2026-12-06",
+      "topicId": "shock-agua-helada-regla-1-10-1",
+      "category": "fisica_supervivencia",
+      "narrativeArchetype": "myth_vs_physics",
+      "thumbnailArchetype": "editorial_right",
+      "accentPalette": "electric_gold",
+      "narratorVoice": "Charon",
+      "musicVariant": "abyssal_pressure",
+      "shortCaptionTheme": "gold_impact",
+      "youtubeTitle": "Caer en agua helada no te mata de frío pero sí esto",
+      "shortTitle": "El instinto que te mata al caer en agua helada #Shorts",
+      "thumbnailHeadline": "NO NADES ASÍ",
+      "thumbnailStatBadge": "-1°C AGUA",
+      "shortWordCount": 60,
+      "shortDurationSec": 26.2,
+      "documentaryVideoId": "HCjp11HkXps",
+      "shortVideoId": "2JUpTEpj-Xw",
+      "createdAt": "2026-12-06T15:12:39.134Z"
     }
   ],
   "recentStockVideoIds": [
-    "pixabay:81025",
-    "pexels:38736672",
-    "pixabay:285789",
-    "pexels:8471214",
-    "pixabay:182112",
-    "pixabay:85006",
-    "pixabay:346236",
-    "pexels:8471399",
-    "pexels:29771076",
-    "pixabay:57692",
-    "pixabay:112235",
-    "pixabay:112258",
-    "pixabay:35075",
-    "pexels:5087427",
-    "pixabay:4058",
-    "pexels:3752421",
-    "pixabay:37422",
-    "pexels:6290542",
-    "pexels:40058428",
-    "pexels:8530024",
-    "pexels:7297875",
-    "pixabay:84373",
-    "pexels:36408448",
-    "pixabay:382554",
-    "pixabay:4041",
-    "pexels:31767911",
-    "pexels:7579340",
-    "pexels:30838960",
-    "pixabay:4061",
-    "pexels:34734473",
-    "pexels:7298013",
-    "pixabay:9854",
-    "pixabay:17013",
-    "pexels:29184317",
-    "pexels:7901187",
-    "pexels:34187528",
-    "pexels:5867213",
-    "pexels:8460237",
-    "pixabay:12221",
-    "pexels:4519310",
-    "pixabay:145344",
-    "pexels:34775772",
-    "pexels:5724101",
-    "pexels:10642945",
-    "pexels:39241228",
-    "pixabay:359787",
-    "pexels:6130125",
-    "pexels:8392566",
-    "pexels:8520531",
-    "pexels:6754820",
-    "pexels:40162181",
-    "pexels:31782973",
-    "pixabay:119850",
-    "pexels:34599516",
-    "pexels:6130556",
-    "pixabay:278967",
-    "pixabay:101431",
-    "pexels:7585115",
-    "pixabay:54825",
-    "pexels:8311305",
-    "pixabay:304948",
-    "pexels:13212669",
-    "pexels:29527767",
     "pixabay:143567",
     "pexels:37113120",
     "pexels:6067663",
@@ -1135,10 +1133,72 @@
     "pexels:35368467",
     "pixabay:307057",
     "pexels:18333010",
-    "pexels:6176550"
+    "pexels:6176550",
+    "pexels:36352970",
+    "pixabay:381573",
+    "pexels:8823141",
+    "pexels:34435555",
+    "pixabay:12220",
+    "pexels:38579846",
+    "pixabay:7951",
+    "pixabay:110984",
+    "pixabay:270132",
+    "pixabay:44796",
+    "pexels:855765",
+    "pixabay:189681",
+    "pixabay:385816",
+    "pexels:16943480",
+    "pexels:4384187",
+    "pixabay:4170",
+    "pexels:34913011",
+    "pixabay:37946",
+    "pixabay:6966",
+    "pixabay:328411",
+    "pexels:10187862",
+    "pexels:35516561",
+    "pixabay:118021",
+    "pixabay:3995",
+    "pixabay:37712",
+    "pexels:8375431",
+    "pixabay:54033",
+    "pixabay:85063",
+    "pixabay:6594",
+    "pexels:28561594",
+    "pixabay:112740",
+    "pixabay:8562",
+    "pexels:3770191",
+    "pixabay:110975",
+    "pixabay:244839",
+    "pexels:36388060",
+    "pexels:6152616",
+    "pexels:16693722",
+    "pexels:8944327",
+    "pixabay:23124",
+    "pixabay:140538",
+    "pexels:4131831",
+    "pexels:6539510",
+    "pexels:30261919",
+    "pexels:6340277",
+    "pixabay:347309",
+    "pexels:36560908",
+    "pixabay:3848",
+    "pixabay:354820",
+    "pexels:36279005",
+    "pixabay:22034",
+    "pixabay:10350",
+    "pixabay:6840",
+    "pixabay:385369",
+    "pixabay:288259",
+    "pixabay:340000",
+    "pexels:1849430",
+    "pixabay:4167",
+    "pixabay:49815",
+    "pixabay:254639",
+    "pixabay:98975",
+    "pixabay:94744",
+    "pexels:29541482"
   ],
   "recentStatBadges": [
-    "50G IMPACTO",
     "9 ATM A 1",
     "46.2 G",
     "400 KG",
@@ -1151,6 +1211,7 @@
     "99.9% LETAL",
     "3 HORAS",
     "190 BPM",
-    "1.1M HIERRO"
+    "1.1M HIERRO",
+    "-1°C AGUA"
   ]
 }
