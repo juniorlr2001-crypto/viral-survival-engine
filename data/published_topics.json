@@ -20,7 +20,8 @@
     "shock-agua-helada-regla-1-10-1",
     "aron-ralston-127-horas-canon",
     "arenas-movedizas-vacio-succion",
-    "mauro-prosperi-9-dias-sahara"
+    "mauro-prosperi-9-dias-sahara",
+    "tormenta-electrica-corriente-tierra"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -55,7 +56,9 @@
     "aron_ralston",
     "arena_movediza",
     "quicksand",
-    "mauro_prosperi"
+    "mauro_prosperi",
+    "rayo",
+    "lightning_injury"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -78,9 +81,10 @@
     "si_caes_en_agua_helada_no_mueres_de_frio_al_principio_la_regla_1_10_1_que_decide_si_vives",
     "127_horas_atrapado_en_una_grieta_del_desierto_sin_agua_con_el_brazo_aplastado_por_una_roca_de_360_kilos",
     "sacar_una_pierna_de_arenas_movedizas_requiere_la_fuerza_para_levantar_un_auto_como_salir_en_60_segundos",
-    "perdido_9_dias_en_el_sahara_a_48_c_sin_agua_perdio_18_kilos_y_camino_290_kilometros_hasta_argelia"
+    "perdido_9_dias_en_el_sahara_a_48_c_sin_agua_perdio_18_kilos_y_camino_290_kilometros_hasta_argelia",
+    "acostarte_en_el_suelo_durante_una_tormenta_electrica_puede_matarte_la_fisica_del_voltaje_de_paso"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -228,6 +232,13 @@
       "wikiTitleEs": "Mauro_Prosperi",
       "titleSeed": "Perdido 9 días en el Sahara a 48°C sin agua: perdió 18 kilos y caminó 290 kilómetros hasta Argelia",
       "usedAt": "2026-12-07T21:17:40.281Z"
+    },
+    {
+      "id": "tormenta-electrica-corriente-tierra",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Rayo",
+      "titleSeed": "Acostarte en el suelo durante una tormenta eléctrica puede matarte: la física del voltaje de paso",
+      "usedAt": "2026-12-08T15:28:42.707Z"
     }
   ]
 }
