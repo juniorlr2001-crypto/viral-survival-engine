@@ -24,7 +24,8 @@
     "tormenta-electrica-corriente-tierra",
     "lincoln-hall-abandonado-everest-8700m",
     "hiperventilacion-apnea-oscura",
-    "juliane-koepcke-caida-selva"
+    "juliane-koepcke-caida-selva",
+    "efecto-fuego-flashover"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -66,7 +67,8 @@
     "lincoln_hall_climber",
     "apnea_medicina",
     "shallow_water_blackout",
-    "juliane_koepcke"
+    "juliane_koepcke",
+    "flashover"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -93,9 +95,10 @@
     "acostarte_en_el_suelo_durante_una_tormenta_electrica_puede_matarte_la_fisica_del_voltaje_de_paso",
     "lo_declararon_muerto_a_8_700_metros_en_el_everest_y_a_la_manana_siguiente_lo_encontraron_sentado_vivo_al_borde_del_abismo",
     "el_error_de_los_30_segundos_por_que_hiperventilar_antes_de_bucear_te_mata",
-    "sobrevivirias_a_una_caida_libre_de_3_kilometros_directo_sobre_la_selva_amazonica"
+    "sobrevivirias_a_una_caida_libre_de_3_kilometros_directo_sobre_la_selva_amazonica",
+    "tienes_3_minutos_el_fenomeno_fisico_que_convierte_una_habitacion_en_un_horno"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -271,6 +274,13 @@
       "wikiTitleEs": "Juliane_Koepcke",
       "titleSeed": "¿Sobrevivirías a una caída libre de 3 kilómetros directo sobre la selva amazónica?",
       "usedAt": "2026-12-09T21:15:59.725Z"
+    },
+    {
+      "id": "efecto-fuego-flashover",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Flashover",
+      "titleSeed": "Tienes 3 minutos: El fenómeno físico que convierte una habitación en un horno",
+      "usedAt": "2026-12-10T21:10:30.343Z"
     }
   ]
 }
