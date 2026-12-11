@@ -25,7 +25,8 @@
     "lincoln-hall-abandonado-everest-8700m",
     "hiperventilacion-apnea-oscura",
     "juliane-koepcke-caida-selva",
-    "efecto-fuego-flashover"
+    "efecto-fuego-flashover",
+    "julian-scheer-acelerador-electrones"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -68,7 +69,9 @@
     "apnea_medicina",
     "shallow_water_blackout",
     "juliane_koepcke",
-    "flashover"
+    "flashover",
+    "electron_beam_processing",
+    "harold_agnew"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -96,9 +99,10 @@
     "lo_declararon_muerto_a_8_700_metros_en_el_everest_y_a_la_manana_siguiente_lo_encontraron_sentado_vivo_al_borde_del_abismo",
     "el_error_de_los_30_segundos_por_que_hiperventilar_antes_de_bucear_te_mata",
     "sobrevivirias_a_una_caida_libre_de_3_kilometros_directo_sobre_la_selva_amazonica",
-    "tienes_3_minutos_el_fenomeno_fisico_que_convierte_una_habitacion_en_un_horno"
+    "tienes_3_minutos_el_fenomeno_fisico_que_convierte_una_habitacion_en_un_horno",
+    "metes_tu_mano_dentro_de_un_acelerador_de_electrones_que_destruye_tus_celulas_en_milisegundos"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -281,6 +285,13 @@
       "wikiTitleEs": "Flashover",
       "titleSeed": "Tienes 3 minutos: El fenómeno físico que convierte una habitación en un horno",
       "usedAt": "2026-12-10T21:10:30.343Z"
+    },
+    {
+      "id": "julian-scheer-acelerador-electrones",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Electron_beam_processing",
+      "titleSeed": "Metes tu mano dentro de un acelerador de electrones: ¿Qué destruye tus células en milisegundos?",
+      "usedAt": "2026-12-11T15:14:23.620Z"
     }
   ]
 }
