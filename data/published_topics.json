@@ -28,7 +28,8 @@
     "efecto-fuego-flashover",
     "julian-scheer-acelerador-electrones",
     "envenenamiento-tetrodotoxina",
-    "mauro-morandi-volcan-stromboli"
+    "mauro-morandi-volcan-stromboli",
+    "golpe-calor-termoregulacion"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -76,7 +77,9 @@
     "harold_agnew",
     "tetrodotoxina",
     "tetrodotoxin",
-    "stromboli"
+    "stromboli",
+    "golpe_de_calor",
+    "heat_stroke"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -107,9 +110,10 @@
     "tienes_3_minutos_el_fenomeno_fisico_que_convierte_una_habitacion_en_un_horno",
     "metes_tu_mano_dentro_de_un_acelerador_de_electrones_que_destruye_tus_celulas_en_milisegundos",
     "tu_cuerpo_a_0_de_movimiento_la_ciencia_detras_del_veneno_del_pez_globo",
-    "atrapado_bajo_una_lluvia_de_bombas_de_lava_el_refugio_milagroso_que_desafio_la_termodinamica"
+    "atrapado_bajo_una_lluvia_de_bombas_de_lava_el_refugio_milagroso_que_desafio_la_termodinamica",
+    "el_punto_critico_por_que_tu_cuerpo_se_cocina_a_42_grados_internos"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -313,6 +317,13 @@
       "wikiTitleEs": "Stromboli",
       "titleSeed": "Atrapado bajo una lluvia de bombas de lava: El refugio milagroso que desafió la termodinámica",
       "usedAt": "2026-12-12T15:18:34.718Z"
+    },
+    {
+      "id": "golpe-calor-termoregulacion",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Golpe_de_calor",
+      "titleSeed": "El punto crítico: Por qué tu cuerpo se cocina a 42 grados internos",
+      "usedAt": "2026-12-12T21:14:35.949Z"
     }
   ]
 }
