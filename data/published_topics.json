@@ -27,7 +27,8 @@
     "juliane-koepcke-caida-selva",
     "efecto-fuego-flashover",
     "julian-scheer-acelerador-electrones",
-    "envenenamiento-tetrodotoxina"
+    "envenenamiento-tetrodotoxina",
+    "mauro-morandi-volcan-stromboli"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -74,7 +75,8 @@
     "electron_beam_processing",
     "harold_agnew",
     "tetrodotoxina",
-    "tetrodotoxin"
+    "tetrodotoxin",
+    "stromboli"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -104,9 +106,10 @@
     "sobrevivirias_a_una_caida_libre_de_3_kilometros_directo_sobre_la_selva_amazonica",
     "tienes_3_minutos_el_fenomeno_fisico_que_convierte_una_habitacion_en_un_horno",
     "metes_tu_mano_dentro_de_un_acelerador_de_electrones_que_destruye_tus_celulas_en_milisegundos",
-    "tu_cuerpo_a_0_de_movimiento_la_ciencia_detras_del_veneno_del_pez_globo"
+    "tu_cuerpo_a_0_de_movimiento_la_ciencia_detras_del_veneno_del_pez_globo",
+    "atrapado_bajo_una_lluvia_de_bombas_de_lava_el_refugio_milagroso_que_desafio_la_termodinamica"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -303,6 +306,13 @@
       "wikiTitleEs": "Tetrodotoxina",
       "titleSeed": "Tu cuerpo a 0% de movimiento: La ciencia detrás del veneno del pez globo",
       "usedAt": "2026-12-11T21:11:05.232Z"
+    },
+    {
+      "id": "mauro-morandi-volcan-stromboli",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Stromboli",
+      "titleSeed": "Atrapado bajo una lluvia de bombas de lava: El refugio milagroso que desafió la termodinámica",
+      "usedAt": "2026-12-12T15:18:34.718Z"
     }
   ]
 }
