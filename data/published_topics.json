@@ -30,7 +30,8 @@
     "envenenamiento-tetrodotoxina",
     "mauro-morandi-volcan-stromboli",
     "golpe-calor-termoregulacion",
-    "joe-simpson-grieta-siula-grande"
+    "joe-simpson-grieta-siula-grande",
+    "lamina-de-hielo-quebradiza"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -82,7 +83,9 @@
     "golpe_de_calor",
     "heat_stroke",
     "joe_simpson_montanero",
-    "joe_simpson_mountaineer"
+    "joe_simpson_mountaineer",
+    "agua_helada",
+    "ice_swimming"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -115,9 +118,10 @@
     "tu_cuerpo_a_0_de_movimiento_la_ciencia_detras_del_veneno_del_pez_globo",
     "atrapado_bajo_una_lluvia_de_bombas_de_lava_el_refugio_milagroso_que_desafio_la_termodinamica",
     "el_punto_critico_por_que_tu_cuerpo_se_cocina_a_42_grados_internos",
-    "caes_a_una_grieta_de_hielo_a_5000_metros_con_la_pierna_rota_como_sales_arrastrandote_del_abismo"
+    "caes_a_una_grieta_de_hielo_a_5000_metros_con_la_pierna_rota_como_sales_arrastrandote_del_abismo",
+    "caiste_bajo_el_hielo_el_error_en_el_segundo_3_que_congela_tu_sangre"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -335,6 +339,13 @@
       "wikiTitleEs": "Joe_Simpson_(montañero)",
       "titleSeed": "Caes a una grieta de hielo a 5000 metros con la pierna rota: ¿Cómo sales arrastrándote del abismo?",
       "usedAt": "2026-12-13T15:19:09.808Z"
+    },
+    {
+      "id": "lamina-de-hielo-quebradiza",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Agua_helada",
+      "titleSeed": "¿Caíste bajo el hielo? El error en el segundo 3 que congela tu sangre",
+      "usedAt": "2026-12-13T21:14:04.344Z"
     }
   ]
 }
