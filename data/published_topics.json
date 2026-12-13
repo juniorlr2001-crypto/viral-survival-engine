@@ -29,7 +29,8 @@
     "julian-scheer-acelerador-electrones",
     "envenenamiento-tetrodotoxina",
     "mauro-morandi-volcan-stromboli",
-    "golpe-calor-termoregulacion"
+    "golpe-calor-termoregulacion",
+    "joe-simpson-grieta-siula-grande"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -79,7 +80,9 @@
     "tetrodotoxin",
     "stromboli",
     "golpe_de_calor",
-    "heat_stroke"
+    "heat_stroke",
+    "joe_simpson_montanero",
+    "joe_simpson_mountaineer"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -111,9 +114,10 @@
     "metes_tu_mano_dentro_de_un_acelerador_de_electrones_que_destruye_tus_celulas_en_milisegundos",
     "tu_cuerpo_a_0_de_movimiento_la_ciencia_detras_del_veneno_del_pez_globo",
     "atrapado_bajo_una_lluvia_de_bombas_de_lava_el_refugio_milagroso_que_desafio_la_termodinamica",
-    "el_punto_critico_por_que_tu_cuerpo_se_cocina_a_42_grados_internos"
+    "el_punto_critico_por_que_tu_cuerpo_se_cocina_a_42_grados_internos",
+    "caes_a_una_grieta_de_hielo_a_5000_metros_con_la_pierna_rota_como_sales_arrastrandote_del_abismo"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -324,6 +328,13 @@
       "wikiTitleEs": "Golpe_de_calor",
       "titleSeed": "El punto crítico: Por qué tu cuerpo se cocina a 42 grados internos",
       "usedAt": "2026-12-12T21:14:35.949Z"
+    },
+    {
+      "id": "joe-simpson-grieta-siula-grande",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Joe_Simpson_(montañero)",
+      "titleSeed": "Caes a una grieta de hielo a 5000 metros con la pierna rota: ¿Cómo sales arrastrándote del abismo?",
+      "usedAt": "2026-12-13T15:19:09.808Z"
     }
   ]
 }
