@@ -32,7 +32,8 @@
     "golpe-calor-termoregulacion",
     "joe-simpson-grieta-siula-grande",
     "lamina-de-hielo-quebradiza",
-    "supervivencia-descenso-libre-vesna-vulovic"
+    "supervivencia-descenso-libre-vesna-vulovic",
+    "envenenamiento-por-monoxido"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -88,7 +89,9 @@
     "agua_helada",
     "ice_swimming",
     "vuelo_367_de_jat",
-    "jat_flight_367"
+    "jat_flight_367",
+    "intoxicacion_por_monoxido_de_carbono",
+    "carbon_monoxide_poisoning"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -123,9 +126,10 @@
     "el_punto_critico_por_que_tu_cuerpo_se_cocina_a_42_grados_internos",
     "caes_a_una_grieta_de_hielo_a_5000_metros_con_la_pierna_rota_como_sales_arrastrandote_del_abismo",
     "caiste_bajo_el_hielo_el_error_en_el_segundo_3_que_congela_tu_sangre",
-    "cae_desde_10_000_metros_como_tu_cuerpo_sobrevive_al_impacto_terminal"
+    "cae_desde_10_000_metros_como_tu_cuerpo_sobrevive_al_impacto_terminal",
+    "estas_durmiendo_y_tu_cerebro_no_nota_este_gas_el_error_invisible_en_casa"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -357,6 +361,13 @@
       "wikiTitleEs": "Vuelo_367_de_JAT",
       "titleSeed": "Cae desde 10,000 metros: ¿Cómo tu cuerpo sobrevive al impacto terminal?",
       "usedAt": "2026-12-14T15:26:43.386Z"
+    },
+    {
+      "id": "envenenamiento-por-monoxido",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Intoxicación_por_monóxido_de_carbono",
+      "titleSeed": "Estás durmiendo y tu cerebro no nota este gas: El error invisible en casa",
+      "usedAt": "2026-12-14T21:12:58.636Z"
     }
   ]
 }
