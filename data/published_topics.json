@@ -33,7 +33,8 @@
     "joe-simpson-grieta-siula-grande",
     "lamina-de-hielo-quebradiza",
     "supervivencia-descenso-libre-vesna-vulovic",
-    "envenenamiento-por-monoxido"
+    "envenenamiento-por-monoxido",
+    "supervivencia-choque-septico-kevin-hines"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -91,7 +92,8 @@
     "vuelo_367_de_jat",
     "jat_flight_367",
     "intoxicacion_por_monoxido_de_carbono",
-    "carbon_monoxide_poisoning"
+    "carbon_monoxide_poisoning",
+    "kevin_hines"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -127,9 +129,10 @@
     "caes_a_una_grieta_de_hielo_a_5000_metros_con_la_pierna_rota_como_sales_arrastrandote_del_abismo",
     "caiste_bajo_el_hielo_el_error_en_el_segundo_3_que_congela_tu_sangre",
     "cae_desde_10_000_metros_como_tu_cuerpo_sobrevive_al_impacto_terminal",
-    "estas_durmiendo_y_tu_cerebro_no_nota_este_gas_el_error_invisible_en_casa"
+    "estas_durmiendo_y_tu_cerebro_no_nota_este_gas_el_error_invisible_en_casa",
+    "saltas_desde_el_golden_gate_por_que_tu_cuerpo_no_se_desintegra_al_impactar"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -368,6 +371,13 @@
       "wikiTitleEs": "Intoxicación_por_monóxido_de_carbono",
       "titleSeed": "Estás durmiendo y tu cerebro no nota este gas: El error invisible en casa",
       "usedAt": "2026-12-14T21:12:58.636Z"
+    },
+    {
+      "id": "supervivencia-choque-septico-kevin-hines",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Kevin_Hines",
+      "titleSeed": "Saltas desde el Golden Gate: ¿Por qué tu cuerpo no se desintegra al impactar?",
+      "usedAt": "2026-12-15T21:19:11.689Z"
     }
   ]
 }
