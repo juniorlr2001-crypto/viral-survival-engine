@@ -35,7 +35,8 @@
     "supervivencia-descenso-libre-vesna-vulovic",
     "envenenamiento-por-monoxido",
     "supervivencia-choque-septico-kevin-hines",
-    "viento-solar-magnetosfera"
+    "viento-solar-magnetosfera",
+    "supervivencia-altitud-juliane-koepcke"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -96,7 +97,9 @@
     "carbon_monoxide_poisoning",
     "kevin_hines",
     "tormenta_geomagnetica",
-    "geomagnetic_storm"
+    "geomagnetic_storm",
+    "vuelo_508_de_lansa",
+    "lansa_flight_508"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -134,9 +137,10 @@
     "cae_desde_10_000_metros_como_tu_cuerpo_sobrevive_al_impacto_terminal",
     "estas_durmiendo_y_tu_cerebro_no_nota_este_gas_el_error_invisible_en_casa",
     "saltas_desde_el_golden_gate_por_que_tu_cuerpo_no_se_desintegra_al_impactar",
-    "que_pasa_si_una_eyeccion_solar_golpea_la_tierra_mientras_manejas"
+    "que_pasa_si_una_eyeccion_solar_golpea_la_tierra_mientras_manejas",
+    "sobrevives_a_la_caida_de_un_avion_que_haces_los_11_dias_siguientes_en_la_selva"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -389,6 +393,13 @@
       "wikiTitleEs": "Tormenta_geomagnética",
       "titleSeed": "¿Qué pasa si una eyección solar golpea la Tierra mientras manejas?",
       "usedAt": "2026-12-16T15:17:08.213Z"
+    },
+    {
+      "id": "supervivencia-altitud-juliane-koepcke",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Vuelo_508_de_LANSA",
+      "titleSeed": "Sobrevives a la caída de un avión: ¿Qué haces los 11 días siguientes en la selva?",
+      "usedAt": "2026-12-16T21:15:27.406Z"
     }
   ]
 }
