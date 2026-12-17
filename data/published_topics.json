@@ -37,7 +37,8 @@
     "supervivencia-choque-septico-kevin-hines",
     "viento-solar-magnetosfera",
     "supervivencia-altitud-juliane-koepcke",
-    "ola-de-calor-urbana-isla"
+    "ola-de-calor-urbana-isla",
+    "supervivencia-presion-alta-terry-vance-rogers"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -102,7 +103,9 @@
     "vuelo_508_de_lansa",
     "lansa_flight_508",
     "isla_de_calor_urbana",
-    "urban_heat_island"
+    "urban_heat_island",
+    "enfermedad_por_descompresion",
+    "decompression_sickness"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -142,9 +145,10 @@
     "saltas_desde_el_golden_gate_por_que_tu_cuerpo_no_se_desintegra_al_impactar",
     "que_pasa_si_una_eyeccion_solar_golpea_la_tierra_mientras_manejas",
     "sobrevives_a_la_caida_de_un_avion_que_haces_los_11_dias_siguientes_en_la_selva",
-    "atrapado_en_el_apagon_de_la_gran_ciudad_cuando_el_asfalto_retiene_50_grados"
+    "atrapado_en_el_apagon_de_la_gran_ciudad_cuando_el_asfalto_retiene_50_grados",
+    "tu_cuerpo_se_expande_bajo_el_agua_el_error_de_descompresion_de_terry_vance"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -411,6 +415,13 @@
       "wikiTitleEs": "Isla_de_calor_urbana",
       "titleSeed": "Atrapado en el apagón de la gran ciudad: Cuando el asfalto retiene 50 grados",
       "usedAt": "2026-12-17T15:22:56.449Z"
+    },
+    {
+      "id": "supervivencia-presion-alta-terry-vance-rogers",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Enfermedad_por_descompresión",
+      "titleSeed": "Tu cuerpo se expande bajo el agua: El error de descompresión de Terry Vance",
+      "usedAt": "2026-12-17T21:19:03.303Z"
     }
   ]
 }
