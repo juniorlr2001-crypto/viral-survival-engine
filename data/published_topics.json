@@ -39,7 +39,8 @@
     "supervivencia-altitud-juliane-koepcke",
     "ola-de-calor-urbana-isla",
     "supervivencia-presion-alta-terry-vance-rogers",
-    "efecto-leidenfrost-fuego"
+    "efecto-leidenfrost-fuego",
+    "charles-joughin-titanic"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -108,7 +109,8 @@
     "enfermedad_por_descompresion",
     "decompression_sickness",
     "efecto_leidenfrost",
-    "leidenfrost_effect"
+    "leidenfrost_effect",
+    "charles_joughin"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -150,9 +152,10 @@
     "sobrevives_a_la_caida_de_un_avion_que_haces_los_11_dias_siguientes_en_la_selva",
     "atrapado_en_el_apagon_de_la_gran_ciudad_cuando_el_asfalto_retiene_50_grados",
     "tu_cuerpo_se_expande_bajo_el_agua_el_error_de_descompresion_de_terry_vance",
-    "podrias_meter_la_mano_en_plomo_fundido_y_sobrevivir"
+    "podrias_meter_la_mano_en_plomo_fundido_y_sobrevivir",
+    "sobrevivirias_a_2_horas_en_agua_helada_flotando_en_la_nada"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -433,6 +436,13 @@
       "wikiTitleEs": "Efecto_Leidenfrost",
       "titleSeed": "¿Podrías meter la mano en plomo fundido y sobrevivir?",
       "usedAt": "2026-12-18T15:21:12.996Z"
+    },
+    {
+      "id": "charles-joughin-titanic",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Charles Joughin",
+      "titleSeed": "Sobrevivirías a 2 horas en agua helada flotando en la nada",
+      "usedAt": "2026-12-18T21:16:05.050Z"
     }
   ]
 }
