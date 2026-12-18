@@ -38,7 +38,8 @@
     "viento-solar-magnetosfera",
     "supervivencia-altitud-juliane-koepcke",
     "ola-de-calor-urbana-isla",
-    "supervivencia-presion-alta-terry-vance-rogers"
+    "supervivencia-presion-alta-terry-vance-rogers",
+    "efecto-leidenfrost-fuego"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -105,7 +106,9 @@
     "isla_de_calor_urbana",
     "urban_heat_island",
     "enfermedad_por_descompresion",
-    "decompression_sickness"
+    "decompression_sickness",
+    "efecto_leidenfrost",
+    "leidenfrost_effect"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -146,9 +149,10 @@
     "que_pasa_si_una_eyeccion_solar_golpea_la_tierra_mientras_manejas",
     "sobrevives_a_la_caida_de_un_avion_que_haces_los_11_dias_siguientes_en_la_selva",
     "atrapado_en_el_apagon_de_la_gran_ciudad_cuando_el_asfalto_retiene_50_grados",
-    "tu_cuerpo_se_expande_bajo_el_agua_el_error_de_descompresion_de_terry_vance"
+    "tu_cuerpo_se_expande_bajo_el_agua_el_error_de_descompresion_de_terry_vance",
+    "podrias_meter_la_mano_en_plomo_fundido_y_sobrevivir"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -422,6 +426,13 @@
       "wikiTitleEs": "Enfermedad_por_descompresión",
       "titleSeed": "Tu cuerpo se expande bajo el agua: El error de descompresión de Terry Vance",
       "usedAt": "2026-12-17T21:19:03.303Z"
+    },
+    {
+      "id": "efecto-leidenfrost-fuego",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Efecto_Leidenfrost",
+      "titleSeed": "¿Podrías meter la mano en plomo fundido y sobrevivir?",
+      "usedAt": "2026-12-18T15:21:12.996Z"
     }
   ]
 }
