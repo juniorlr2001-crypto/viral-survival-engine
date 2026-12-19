@@ -41,7 +41,8 @@
     "supervivencia-presion-alta-terry-vance-rogers",
     "efecto-leidenfrost-fuego",
     "charles-joughin-titanic",
-    "hiperventilacion-apnea"
+    "hiperventilacion-apnea",
+    "roy-sullivan-rayos"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -113,7 +114,8 @@
     "leidenfrost_effect",
     "charles_joughin",
     "hipoxia_cerebral",
-    "hypoxia_medical"
+    "hypoxia_medical",
+    "roy_sullivan"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -157,9 +159,10 @@
     "tu_cuerpo_se_expande_bajo_el_agua_el_error_de_descompresion_de_terry_vance",
     "podrias_meter_la_mano_en_plomo_fundido_y_sobrevivir",
     "sobrevivirias_a_2_horas_en_agua_helada_flotando_en_la_nada",
-    "el_error_al_hiperventilar_antes_de_sumergirte_por_que_tu_cerebro_te_apaga"
+    "el_error_al_hiperventilar_antes_de_sumergirte_por_que_tu_cerebro_te_apaga",
+    "sobrevivir_a_7_impactos_de_rayo_la_fisica_de_la_ionizacion_humana"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -454,6 +457,13 @@
       "wikiTitleEs": "Hipoxia_cerebral",
       "titleSeed": "El error al hiperventilar antes de sumergirte: ¿por qué tu cerebro te apaga?",
       "usedAt": "2026-12-19T15:19:37.151Z"
+    },
+    {
+      "id": "roy-sullivan-rayos",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Roy Sullivan",
+      "titleSeed": "Sobrevivir a 7 impactos de rayo: La física de la ionización humana",
+      "usedAt": "2026-12-19T21:15:23.739Z"
     }
   ]
 }
