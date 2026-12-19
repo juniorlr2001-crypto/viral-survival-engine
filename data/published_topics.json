@@ -40,7 +40,8 @@
     "ola-de-calor-urbana-isla",
     "supervivencia-presion-alta-terry-vance-rogers",
     "efecto-leidenfrost-fuego",
-    "charles-joughin-titanic"
+    "charles-joughin-titanic",
+    "hiperventilacion-apnea"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -110,7 +111,9 @@
     "decompression_sickness",
     "efecto_leidenfrost",
     "leidenfrost_effect",
-    "charles_joughin"
+    "charles_joughin",
+    "hipoxia_cerebral",
+    "hypoxia_medical"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -153,9 +156,10 @@
     "atrapado_en_el_apagon_de_la_gran_ciudad_cuando_el_asfalto_retiene_50_grados",
     "tu_cuerpo_se_expande_bajo_el_agua_el_error_de_descompresion_de_terry_vance",
     "podrias_meter_la_mano_en_plomo_fundido_y_sobrevivir",
-    "sobrevivirias_a_2_horas_en_agua_helada_flotando_en_la_nada"
+    "sobrevivirias_a_2_horas_en_agua_helada_flotando_en_la_nada",
+    "el_error_al_hiperventilar_antes_de_sumergirte_por_que_tu_cerebro_te_apaga"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -443,6 +447,13 @@
       "wikiTitleEs": "Charles Joughin",
       "titleSeed": "Sobrevivirías a 2 horas en agua helada flotando en la nada",
       "usedAt": "2026-12-18T21:16:05.050Z"
+    },
+    {
+      "id": "hiperventilacion-apnea",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Hipoxia_cerebral",
+      "titleSeed": "El error al hiperventilar antes de sumergirte: ¿por qué tu cerebro te apaga?",
+      "usedAt": "2026-12-19T15:19:37.151Z"
     }
   ]
 }
