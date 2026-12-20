@@ -43,7 +43,8 @@
     "charles-joughin-titanic",
     "hiperventilacion-apnea",
     "roy-sullivan-rayos",
-    "supervivencia-viento-catabatico"
+    "supervivencia-viento-catabatico",
+    "trampas-de-nitrogeno-industrial"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -118,7 +119,9 @@
     "hypoxia_medical",
     "roy_sullivan",
     "viento_catabatico",
-    "katabatic_wind"
+    "katabatic_wind",
+    "asfixia_por_nitrogeno",
+    "asphyxiation"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -164,9 +167,10 @@
     "sobrevivirias_a_2_horas_en_agua_helada_flotando_en_la_nada",
     "el_error_al_hiperventilar_antes_de_sumergirte_por_que_tu_cerebro_te_apaga",
     "sobrevivir_a_7_impactos_de_rayo_la_fisica_de_la_ionizacion_humana",
-    "atrapado_en_un_viento_catabatico_por_que_tu_cuerpo_se_congela_en_segundos"
+    "atrapado_en_un_viento_catabatico_por_que_tu_cuerpo_se_congela_en_segundos",
+    "respirar_aire_sin_oxigeno_el_apagon_cerebral_en_15_segundos"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -475,6 +479,13 @@
       "wikiTitleEs": "Viento_catabático",
       "titleSeed": "Atrapado en un viento catabático: ¿por qué tu cuerpo se congela en segundos?",
       "usedAt": "2026-12-20T15:13:05.138Z"
+    },
+    {
+      "id": "trampas-de-nitrogeno-industrial",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Asfixia por nitrógeno",
+      "titleSeed": "Respirar aire sin oxígeno: El apagón cerebral en 15 segundos",
+      "usedAt": "2026-12-20T21:15:41.379Z"
     }
   ]
 }
