@@ -42,7 +42,8 @@
     "efecto-leidenfrost-fuego",
     "charles-joughin-titanic",
     "hiperventilacion-apnea",
-    "roy-sullivan-rayos"
+    "roy-sullivan-rayos",
+    "supervivencia-viento-catabatico"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -115,7 +116,9 @@
     "charles_joughin",
     "hipoxia_cerebral",
     "hypoxia_medical",
-    "roy_sullivan"
+    "roy_sullivan",
+    "viento_catabatico",
+    "katabatic_wind"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -160,9 +163,10 @@
     "podrias_meter_la_mano_en_plomo_fundido_y_sobrevivir",
     "sobrevivirias_a_2_horas_en_agua_helada_flotando_en_la_nada",
     "el_error_al_hiperventilar_antes_de_sumergirte_por_que_tu_cerebro_te_apaga",
-    "sobrevivir_a_7_impactos_de_rayo_la_fisica_de_la_ionizacion_humana"
+    "sobrevivir_a_7_impactos_de_rayo_la_fisica_de_la_ionizacion_humana",
+    "atrapado_en_un_viento_catabatico_por_que_tu_cuerpo_se_congela_en_segundos"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "fisica_supervivencia",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -464,6 +468,13 @@
       "wikiTitleEs": "Roy Sullivan",
       "titleSeed": "Sobrevivir a 7 impactos de rayo: La física de la ionización humana",
       "usedAt": "2026-12-19T21:15:23.739Z"
+    },
+    {
+      "id": "supervivencia-viento-catabatico",
+      "category": "fisica_supervivencia",
+      "wikiTitleEs": "Viento_catabático",
+      "titleSeed": "Atrapado en un viento catabático: ¿por qué tu cuerpo se congela en segundos?",
+      "usedAt": "2026-12-20T15:13:05.138Z"
     }
   ]
 }
