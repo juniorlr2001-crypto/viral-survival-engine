@@ -46,7 +46,8 @@
     "supervivencia-viento-catabatico",
     "trampas-de-nitrogeno-industrial",
     "edema-pulmonar-altitud",
-    "agua-radiactiva-eben-byers"
+    "agua-radiactiva-eben-byers",
+    "wray-todd"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -126,7 +127,9 @@
     "asphyxiation",
     "edema_pulmonar_de_gran_altitud",
     "high_altitude_pulmonary_edema",
-    "eben_byers"
+    "eben_byers",
+    "muerte_clinica",
+    "clinical_death"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -175,9 +178,10 @@
     "atrapado_en_un_viento_catabatico_por_que_tu_cuerpo_se_congela_en_segundos",
     "respirar_aire_sin_oxigeno_el_apagon_cerebral_en_15_segundos",
     "tus_pulmones_se_llenan_de_liquido_a_4000_metros_el_error_de_no_descender",
-    "bebio_1_400_botellas_de_agua_radiactiva_creyendo_que_era_medicina_que_le_paso_a_su_cuerpo"
+    "bebio_1_400_botellas_de_agua_radiactiva_creyendo_que_era_medicina_que_le_paso_a_su_cuerpo",
+    "que_pasa_en_tu_cerebro_cuando_tu_corazon_se_detiene_por_47_minutos"
   ],
-  "lastCategory": "cuerpo_limite",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -507,6 +511,13 @@
       "wikiTitleEs": "Eben_Byers",
       "titleSeed": "Bebió 1,400 botellas de agua radiactiva creyendo que era medicina: qué le pasó a su cuerpo",
       "usedAt": "2026-12-22T15:25:07.520Z"
+    },
+    {
+      "id": "wray-todd",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Muerte_clínica",
+      "titleSeed": "¿Qué pasa en tu cerebro cuando tu corazón se detiene por 47 minutos?",
+      "usedAt": "2026-12-22T21:20:59.806Z"
     }
   ]
 }
