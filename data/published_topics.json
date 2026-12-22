@@ -45,7 +45,8 @@
     "roy-sullivan-rayos",
     "supervivencia-viento-catabatico",
     "trampas-de-nitrogeno-industrial",
-    "edema-pulmonar-altitud"
+    "edema-pulmonar-altitud",
+    "agua-radiactiva-eben-byers"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -124,7 +125,8 @@
     "asfixia_por_nitrogeno",
     "asphyxiation",
     "edema_pulmonar_de_gran_altitud",
-    "high_altitude_pulmonary_edema"
+    "high_altitude_pulmonary_edema",
+    "eben_byers"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -172,9 +174,10 @@
     "sobrevivir_a_7_impactos_de_rayo_la_fisica_de_la_ionizacion_humana",
     "atrapado_en_un_viento_catabatico_por_que_tu_cuerpo_se_congela_en_segundos",
     "respirar_aire_sin_oxigeno_el_apagon_cerebral_en_15_segundos",
-    "tus_pulmones_se_llenan_de_liquido_a_4000_metros_el_error_de_no_descender"
+    "tus_pulmones_se_llenan_de_liquido_a_4000_metros_el_error_de_no_descender",
+    "bebio_1_400_botellas_de_agua_radiactiva_creyendo_que_era_medicina_que_le_paso_a_su_cuerpo"
   ],
-  "lastCategory": "fisica_supervivencia",
+  "lastCategory": "cuerpo_limite",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -497,6 +500,13 @@
       "wikiTitleEs": "Edema_pulmonar_de_gran_altitud",
       "titleSeed": "Tus pulmones se llenan de líquido a 4000 metros: el error de no descender",
       "usedAt": "2026-12-21T21:15:52.680Z"
+    },
+    {
+      "id": "agua-radiactiva-eben-byers",
+      "category": "cuerpo_limite",
+      "wikiTitleEs": "Eben_Byers",
+      "titleSeed": "Bebió 1,400 botellas de agua radiactiva creyendo que era medicina: qué le pasó a su cuerpo",
+      "usedAt": "2026-12-22T15:25:07.520Z"
     }
   ]
 }
