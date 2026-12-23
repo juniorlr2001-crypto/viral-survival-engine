@@ -48,7 +48,8 @@
     "edema-pulmonar-altitud",
     "agua-radiactiva-eben-byers",
     "wray-todd",
-    "niveles-altitud-zona-muerte"
+    "niveles-altitud-zona-muerte",
+    "trudy-jensen"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -132,7 +133,9 @@
     "muerte_clinica",
     "clinical_death",
     "mal_de_montana",
-    "effects_of_high_altitude_on_humans"
+    "effects_of_high_altitude_on_humans",
+    "deshidratacion",
+    "dehydration"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -183,9 +186,10 @@
     "tus_pulmones_se_llenan_de_liquido_a_4000_metros_el_error_de_no_descender",
     "bebio_1_400_botellas_de_agua_radiactiva_creyendo_que_era_medicina_que_le_paso_a_su_cuerpo",
     "que_pasa_en_tu_cerebro_cuando_tu_corazon_se_detiene_por_47_minutos",
-    "que_le_pasa_a_tu_cuerpo_al_subir_desde_el_nivel_del_mar_hasta_los_8_848_metros_de_la_zona_de_la_muerte"
+    "que_le_pasa_a_tu_cuerpo_al_subir_desde_el_nivel_del_mar_hasta_los_8_848_metros_de_la_zona_de_la_muerte",
+    "tu_cuerpo_tras_8_dias_sin_agua_el_caso_de_la_mujer_que_sobrevivio_en_el_desierto"
   ],
-  "lastCategory": "escalada_niveles",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -529,6 +533,13 @@
       "wikiTitleEs": "Mal_de_montaña",
       "titleSeed": "¿Qué le pasa a tu cuerpo al subir desde el nivel del mar hasta los 8,848 metros de la Zona de la Muerte?",
       "usedAt": "2026-12-23T15:17:28.520Z"
+    },
+    {
+      "id": "trudy-jensen",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Deshidratación",
+      "titleSeed": "Tu cuerpo tras 8 días sin agua: El caso de la mujer que sobrevivió en el desierto",
+      "usedAt": "2026-12-23T21:21:06.061Z"
     }
   ]
 }
