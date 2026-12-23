@@ -47,7 +47,8 @@
     "trampas-de-nitrogeno-industrial",
     "edema-pulmonar-altitud",
     "agua-radiactiva-eben-byers",
-    "wray-todd"
+    "wray-todd",
+    "niveles-altitud-zona-muerte"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -129,7 +130,9 @@
     "high_altitude_pulmonary_edema",
     "eben_byers",
     "muerte_clinica",
-    "clinical_death"
+    "clinical_death",
+    "mal_de_montana",
+    "effects_of_high_altitude_on_humans"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -179,9 +182,10 @@
     "respirar_aire_sin_oxigeno_el_apagon_cerebral_en_15_segundos",
     "tus_pulmones_se_llenan_de_liquido_a_4000_metros_el_error_de_no_descender",
     "bebio_1_400_botellas_de_agua_radiactiva_creyendo_que_era_medicina_que_le_paso_a_su_cuerpo",
-    "que_pasa_en_tu_cerebro_cuando_tu_corazon_se_detiene_por_47_minutos"
+    "que_pasa_en_tu_cerebro_cuando_tu_corazon_se_detiene_por_47_minutos",
+    "que_le_pasa_a_tu_cuerpo_al_subir_desde_el_nivel_del_mar_hasta_los_8_848_metros_de_la_zona_de_la_muerte"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "escalada_niveles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -518,6 +522,13 @@
       "wikiTitleEs": "Muerte_clínica",
       "titleSeed": "¿Qué pasa en tu cerebro cuando tu corazón se detiene por 47 minutos?",
       "usedAt": "2026-12-22T21:20:59.806Z"
+    },
+    {
+      "id": "niveles-altitud-zona-muerte",
+      "category": "escalada_niveles",
+      "wikiTitleEs": "Mal_de_montaña",
+      "titleSeed": "¿Qué le pasa a tu cuerpo al subir desde el nivel del mar hasta los 8,848 metros de la Zona de la Muerte?",
+      "usedAt": "2026-12-23T15:17:28.520Z"
     }
   ]
 }
