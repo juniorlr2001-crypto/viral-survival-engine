@@ -50,7 +50,8 @@
     "wray-todd",
     "niveles-altitud-zona-muerte",
     "trudy-jensen",
-    "niveles-radiacion-pie-elefante"
+    "niveles-radiacion-pie-elefante",
+    "greg-foster"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -138,7 +139,9 @@
     "deshidratacion",
     "dehydration",
     "enfermedad_por_radiacion",
-    "acute_radiation_syndrome"
+    "acute_radiation_syndrome",
+    "caida_libre",
+    "free_fall"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -191,9 +194,10 @@
     "que_pasa_en_tu_cerebro_cuando_tu_corazon_se_detiene_por_47_minutos",
     "que_le_pasa_a_tu_cuerpo_al_subir_desde_el_nivel_del_mar_hasta_los_8_848_metros_de_la_zona_de_la_muerte",
     "tu_cuerpo_tras_8_dias_sin_agua_el_caso_de_la_mujer_que_sobrevivio_en_el_desierto",
-    "los_6_niveles_de_radiacion_en_el_cuerpo_humano_de_un_platano_hasta_el_pie_de_elefante_de_chernobil"
+    "los_6_niveles_de_radiacion_en_el_cuerpo_humano_de_un_platano_hasta_el_pie_de_elefante_de_chernobil",
+    "sobrevivir_a_una_caida_de_4_000_metros_sin_paracaidas_la_fisica_del_impacto"
   ],
-  "lastCategory": "escalada_niveles",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -551,6 +555,13 @@
       "wikiTitleEs": "Enfermedad_por_radiación",
       "titleSeed": "Los 6 Niveles de Radiación en el Cuerpo Humano: de un plátano hasta el Pie de Elefante de Chernóbil",
       "usedAt": "2026-12-24T15:12:43.060Z"
+    },
+    {
+      "id": "greg-foster",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Caída_libre",
+      "titleSeed": "Sobrevivir a una caída de 4,000 metros sin paracaídas: La física del impacto",
+      "usedAt": "2026-12-24T21:14:14.495Z"
     }
   ]
 }
