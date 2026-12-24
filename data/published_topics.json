@@ -49,7 +49,8 @@
     "agua-radiactiva-eben-byers",
     "wray-todd",
     "niveles-altitud-zona-muerte",
-    "trudy-jensen"
+    "trudy-jensen",
+    "niveles-radiacion-pie-elefante"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -135,7 +136,9 @@
     "mal_de_montana",
     "effects_of_high_altitude_on_humans",
     "deshidratacion",
-    "dehydration"
+    "dehydration",
+    "enfermedad_por_radiacion",
+    "acute_radiation_syndrome"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -187,9 +190,10 @@
     "bebio_1_400_botellas_de_agua_radiactiva_creyendo_que_era_medicina_que_le_paso_a_su_cuerpo",
     "que_pasa_en_tu_cerebro_cuando_tu_corazon_se_detiene_por_47_minutos",
     "que_le_pasa_a_tu_cuerpo_al_subir_desde_el_nivel_del_mar_hasta_los_8_848_metros_de_la_zona_de_la_muerte",
-    "tu_cuerpo_tras_8_dias_sin_agua_el_caso_de_la_mujer_que_sobrevivio_en_el_desierto"
+    "tu_cuerpo_tras_8_dias_sin_agua_el_caso_de_la_mujer_que_sobrevivio_en_el_desierto",
+    "los_6_niveles_de_radiacion_en_el_cuerpo_humano_de_un_platano_hasta_el_pie_de_elefante_de_chernobil"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "escalada_niveles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -540,6 +544,13 @@
       "wikiTitleEs": "Deshidratación",
       "titleSeed": "Tu cuerpo tras 8 días sin agua: El caso de la mujer que sobrevivió en el desierto",
       "usedAt": "2026-12-23T21:21:06.061Z"
+    },
+    {
+      "id": "niveles-radiacion-pie-elefante",
+      "category": "escalada_niveles",
+      "wikiTitleEs": "Enfermedad_por_radiación",
+      "titleSeed": "Los 6 Niveles de Radiación en el Cuerpo Humano: de un plátano hasta el Pie de Elefante de Chernóbil",
+      "usedAt": "2026-12-24T15:12:43.060Z"
     }
   ]
 }
