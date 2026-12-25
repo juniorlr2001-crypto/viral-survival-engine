@@ -51,7 +51,8 @@
     "niveles-altitud-zona-muerte",
     "trudy-jensen",
     "niveles-radiacion-pie-elefante",
-    "greg-foster"
+    "greg-foster",
+    "niveles-sonido-onda-choque"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -141,7 +142,9 @@
     "enfermedad_por_radiacion",
     "acute_radiation_syndrome",
     "caida_libre",
-    "free_fall"
+    "free_fall",
+    "presion_sonora",
+    "sound_pressure"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -195,9 +198,10 @@
     "que_le_pasa_a_tu_cuerpo_al_subir_desde_el_nivel_del_mar_hasta_los_8_848_metros_de_la_zona_de_la_muerte",
     "tu_cuerpo_tras_8_dias_sin_agua_el_caso_de_la_mujer_que_sobrevivio_en_el_desierto",
     "los_6_niveles_de_radiacion_en_el_cuerpo_humano_de_un_platano_hasta_el_pie_de_elefante_de_chernobil",
-    "sobrevivir_a_una_caida_de_4_000_metros_sin_paracaidas_la_fisica_del_impacto"
+    "sobrevivir_a_una_caida_de_4_000_metros_sin_paracaidas_la_fisica_del_impacto",
+    "a_cuantos_decibelios_un_sonido_deja_de_oirse_y_destruye_tus_organos_de_85_db_a_310_db"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "escalada_niveles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -562,6 +566,13 @@
       "wikiTitleEs": "Caída_libre",
       "titleSeed": "Sobrevivir a una caída de 4,000 metros sin paracaídas: La física del impacto",
       "usedAt": "2026-12-24T21:14:14.495Z"
+    },
+    {
+      "id": "niveles-sonido-onda-choque",
+      "category": "escalada_niveles",
+      "wikiTitleEs": "Presión_sonora",
+      "titleSeed": "¿ A cuántos decibelios un sonido deja de oírse y destruye tus órganos? De 85 dB a 310 dB",
+      "usedAt": "2026-12-25T15:15:09.672Z"
     }
   ]
 }
