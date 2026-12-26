@@ -53,7 +53,8 @@
     "niveles-radiacion-pie-elefante",
     "greg-foster",
     "niveles-sonido-onda-choque",
-    "vicki-kravitz"
+    "vicki-kravitz",
+    "niveles-lugares-mas-letales-tierra"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -147,7 +148,9 @@
     "presion_sonora",
     "sound_pressure",
     "hipotermia",
-    "hypothermia"
+    "hypothermia",
+    "cueva_de_los_cristales",
+    "cave_of_the_crystals"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -203,9 +206,10 @@
     "los_6_niveles_de_radiacion_en_el_cuerpo_humano_de_un_platano_hasta_el_pie_de_elefante_de_chernobil",
     "sobrevivir_a_una_caida_de_4_000_metros_sin_paracaidas_la_fisica_del_impacto",
     "a_cuantos_decibelios_un_sonido_deja_de_oirse_y_destruye_tus_organos_de_85_db_a_310_db",
-    "atrapada_bajo_el_hielo_tu_cuerpo_a_0_grados_de_temperatura_corporal"
+    "atrapada_bajo_el_hielo_tu_cuerpo_a_0_grados_de_temperatura_corporal",
+    "cuanto_tiempo_sobrevivirias_sin_equipo_en_los_6_lugares_mas_extremos_de_la_tierra"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "escalada_niveles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -584,6 +588,13 @@
       "wikiTitleEs": "Hipotermia",
       "titleSeed": "Atrapada bajo el hielo: Tu cuerpo a 0 grados de temperatura corporal",
       "usedAt": "2026-12-25T21:18:02.512Z"
+    },
+    {
+      "id": "niveles-lugares-mas-letales-tierra",
+      "category": "escalada_niveles",
+      "wikiTitleEs": "Cueva_de_los_Cristales",
+      "titleSeed": "¿Cuánto tiempo sobrevivirías sin equipo en los 6 lugares más extremos de la Tierra?",
+      "usedAt": "2026-12-26T15:10:56.355Z"
     }
   ]
 }
