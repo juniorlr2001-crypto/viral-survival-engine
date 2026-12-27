@@ -55,7 +55,8 @@
     "niveles-sonido-onda-choque",
     "vicki-kravitz",
     "niveles-lugares-mas-letales-tierra",
-    "paul-geidel"
+    "paul-geidel",
+    "niveles-temperatura-humana-limites"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -153,7 +154,9 @@
     "cueva_de_los_cristales",
     "cave_of_the_crystals",
     "descompresion_explosiva",
-    "explosive_decompression"
+    "explosive_decompression",
+    "termorregulacion",
+    "thermoregulation"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -211,9 +214,10 @@
     "a_cuantos_decibelios_un_sonido_deja_de_oirse_y_destruye_tus_organos_de_85_db_a_310_db",
     "atrapada_bajo_el_hielo_tu_cuerpo_a_0_grados_de_temperatura_corporal",
     "cuanto_tiempo_sobrevivirias_sin_equipo_en_los_6_lugares_mas_extremos_de_la_tierra",
-    "el_limite_de_la_resistencia_humana_sobrevivir_a_una_caida_de_presion_masiva"
+    "el_limite_de_la_resistencia_humana_sobrevivir_a_una_caida_de_presion_masiva",
+    "el_limite_termico_humano_por_que_sobrevives_a_un_sauna_a_100_c_pero_mueres_en_agua_a_46_c"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "escalada_niveles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -606,6 +610,13 @@
       "wikiTitleEs": "Descompresión_explosiva",
       "titleSeed": "El límite de la resistencia humana: Sobrevivir a una caída de presión masiva",
       "usedAt": "2026-12-26T21:14:53.075Z"
+    },
+    {
+      "id": "niveles-temperatura-humana-limites",
+      "category": "escalada_niveles",
+      "wikiTitleEs": "Termorregulación",
+      "titleSeed": "El límite térmico humano: por qué sobrevives a un sauna a 100°C pero mueres en agua a 46°C",
+      "usedAt": "2026-12-27T15:12:55.018Z"
     }
   ]
 }
