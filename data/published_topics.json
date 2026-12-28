@@ -57,7 +57,8 @@
     "niveles-lugares-mas-letales-tierra",
     "paul-geidel",
     "niveles-temperatura-humana-limites",
-    "trullols-asfixia-confinada"
+    "trullols-asfixia-confinada",
+    "niveles-regla-de-tres-supervivencia"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -159,7 +160,9 @@
     "termorregulacion",
     "thermoregulation",
     "asfixia",
-    "asphyxia"
+    "asphyxia",
+    "inanicion",
+    "rule_of_threes_survival"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -219,9 +222,10 @@
     "cuanto_tiempo_sobrevivirias_sin_equipo_en_los_6_lugares_mas_extremos_de_la_tierra",
     "el_limite_de_la_resistencia_humana_sobrevivir_a_una_caida_de_presion_masiva",
     "el_limite_termico_humano_por_que_sobrevives_a_un_sauna_a_100_c_pero_mueres_en_agua_a_46_c",
-    "atrapado_sin_oxigeno_cuantos_minutos_resiste_tu_cerebro_antes_de_apagarse_para_siempre"
+    "atrapado_sin_oxigeno_cuantos_minutos_resiste_tu_cerebro_antes_de_apagarse_para_siempre",
+    "3_minutos_sin_aire_3_dias_sin_agua_3_semanas_sin_comida_que_pasa_dentro_de_tu_cuerpo_en_cada_limite"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "escalada_niveles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -628,6 +632,13 @@
       "wikiTitleEs": "Asfixia",
       "titleSeed": "Atrapado sin oxígeno: ¿Cuántos minutos resiste tu cerebro antes de apagarse para siempre?",
       "usedAt": "2026-12-27T21:15:15.415Z"
+    },
+    {
+      "id": "niveles-regla-de-tres-supervivencia",
+      "category": "escalada_niveles",
+      "wikiTitleEs": "Inanición",
+      "titleSeed": "3 Minutos sin Aire, 3 Días sin Agua, 3 Semanas sin Comida: qué pasa dentro de tu cuerpo en cada límite",
+      "usedAt": "2026-12-28T15:19:02.121Z"
     }
   ]
 }
