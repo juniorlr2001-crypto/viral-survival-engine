@@ -58,7 +58,8 @@
     "paul-geidel",
     "niveles-temperatura-humana-limites",
     "trullols-asfixia-confinada",
-    "niveles-regla-de-tres-supervivencia"
+    "niveles-regla-de-tres-supervivencia",
+    "dimetilmercurio-dos-gotas"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -162,7 +163,8 @@
     "asfixia",
     "asphyxia",
     "inanicion",
-    "rule_of_threes_survival"
+    "rule_of_threes_survival",
+    "karen_wetterhahn"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -223,9 +225,10 @@
     "el_limite_de_la_resistencia_humana_sobrevivir_a_una_caida_de_presion_masiva",
     "el_limite_termico_humano_por_que_sobrevives_a_un_sauna_a_100_c_pero_mueres_en_agua_a_46_c",
     "atrapado_sin_oxigeno_cuantos_minutos_resiste_tu_cerebro_antes_de_apagarse_para_siempre",
-    "3_minutos_sin_aire_3_dias_sin_agua_3_semanas_sin_comida_que_pasa_dentro_de_tu_cuerpo_en_cada_limite"
+    "3_minutos_sin_aire_3_dias_sin_agua_3_semanas_sin_comida_que_pasa_dentro_de_tu_cuerpo_en_cada_limite",
+    "dos_gotas_atravesaron_su_guante_de_latex_en_1_segundo_la_sustancia_que_tardo_5_meses_en_atacar"
   ],
-  "lastCategory": "escalada_niveles",
+  "lastCategory": "cuerpo_limite",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -639,6 +642,13 @@
       "wikiTitleEs": "Inanición",
       "titleSeed": "3 Minutos sin Aire, 3 Días sin Agua, 3 Semanas sin Comida: qué pasa dentro de tu cuerpo en cada límite",
       "usedAt": "2026-12-28T15:19:02.121Z"
+    },
+    {
+      "id": "dimetilmercurio-dos-gotas",
+      "category": "cuerpo_limite",
+      "wikiTitleEs": "Karen_Wetterhahn",
+      "titleSeed": "Dos gotas atravesaron su guante de látex en 1 segundo: la sustancia que tardó 5 meses en atacar",
+      "usedAt": "2026-12-28T21:16:28.018Z"
     }
   ]
 }
