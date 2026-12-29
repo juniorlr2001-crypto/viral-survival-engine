@@ -60,7 +60,8 @@
     "trullols-asfixia-confinada",
     "niveles-regla-de-tres-supervivencia",
     "dimetilmercurio-dos-gotas",
-    "fuerzas-g-aceleracion"
+    "fuerzas-g-aceleracion",
+    "toxina-botulinica"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -167,7 +168,9 @@
     "rule_of_threes_survival",
     "karen_wetterhahn",
     "factor_g",
-    "g_force"
+    "g_force",
+    "toxina_botulinica",
+    "botulinum_toxin"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -230,9 +233,10 @@
     "atrapado_sin_oxigeno_cuantos_minutos_resiste_tu_cerebro_antes_de_apagarse_para_siempre",
     "3_minutos_sin_aire_3_dias_sin_agua_3_semanas_sin_comida_que_pasa_dentro_de_tu_cuerpo_en_cada_limite",
     "dos_gotas_atravesaron_su_guante_de_latex_en_1_segundo_la_sustancia_que_tardo_5_meses_en_atacar",
-    "sobreviviras_a_9gs_lo_que_le_pasa_a_tus_organos_cuando_la_sangre_huye_de_tu_cerebro"
+    "sobreviviras_a_9gs_lo_que_le_pasa_a_tus_organos_cuando_la_sangre_huye_de_tu_cerebro",
+    "que_le_pasa_a_tu_cuerpo_30_minutos_despues_de_ingerir_una_micro_dosis_de_toxina_botulinica"
   ],
-  "lastCategory": "escalada_niveles",
+  "lastCategory": "cuerpo_limite",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -660,6 +664,13 @@
       "wikiTitleEs": "Factor_g",
       "titleSeed": "Sobrevivirás a 9Gs? Lo que le pasa a tus órganos cuando la sangre huye de tu cerebro",
       "usedAt": "2026-12-29T15:14:54.385Z"
+    },
+    {
+      "id": "toxina-botulinica",
+      "category": "cuerpo_limite",
+      "wikiTitleEs": "Toxina_botulínica",
+      "titleSeed": "¿Qué le pasa a tu cuerpo 30 minutos después de ingerir una micro-dosis de toxina botulínica?",
+      "usedAt": "2026-12-29T21:15:03.954Z"
     }
   ]
 }
