@@ -61,7 +61,8 @@
     "niveles-regla-de-tres-supervivencia",
     "dimetilmercurio-dos-gotas",
     "fuerzas-g-aceleracion",
-    "toxina-botulinica"
+    "toxina-botulinica",
+    "profundidad-oceanica-presion"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -170,7 +171,9 @@
     "factor_g",
     "g_force",
     "toxina_botulinica",
-    "botulinum_toxin"
+    "botulinum_toxin",
+    "presion_hidrostatica",
+    "hydrostatic_pressure"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -234,9 +237,10 @@
     "3_minutos_sin_aire_3_dias_sin_agua_3_semanas_sin_comida_que_pasa_dentro_de_tu_cuerpo_en_cada_limite",
     "dos_gotas_atravesaron_su_guante_de_latex_en_1_segundo_la_sustancia_que_tardo_5_meses_en_atacar",
     "sobreviviras_a_9gs_lo_que_le_pasa_a_tus_organos_cuando_la_sangre_huye_de_tu_cerebro",
-    "que_le_pasa_a_tu_cuerpo_30_minutos_despues_de_ingerir_una_micro_dosis_de_toxina_botulinica"
+    "que_le_pasa_a_tu_cuerpo_30_minutos_despues_de_ingerir_una_micro_dosis_de_toxina_botulinica",
+    "tu_cuerpo_a_10_000_metros_bajo_el_mar_por_que_la_presion_implosiona_tus_espacios_de_aire"
   ],
-  "lastCategory": "cuerpo_limite",
+  "lastCategory": "escalada_niveles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -671,6 +675,13 @@
       "wikiTitleEs": "Toxina_botulínica",
       "titleSeed": "¿Qué le pasa a tu cuerpo 30 minutos después de ingerir una micro-dosis de toxina botulínica?",
       "usedAt": "2026-12-29T21:15:03.954Z"
+    },
+    {
+      "id": "profundidad-oceanica-presion",
+      "category": "escalada_niveles",
+      "wikiTitleEs": "Presión_hidrostática",
+      "titleSeed": "Tu cuerpo a 10.000 metros bajo el mar: Por qué la presión implosiona tus espacios de aire",
+      "usedAt": "2026-12-30T15:18:42.364Z"
     }
   ]
 }
