@@ -1,7 +1,31 @@
 {
-  "updatedAt": "2026-12-31T15:18:02.144Z",
+  "updatedAt": "2026-12-31T21:17:05.811Z",
   "channelSubscribers": 40,
   "liveVideos": [
+    {
+      "videoId": "4Rk9d8c3c9o",
+      "title": "Tu córnea se congela a -89°C #Shorts",
+      "publishedAt": "2026-12-31T15:18:17Z",
+      "durationSec": 19,
+      "isShort": true,
+      "views": 493,
+      "likes": 6,
+      "comments": 1,
+      "likeRate": 0.0122,
+      "compositeScore": 1032.2
+    },
+    {
+      "videoId": "igdKCCsjfkk",
+      "title": "Tu córnea se congela a -89°C en segundos",
+      "publishedAt": "2026-12-31T15:18:17Z",
+      "durationSec": 339,
+      "isShort": false,
+      "views": 2,
+      "likes": 0,
+      "comments": 1,
+      "likeRate": 0,
+      "compositeScore": 9.9
+    },
     {
       "videoId": "0mjlu63NXmM",
       "title": "La pastilla que detuvo tus huesos: la química letal",
@@ -12,7 +36,7 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "compositeScore": 4.9
+      "compositeScore": 3.8
     },
     {
       "videoId": "_ruRnitiALM",
@@ -20,11 +44,11 @@
       "publishedAt": "2026-12-30T21:16:49Z",
       "durationSec": 21,
       "isShort": true,
-      "views": 10,
-      "likes": 1,
+      "views": 12,
+      "likes": 2,
       "comments": 1,
-      "likeRate": 0.1,
-      "compositeScore": 49.4
+      "likeRate": 0.1667,
+      "compositeScore": 45.6
     },
     {
       "videoId": "5bE08hSnZis",
@@ -44,11 +68,11 @@
       "publishedAt": "2026-12-30T15:19:20Z",
       "durationSec": 24,
       "isShort": true,
-      "views": 127,
+      "views": 125,
       "likes": 1,
       "comments": 1,
-      "likeRate": 0.0079,
-      "compositeScore": 248
+      "likeRate": 0.008,
+      "compositeScore": 246
     },
     {
       "videoId": "XURy0gmOQhc",
@@ -60,6 +84,8 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
+      "averageViewDurationSec": 95,
+      "averageViewPercentage": 27.500000000000004,
       "impressions": 154,
       "impressionClickThroughRate": 0.006493506493506494,
       "compositeScore": 4.9
@@ -70,13 +96,15 @@
       "publishedAt": "2026-12-29T21:15:33Z",
       "durationSec": 27,
       "isShort": true,
-      "views": 100,
-      "likes": 0,
+      "views": 101,
+      "likes": 1,
       "comments": 1,
-      "likeRate": 0,
+      "likeRate": 0.0099,
+      "averageViewDurationSec": 18,
+      "averageViewPercentage": 66.81,
       "impressions": 4,
       "impressionClickThroughRate": 0.25,
-      "compositeScore": 185
+      "compositeScore": 148.3
     },
     {
       "videoId": "1ZnvKUxoVig",
@@ -88,9 +116,11 @@
       "likes": 4,
       "comments": 1,
       "likeRate": 0.0077,
+      "averageViewDurationSec": 13,
+      "averageViewPercentage": 93.24,
       "impressions": 1,
       "impressionClickThroughRate": 0,
-      "compositeScore": 746
+      "compositeScore": 695.6
     },
     {
       "videoId": "xVLb4D146cU",
@@ -102,6 +132,8 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
+      "averageViewDurationSec": 43,
+      "averageViewPercentage": 23.64,
       "impressions": 147,
       "impressionClickThroughRate": 0.006802721088435374,
       "compositeScore": 4.9
@@ -116,8 +148,8 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "averageViewDurationSec": 8,
-      "averageViewPercentage": 2.44,
+      "averageViewDurationSec": 16,
+      "averageViewPercentage": 4.58,
       "impressions": 106,
       "impressionClickThroughRate": 0.018867924528301886,
       "compositeScore": 4.9
@@ -132,11 +164,11 @@
       "likes": 9,
       "comments": 1,
       "likeRate": 0.0091,
-      "averageViewDurationSec": 18,
-      "averageViewPercentage": 58.989999999999995,
+      "averageViewDurationSec": 17,
+      "averageViewPercentage": 57.04,
       "impressions": 32,
       "impressionClickThroughRate": 0.03125,
-      "compositeScore": 824.1
+      "compositeScore": 796.8
     },
     {
       "videoId": "d8K4pvpCwrg",
@@ -160,15 +192,15 @@
       "publishedAt": "2026-12-28T15:19:34Z",
       "durationSec": 26,
       "isShort": true,
-      "views": 1041,
+      "views": 1046,
       "likes": 25,
       "comments": 1,
-      "likeRate": 0.024,
+      "likeRate": 0.0239,
       "averageViewDurationSec": 17,
-      "averageViewPercentage": 67.74,
+      "averageViewPercentage": 67.93,
       "impressions": 30,
       "impressionClickThroughRate": 0,
-      "compositeScore": 1372.4
+      "compositeScore": 1379.7
     },
     {
       "videoId": "C0EQGFL4Lts",
@@ -181,10 +213,10 @@
       "comments": 1,
       "likeRate": 0.0114,
       "averageViewDurationSec": 17,
-      "averageViewPercentage": 71.91,
+      "averageViewPercentage": 71.44,
       "impressions": 14,
       "impressionClickThroughRate": 0,
-      "compositeScore": 504.8
+      "compositeScore": 501.5
     },
     {
       "videoId": "4MCWjLiRATE",
@@ -341,10 +373,10 @@
       "comments": 1,
       "likeRate": 0.0053,
       "averageViewDurationSec": 15,
-      "averageViewPercentage": 53.839999999999996,
+      "averageViewPercentage": 53.78000000000001,
       "impressions": 664,
       "impressionClickThroughRate": 0.02108433734939759,
-      "compositeScore": 424.9
+      "compositeScore": 424.4
     },
     {
       "videoId": "KmqGYR3QfjU",
@@ -372,8 +404,8 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "averageViewDurationSec": 89,
-      "averageViewPercentage": 24.43,
+      "averageViewDurationSec": 83,
+      "averageViewPercentage": 22.76,
       "impressions": 1506,
       "impressionClickThroughRate": 0.009296148738379814,
       "compositeScore": 32.1
@@ -405,10 +437,10 @@
       "comments": 1,
       "likeRate": 0.0055,
       "averageViewDurationSec": 13,
-      "averageViewPercentage": 48.37,
+      "averageViewPercentage": 48.43,
       "impressions": 200,
       "impressionClickThroughRate": 0.035,
-      "compositeScore": 299.3
+      "compositeScore": 299.7
     },
     {
       "videoId": "lEe3GwkV0HM",
@@ -496,7 +528,7 @@
       "publishedAt": "2026-12-22T21:21:31Z",
       "durationSec": 18,
       "isShort": true,
-      "views": 23,
+      "views": 25,
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
@@ -504,7 +536,7 @@
       "averageViewPercentage": 48.86,
       "impressions": 76,
       "impressionClickThroughRate": 0,
-      "compositeScore": 87.4
+      "compositeScore": 95
     },
     {
       "videoId": "JnWLxCEFrCc",
@@ -612,11 +644,11 @@
       "likes": 0,
       "comments": 1,
       "likeRate": 0,
-      "averageViewDurationSec": 14,
-      "averageViewPercentage": 63.42,
+      "averageViewDurationSec": 16,
+      "averageViewPercentage": 70.54,
       "impressions": 213,
       "impressionClickThroughRate": 0.051643192488262914,
-      "compositeScore": 73.7
+      "compositeScore": 82
     },
     {
       "videoId": "Z1Pa4BqNij8",
@@ -665,38 +697,6 @@
       "impressions": 137,
       "impressionClickThroughRate": 0,
       "compositeScore": 0
-    },
-    {
-      "videoId": "R5cXarkw_9U",
-      "title": "¿Sobrevivirías a 7 rayos directos? #Shorts",
-      "publishedAt": "2026-12-19T21:15:47Z",
-      "durationSec": 26,
-      "isShort": true,
-      "views": 0,
-      "likes": 0,
-      "comments": 1,
-      "likeRate": 0,
-      "averageViewDurationSec": 0,
-      "averageViewPercentage": 0,
-      "impressions": 12,
-      "impressionClickThroughRate": 0,
-      "compositeScore": 0
-    },
-    {
-      "videoId": "DnpUlEq72u0",
-      "title": "El error al tomar aire que apaga tu cerebro en el agua",
-      "publishedAt": "2026-12-19T15:20:08Z",
-      "durationSec": 358,
-      "isShort": false,
-      "views": 10,
-      "likes": 0,
-      "comments": 1,
-      "likeRate": 0,
-      "averageViewDurationSec": 39,
-      "averageViewPercentage": 11.01,
-      "impressions": 471,
-      "impressionClickThroughRate": 0.004246284501061571,
-      "compositeScore": 24.7
     }
   ],
   "episodes": [
@@ -1912,11 +1912,11 @@
       "docuLikes": 1,
       "shortViews": 50,
       "shortLikes": 0,
-      "rewardScore": 448.9,
+      "rewardScore": 457.2,
       "docuCtr": 0.025998142989786442,
       "shortCtr": 0.051643192488262914,
       "docuRetentionPct": 33.26,
-      "shortRetentionPct": 63.42
+      "shortRetentionPct": 70.54
     },
     {
       "slug": "edema-pulmonar-altitud-2026-12-21",
@@ -1997,9 +1997,9 @@
       "createdAt": "2026-12-22T21:21:11.298Z",
       "docuViews": 7,
       "docuLikes": 0,
-      "shortViews": 23,
+      "shortViews": 25,
       "shortLikes": 0,
-      "rewardScore": 225.8,
+      "rewardScore": 233.4,
       "docuCtr": 0.009635974304068522,
       "shortCtr": 0,
       "docuRetentionPct": 24.49,
@@ -2086,11 +2086,11 @@
       "docuLikes": 0,
       "shortViews": 723,
       "shortLikes": 4,
-      "rewardScore": 299.3,
+      "rewardScore": 299.7,
       "docuCtr": 0,
       "shortCtr": 0.035,
       "docuRetentionPct": 0,
-      "shortRetentionPct": 48.37
+      "shortRetentionPct": 48.43
     },
     {
       "slug": "greg-foster-2026-12-24",
@@ -2118,7 +2118,7 @@
       "rewardScore": 845.6,
       "docuCtr": 0.009296148738379814,
       "shortCtr": 0.015384615384615385,
-      "docuRetentionPct": 24.43,
+      "docuRetentionPct": 22.76,
       "shortRetentionPct": 60.11
     },
     {
@@ -2144,11 +2144,11 @@
       "docuLikes": 1,
       "shortViews": 949,
       "shortLikes": 5,
-      "rewardScore": 661.7,
+      "rewardScore": 661.2,
       "docuCtr": 0.008571428571428572,
       "shortCtr": 0.02108433734939759,
       "docuRetentionPct": 31.739999999999995,
-      "shortRetentionPct": 53.839999999999996
+      "shortRetentionPct": 53.78000000000001
     },
     {
       "slug": "vicki-kravitz-2026-12-25",
@@ -2289,11 +2289,11 @@
       "docuLikes": 0,
       "shortViews": 437,
       "shortLikes": 5,
-      "rewardScore": 663.2,
+      "rewardScore": 659.9,
       "docuCtr": 0.024691358024691357,
       "shortCtr": 0,
       "docuRetentionPct": 55.620000000000005,
-      "shortRetentionPct": 71.91
+      "shortRetentionPct": 71.44
     },
     {
       "slug": "niveles-regla-de-tres-supervivencia-2026-12-28",
@@ -2316,13 +2316,13 @@
       "createdAt": "2026-12-28T15:19:15.120Z",
       "docuViews": 1,
       "docuLikes": 0,
-      "shortViews": 1041,
+      "shortViews": 1046,
       "shortLikes": 25,
-      "rewardScore": 1392.4,
+      "rewardScore": 1399.7,
       "docuCtr": 0,
       "shortCtr": 0,
       "docuRetentionPct": 0,
-      "shortRetentionPct": 67.74
+      "shortRetentionPct": 67.93
     },
     {
       "slug": "dimetilmercurio-dos-gotas-2026-12-28",
@@ -2347,11 +2347,11 @@
       "docuLikes": 0,
       "shortViews": 988,
       "shortLikes": 9,
-      "rewardScore": 863.3,
+      "rewardScore": 836,
       "docuCtr": 0.018867924528301886,
       "shortCtr": 0.03125,
-      "docuRetentionPct": 2.44,
-      "shortRetentionPct": 58.989999999999995
+      "docuRetentionPct": 4.58,
+      "shortRetentionPct": 57.04
     },
     {
       "slug": "fuerzas-g-aceleracion-2026-12-29",
@@ -2376,9 +2376,11 @@
       "docuLikes": 0,
       "shortViews": 517,
       "shortLikes": 4,
-      "rewardScore": 785.2,
+      "rewardScore": 734.8,
       "docuCtr": 0.006802721088435374,
-      "shortCtr": 0
+      "shortCtr": 0,
+      "docuRetentionPct": 23.64,
+      "shortRetentionPct": 93.24
     },
     {
       "slug": "toxina-botulinica-2026-12-29",
@@ -2401,11 +2403,13 @@
       "createdAt": "2026-12-29T21:15:18.161Z",
       "docuViews": 2,
       "docuLikes": 0,
-      "shortViews": 100,
-      "shortLikes": 0,
-      "rewardScore": 224.2,
+      "shortViews": 101,
+      "shortLikes": 1,
+      "rewardScore": 187.5,
       "docuCtr": 0.006493506493506494,
-      "shortCtr": 0.25
+      "shortCtr": 0.25,
+      "docuRetentionPct": 27.500000000000004,
+      "shortRetentionPct": 66.81
     },
     {
       "slug": "profundidad-oceanica-presion-2026-12-30",
@@ -2428,9 +2432,9 @@
       "createdAt": "2026-12-30T15:18:53.911Z",
       "docuViews": 0,
       "docuLikes": 0,
-      "shortViews": 127,
+      "shortViews": 125,
       "shortLikes": 1,
-      "rewardScore": 248
+      "rewardScore": 246
     },
     {
       "slug": "frances-amelia-oldham-kelsey-2026-12-30",
@@ -2453,9 +2457,9 @@
       "createdAt": "2026-12-30T21:16:27.893Z",
       "docuViews": 1,
       "docuLikes": 0,
-      "shortViews": 10,
-      "shortLikes": 1,
-      "rewardScore": 88.6
+      "shortViews": 12,
+      "shortLikes": 2,
+      "rewardScore": 76
     },
     {
       "slug": "frio-extremo-antartida-2026-12-31",
@@ -2475,73 +2479,35 @@
       "shortDurationSec": 18.6,
       "documentaryVideoId": "igdKCCsjfkk",
       "shortVideoId": "4Rk9d8c3c9o",
-      "createdAt": "2026-12-31T15:18:02.144Z"
+      "createdAt": "2026-12-31T15:18:02.144Z",
+      "docuViews": 2,
+      "docuLikes": 0,
+      "shortViews": 493,
+      "shortLikes": 6,
+      "rewardScore": 1111.4
+    },
+    {
+      "slug": "mauro-morandi-2026-12-31",
+      "topicId": "mauro-morandi",
+      "category": "casos_imposibles",
+      "narrativeArchetype": "level_escalation",
+      "thumbnailArchetype": "editorial_right",
+      "accentPalette": "crimson_alert",
+      "narratorVoice": "Charon",
+      "musicVariant": "abyssal_pressure",
+      "shortCaptionTheme": "gold_impact",
+      "youtubeTitle": "Tu cerebro se apaga tras 32 años de aislamiento total",
+      "shortTitle": "Lo que pasa en tu cerebro tras 32 años de aislamiento #Shorts",
+      "thumbnailHeadline": "32 AÑOS SOLO",
+      "thumbnailStatBadge": "32 AÑOS",
+      "shortWordCount": 52,
+      "shortDurationSec": 20.4,
+      "documentaryVideoId": "I7AvfXNlifQ",
+      "shortVideoId": "4ri8YKs-ObA",
+      "createdAt": "2026-12-31T21:17:05.811Z"
     }
   ],
   "recentStockVideoIds": [
-    "pexels:31767911",
-    "pixabay:55704",
-    "pexels:6130571",
-    "pexels:6036526",
-    "pixabay:1210",
-    "pixabay:74752",
-    "pixabay:8947",
-    "pexels:37245727",
-    "pexels:31767899",
-    "pexels:6933529",
-    "pexels:35218024",
-    "pexels:36179848",
-    "pexels:6611954",
-    "pixabay:8449",
-    "pexels:6028174",
-    "pexels:10223669",
-    "pixabay:40251",
-    "pexels:8852382",
-    "pexels:4194961",
-    "pixabay:54087",
-    "pexels:33839907",
-    "pixabay:43658",
-    "pexels:34907789",
-    "pixabay:144025",
-    "pexels:7298096",
-    "pexels:36408361",
-    "pixabay:96737",
-    "pexels:29184317",
-    "pixabay:32267",
-    "pexels:7582843",
-    "pixabay:6102",
-    "pexels:34992134",
-    "pexels:36560907",
-    "pexels:5866263",
-    "pexels:25744130",
-    "pexels:35072674",
-    "pixabay:122",
-    "pexels:40217213",
-    "pixabay:179107",
-    "pexels:7088383",
-    "pexels:34335936",
-    "pixabay:101316",
-    "pixabay:8526",
-    "pixabay:17660",
-    "pixabay:16531",
-    "pexels:6036538",
-    "pixabay:153210",
-    "pixabay:6015",
-    "pexels:6944565",
-    "pexels:5571842",
-    "pexels:41916234",
-    "pexels:7580472",
-    "pexels:5839057",
-    "pexels:32736714",
-    "pixabay:177204",
-    "pexels:9792637",
-    "pixabay:99467",
-    "pexels:6799579",
-    "pexels:7579841",
-    "pixabay:122813",
-    "pexels:4492623",
-    "pexels:9894077",
-    "pixabay:45242",
     "pexels:35701016",
     "pexels:27114546",
     "pexels:6130556",
@@ -2738,10 +2704,72 @@
     "pixabay:200609",
     "pixabay:385797",
     "pixabay:340066",
-    "pixabay:12567"
+    "pixabay:12567",
+    "pexels:36816087",
+    "pixabay:180514",
+    "pixabay:182082",
+    "pixabay:223244",
+    "pixabay:91633",
+    "pexels:28757746",
+    "pexels:39405364",
+    "pexels:8088519",
+    "pexels:3768421",
+    "pexels:35169267",
+    "pexels:34394738",
+    "pixabay:1874",
+    "pexels:7089952",
+    "pexels:40057909",
+    "pixabay:206929",
+    "pixabay:209409",
+    "pexels:18388881",
+    "pexels:31167001",
+    "pixabay:106829",
+    "pexels:4787381",
+    "pixabay:197349",
+    "pexels:10642944",
+    "pixabay:367701",
+    "pexels:40162181",
+    "pixabay:208773",
+    "pixabay:73847",
+    "pexels:34857280",
+    "pixabay:241802",
+    "pexels:6176550",
+    "pixabay:164091",
+    "pexels:9770327",
+    "pixabay:192066",
+    "pexels:34775772",
+    "pexels:37104472",
+    "pixabay:199741",
+    "pixabay:69951",
+    "pixabay:63747",
+    "pixabay:60721",
+    "pexels:7298013",
+    "pexels:35009539",
+    "pixabay:6358",
+    "pexels:27626427",
+    "pexels:10642945",
+    "pexels:34693119",
+    "pexels:7580015",
+    "pixabay:2337",
+    "pixabay:143567",
+    "pixabay:206257",
+    "pexels:35712611",
+    "pexels:37101560",
+    "pexels:18084532",
+    "pixabay:275633",
+    "pexels:34645273",
+    "pixabay:73113",
+    "pexels:29717603",
+    "pexels:41720723",
+    "pexels:39241228",
+    "pixabay:94745",
+    "pixabay:4363",
+    "pixabay:29823",
+    "pexels:30739786",
+    "pexels:3192972",
+    "pixabay:206173"
   ],
   "recentStatBadges": [
-    "195 KM/H",
     "310 DECIBEL",
     "0 GRADOS",
     "10 MINUTOS",
@@ -2754,6 +2782,7 @@
     "0.00001 MG",
     "1,000 ATM",
     "0.0001 MG",
-    "-89°C"
+    "-89°C",
+    "32 AÑOS"
   ]
 }

@@ -64,7 +64,8 @@
     "toxina-botulinica",
     "profundidad-oceanica-presion",
     "frances-amelia-oldham-kelsey",
-    "frio-extremo-antartida"
+    "frio-extremo-antartida",
+    "mauro-morandi"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -179,7 +180,8 @@
     "frances_amelia_oldham_kelsey",
     "frances_oldham_kelsey",
     "estacion_vostok",
-    "vostok_station"
+    "vostok_station",
+    "mauro_morandi"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -246,9 +248,10 @@
     "que_le_pasa_a_tu_cuerpo_30_minutos_despues_de_ingerir_una_micro_dosis_de_toxina_botulinica",
     "tu_cuerpo_a_10_000_metros_bajo_el_mar_por_que_la_presion_implosiona_tus_espacios_de_aire",
     "la_pastilla_que_detuvo_tus_huesos_la_quimica_letal_de_la_talidomida",
-    "atrapado_a_89_c_cuanto_tarda_tu_cornea_en_congelarse_y_tu_sangre_en_formar_cristales"
+    "atrapado_a_89_c_cuanto_tarda_tu_cornea_en_congelarse_y_tu_sangre_en_formar_cristales",
+    "vivir_32_anos_completamente_solo_en_una_isla_volcanica_tu_mente_bajo_aislamiento_total"
   ],
-  "lastCategory": "escalada_niveles",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -704,6 +707,13 @@
       "wikiTitleEs": "Estación_Vostok",
       "titleSeed": "Atrapado a -89°C: Cuánto tarda tu córnea en congelarse y tu sangre en formar cristales",
       "usedAt": "2026-12-31T15:17:46.766Z"
+    },
+    {
+      "id": "mauro-morandi",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Mauro_Morandi",
+      "titleSeed": "Vivir 32 años completamente solo en una isla volcánica: tu mente bajo aislamiento total",
+      "usedAt": "2026-12-31T21:16:47.746Z"
     }
   ]
 }
