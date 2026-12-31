@@ -63,7 +63,8 @@
     "fuerzas-g-aceleracion",
     "toxina-botulinica",
     "profundidad-oceanica-presion",
-    "frances-amelia-oldham-kelsey"
+    "frances-amelia-oldham-kelsey",
+    "frio-extremo-antartida"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -176,7 +177,9 @@
     "presion_hidrostatica",
     "hydrostatic_pressure",
     "frances_amelia_oldham_kelsey",
-    "frances_oldham_kelsey"
+    "frances_oldham_kelsey",
+    "estacion_vostok",
+    "vostok_station"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -242,9 +245,10 @@
     "sobreviviras_a_9gs_lo_que_le_pasa_a_tus_organos_cuando_la_sangre_huye_de_tu_cerebro",
     "que_le_pasa_a_tu_cuerpo_30_minutos_despues_de_ingerir_una_micro_dosis_de_toxina_botulinica",
     "tu_cuerpo_a_10_000_metros_bajo_el_mar_por_que_la_presion_implosiona_tus_espacios_de_aire",
-    "la_pastilla_que_detuvo_tus_huesos_la_quimica_letal_de_la_talidomida"
+    "la_pastilla_que_detuvo_tus_huesos_la_quimica_letal_de_la_talidomida",
+    "atrapado_a_89_c_cuanto_tarda_tu_cornea_en_congelarse_y_tu_sangre_en_formar_cristales"
   ],
-  "lastCategory": "casos_imposibles",
+  "lastCategory": "escalada_niveles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -693,6 +697,13 @@
       "wikiTitleEs": "Frances_Amelia_Oldham_Kelsey",
       "titleSeed": "La pastilla que detuvo tus huesos: la química letal de la talidomida",
       "usedAt": "2026-12-30T21:16:17.926Z"
+    },
+    {
+      "id": "frio-extremo-antartida",
+      "category": "escalada_niveles",
+      "wikiTitleEs": "Estación_Vostok",
+      "titleSeed": "Atrapado a -89°C: Cuánto tarda tu córnea en congelarse y tu sangre en formar cristales",
+      "usedAt": "2026-12-31T15:17:46.766Z"
     }
   ]
 }
