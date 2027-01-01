@@ -66,7 +66,8 @@
     "frances-amelia-oldham-kelsey",
     "frio-extremo-antartida",
     "mauro-morandi",
-    "c-mara-de-vac-o-espacial"
+    "c-mara-de-vac-o-espacial",
+    "trinidad-allard"
   ],
   "usedWikiTitles": [
     "naegleria_fowleri",
@@ -184,7 +185,9 @@
     "vostok_station",
     "mauro_morandi",
     "ebullismo",
-    "ebullism"
+    "ebullism",
+    "terremoto_de_haiti_de_2010",
+    "12_days_in_hell"
   ],
   "usedTitles": [
     "que_le_pasa_a_tu_cuerpo_minuto_a_minuto_si_una_gota_con_la_ameba_comecerebros_entra_por_tu_nariz",
@@ -253,9 +256,10 @@
     "la_pastilla_que_detuvo_tus_huesos_la_quimica_letal_de_la_talidomida",
     "atrapado_a_89_c_cuanto_tarda_tu_cornea_en_congelarse_y_tu_sangre_en_formar_cristales",
     "vivir_32_anos_completamente_solo_en_una_isla_volcanica_tu_mente_bajo_aislamiento_total",
-    "10_segundos_sin_traje_en_el_vacio_lo_que_le_pasa_a_los_gases_disueltos_en_tu_sangre"
+    "10_segundos_sin_traje_en_el_vacio_lo_que_le_pasa_a_los_gases_disueltos_en_tu_sangre",
+    "14_dias_enterrada_viva_bajo_un_terremoto_tu_cuerpo_se_deshidrata_y_resiste_al_limite"
   ],
-  "lastCategory": "escalada_niveles",
+  "lastCategory": "casos_imposibles",
   "historyLog": [
     {
       "id": "ameba-comecerebros-naegleria",
@@ -725,6 +729,13 @@
       "wikiTitleEs": "Ebullismo",
       "titleSeed": "10 segundos sin traje en el vacío: Lo que le pasa a los gases disueltos en tu sangre",
       "usedAt": "2027-01-01T15:13:21.162Z"
+    },
+    {
+      "id": "trinidad-allard",
+      "category": "casos_imposibles",
+      "wikiTitleEs": "Terremoto_de_Haití_de_2010",
+      "titleSeed": "14 días enterrada viva bajo un terremoto: Tu cuerpo se deshidrata y resiste al límite",
+      "usedAt": "2027-01-01T21:15:11.295Z"
     }
   ]
 }
